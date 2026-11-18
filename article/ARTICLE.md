@@ -1,6 +1,8 @@
-# 🏰🚽 CarChess3D: How a Fleet of Autonomous Agents Built a 3D Chess Game Starring My Family While I Celebrated My 10th Wedding Anniversary in Colmar
+# 🏰🚽 CarChess3D: How I Built a 3D Family Chess Game with Gemini 4 Argon and an Autonomous Agent Swarm While Celebrating My 10th Wedding Anniversary in Colmar
 
-*By **Riccardo "Palladius" Carlesso** — proud dad to Ale & Seby and improvised 3D game designer. Built hands-off with [**Gemini 4**](https://blog.google/technology/google-deepmind/gemini-4/) inside [**Antigravity**](https://antigravity.google/) and the [**Niccolò Game Design** skill](https://github.com/palladius/gemini-cli-palladius-public-goodies/blob/main/skills/niccolo-game-design/SKILL.md). Zurich & Colmar, October 2026.*
+> 📰 This is the repository mirror of the article published on [ricc.rocks](https://ricc.rocks/en/posts/technology/2026-10-15-carchess3d-family-chess/). The blog post is the canonical, reviewed version; this copy is regenerated from it.
+
+*By **Riccardo "Palladius" Carlesso** — proud dad to Ale & Seby and improvised 3D game designer. Built hands-off with [**Gemini 4**](https://deepmind.google/models/gemini/) inside [**Antigravity**](https://antigravity.google/) and the [**Niccolò Game Design** skill](https://github.com/palladius/gemini-cli-palladius-public-goodies/blob/main/skills/niccolo-game-design/SKILL.md). Zurich & Colmar, October 2026.*
 
 ![CarChess3D: a 12-second camera orbit around the Carlesso family — Seby, Ale, Dad, Mum — on the 3D board](assets/gallery/family_orbit_hero.gif)
 
@@ -14,7 +16,7 @@ Over a steaming *pizza bufalina*, **Niccolò and his friends** let me in on thei
 
 Little did I know back at that pizzeria table that, just a few weeks later, I would:
 1. **Distill Niccolò's game-design wisdom into an agent skill** ([`niccolo-game-design`](https://github.com/palladius/gemini-cli-palladius-public-goodies/blob/main/skills/niccolo-game-design/SKILL.md)), and
-2. **Use [Gemini 4](https://blog.google/technology/google-deepmind/gemini-4/) to generate a next-generation 3D Battle Chess game completely HANDS-OFF!**
+2. **Use [Gemini 4](https://deepmind.google/models/gemini/) to generate a next-generation 3D Battle Chess game completely HANDS-OFF!**
 
 How? **... keep reading! :)**
 
@@ -22,21 +24,25 @@ And all of it while I was away in **Colmar**, Alsace, celebrating my **10th wedd
 
 ![Riccardo and Kate celebrating their 10th wedding anniversary along the Petite Venise canal in Colmar, Alsace](assets/colmar_riccardo_kate_10th_anniversary.jpg)
 
-While Kate and I were strolling along the half-timbered houses of *Petite Venise* — no laptop open at the dinner table, no frantic SSH debugging from a phone — 150 kilometers south, my home Linux rig **`pupurabbux`** (equipped with a 16 GB **NVIDIA GeForce RTX 5080**) and my office workstation **`derek`** were humming day and night.
+While Kate and I were strolling along the half-timbered houses of *Petite Venise* — no laptop open at the dinner table, no frantic SSH debugging from a phone — 150 kilometers south, my home Linux rig **`pupurabbux`** (equipped with a 16 GB **NVIDIA GeForce RTX 5080**) and a second, GPU-less but beefier Linux box (**`cpu-box`**) were humming day and night.
 Orchestrated by **Gemini 4 Argon** inside **Antigravity**, that adversarial swarm of subagents and multimodal critics was busy:
 1. Sculpting, rigging, and assembling **50 high-resolution `.glb` 3D models** of our family and rival factions.
 2. Compiling custom CUDA PTX kernels on the fly for the brand-new Blackwell `sm_120` GPU architecture.
 3. Subjecting every single mesh, texture, and video frame to a merciless multimodal **Adversarial Art Director Critic**.
 4. Writing over **121,000 lines of code**, headless unit tests, and Three.js WebGL shaders. (For the record: I write Bash and Ruby. I did not type a single line of JavaScript.)
 
-The result of that weekend? A complete, offline-first (PWA), zero-build-step 3D Battle Chess game set in the **Enchanted Swamp of Zurich (*Swamp-on-the-Limmat*)**: **[CarChess3D (🏰🚽 "Family Chess")](../index.html)**.
+The result of that weekend? A complete, offline-first (PWA), zero-build-step 3D Battle Chess game set in the **Enchanted Swamp of Zurich (*Swamp-on-the-Limmat*)**: **[CarChess3D (🏰🚽 "Family Chess")](https://github.com/palladius/carchess3d)**.
+
+![Day-one concept art: the Enchanted Swamp chessboard in front of the Grossmünster, torches, lily pads and the floating 16:9 battle screen](assets/concept/zurich_swamp_board_concept.jpg)
+
+*One of the very first images Nano Banana produced on day one, from a single paragraph of prompt. Everything that followed — the swamp, the torches, the lily pads, the floating 16:9 battle screen — was the agents trying to live up to this picture.*
 
 ---
 
 ## ⏱️ 2. SRE Telemetry: Proving "Built in a Weekend" Down to the Second
 
 As an old-school Site Reliability Engineer (SRE), marketing fairy tales don't impress me. I only trust hard numbers, immutable timestamps, and cryptographic git commit hashes.
-Here is the exact telemetry extracted from `git log` and the **76 CarChess3D Antigravity sessions** across **`pupurabbux`** (`article/sources/chats_list.md`, 22 3D/GPU sessions) and **`derek`** (`article/sources/derek_chats_list.md` and [`article/DEREK_JETSKI_FORENSICS.md`](DEREK_JETSKI_FORENSICS.md), 54 orchestration, Swarm, and VLM Critic sessions):
+Here is the exact telemetry extracted from `git log` and the **76 CarChess3D Antigravity sessions** across **`pupurabbux`** (`article/sources/chats_list.md`, 22 3D/GPU sessions) and **`cpu-box`** (`article/sources/chats_list.md` and [`article/ANTIGRAVITY_FORENSICS.md`](https://github.com/palladius/carchess3d/blob/main/article/ANTIGRAVITY_FORENSICS.md), 54 orchestration, Swarm, and VLM Critic sessions):
 
 ```json
 {
@@ -46,7 +52,7 @@ Here is the exact telemetry extracted from `git log` and the **76 CarChess3D Ant
   "incremental_releases": 69,
   "weekend_commits_oct9_11": 159,
   "commits_by_day": { "fri_oct9": 5, "sat_oct10": 58, "sun_oct11": 96, "mon_thu_oct12_15": 43 },
-  "antigravity_telemetry_derek": {
+  "antigravity_telemetry_cpu_box": {
     "carchess_sessions": 54,
     "trajectory_steps": 16118,
     "human_prompts": 263,
@@ -65,17 +71,29 @@ Here is the exact telemetry extracted from `git log` and the **76 CarChess3D Ant
 }
 ```
 
-### ⚡ 38 Minutes from `/goal` to a Working Game (Saturday, October 10)
-At **10:31:42 CEST** on Saturday morning, right before heading out into the cobbled streets of Colmar, I launched a single `/goal` command inside an isolated git worktree (`etc/prompts/GOAL_BUILD_CARCHESS3D.md`). Here is the exact timeline recorded in the transcript:
+### ⚡ 38 Minutes from `/goal` to a Playable Game (Saturday, October 10)
+At **10:31** on Saturday morning, right before heading out into the cobbled streets of Colmar, I fired a single `/goal` command in an isolated git worktree. My humongous `/goal` prompt is **[here — steal it!](https://github.com/palladius/carchess3d/blob/main/etc/prompts/GOAL_BUILD_CARCHESS3D.md)** (I had Gemini 4 *High* write it for me, with a good dose of inspiration from [Geneviève Huskens](https://www.linkedin.com/in/ghuskens/)' 3D agent workflows — see the two tips below). 
+[![Geneviève Huskens' "Desk Racer" prompt: /grill-me first, then ask for a plan and a /goal — click to watch the video on LinkedIn](assets/concept/genevieve_desk_racer_prompt.jpg)](https://lnkd.in/p/e_Vk3W64)
 
-| Phase | Time Window (CEST) | Duration | Deliverables Produced |
-| :--- | :---: | :---: | :--- |
-| **Phase 1: 2D Blueprint & Spatial Metric** | `10:31:42` → `10:40:59` | **9m 17s** | Metric [`docs/floorplan.svg`](assets/gallery/floorplan.svg) (`y=0.00m`), automatic `THREE.Box3` grounding utility. |
-| **Phase 2: Headless Core & TDD** | `10:41:00` → `10:48:03` | **7m 03s** | `GameEventBus`, `Rng` (`mulberry32`), `BoardMapManager`, `DropManager` with a 10,000-capture Monte Carlo test. |
-| **Phase 3 & 4: 4 Parallel Subagents** | `10:50:13` → `11:09:48` | **19m 35s** | **+10,081 lines of code written in 19 minutes** across 60 files (`ZurichSwampView`, `PieceView`, `VFXPoolView`, `HudListener`, PWA `sw.js`). |
-| **Phase 5: Adversarial Critic Loop** | `11:13:00` → `12:18:33` | **65m 33s** | The Critic scores Round 1 at `6.2/10`, catches 5 defects (including the glTF `metallicFactor` trap), and iterates up to **9.9/10**! |
+> 💡 **Two tips I stole from [Geneviève Huskens](https://lnkd.in/p/e_Vk3W64)** (click the screenshot above to watch her "Desk Racer" demo — she builds a 3D go-kart game on top of her own desk):
+> 1. **Start with `/grill-me`**: *"ask me questions, then when you're done give me a plan that I can review"*. Let the agent interview you until the plan is solid, instead of dumping a vague wish on it.
+> 2. **Ask for the `/goal` as a deliverable**: *"...and a `/goal` I can set to keep you running for a long time"*. The agent writes its own long-running meta-prompt — milestones, checkpoints, how to self-verify — and you fire it and walk away. That is exactly how my humongous `/goal` was born, and why I could spend the weekend in Colmar.
 
-> 💡 **SRE Verdict**: From firing `/goal` (`10:31:42`) to a fully playable, unit-tested 3D WebGL chess game, **exactly 38 minutes and 6 seconds** elapsed.
+> ✍️ **Post-review update.** When Geneviève reviewed this article she made one sharp observation about that prompt: *it micromanages the subagents* — I had told the orchestrator exactly which four agents to spawn and which files each one owned. She is right: the human should state outcomes, guardrails and exit gates, and let the planner plan. So here is a **[clean, reusable `/goal` template](https://github.com/palladius/carchess3d/blob/main/etc/prompts/GOAL_TEMPLATE_DIDACTIC.md)** with the project-specific noise removed and the subagent decomposition handed back to the agent. Steal *that* one.
+
+Here is the timeline recorded in the transcript:
+
+* `10:31` **Phase 1 — 2D blueprint & spatial metric** (9m 17s): a metric [floor plan](assets/gallery/floorplan.svg) of the board (`y = 0.00 m`) and an automatic bounding-box grounding utility, so every future 3D piece would stand exactly on its square.
+* `10:41` **Phase 2 — headless core, test-first** (7m 03s): event bus, seeded random generator, chess-rules manager and the kid-friendly luck meter, each with unit tests (including a 10,000-capture Monte Carlo run).
+* `10:50` **Phases 3 & 4 — four subagents in parallel** (19m 35s): **+10,081 lines across 60 files in 19 minutes** — the 3D Zurich swamp scene, piece rendering, particle effects, the HUD and the offline-first service worker.
+* `11:09` ✅ **A playable, unit-tested 3D chess game in the browser** — **38 minutes and 6 seconds** after `/goal`.
+* `11:13` **Phase 5 — adversarial critic loop** (65m 33s): the critic scores round 1 at `6.2/10`, catches 5 defects (including a glTF `metallicFactor` trap that made everything look like chrome), and iterates until **`9.9/10`** at `12:18`.
+
+> 💡 **SRE Verdict**: **38 minutes** to a working game, **1 hour 47 minutes** to one the critic was happy with — with zero human input in between.
+
+And because git never forgets, here is what that 38-minute game actually looked like (commit `d257880`, checked out and booted again today) next to the current build — same board, three weeks of autonomous loops apart:
+
+![Then vs now: the game 38 minutes after /goal (top) and the current build (bottom)](assets/gallery/then_vs_now_38min.png)
 
 ### ⏳ How Long Can Gemini Actually Run Unattended?
 
@@ -86,8 +104,8 @@ Looking at the raw Antigravity logs across both machines, here are the longest u
 | 🖥️ Machine | Session / Mission | Start (UTC) | 📜 Steps · 🔧 Tool Calls · 🐝 Agents | ⏱️ Span | Autonomous Outcome |
 | :---: | :--- | :---: | :---: | :---: | :--- |
 | `pupurabbux` | **Kickoff & 3D Factory** (`940b9eac`) | Oct 09, 15:43 | 2,366 · 1,080 · 107 | 110h | Scaffold, multi-view generation, 26-bone Blender rigging, pipeline orchestration. |
-| `derek` | **MAIN Merger & Daily UAT Sentinel** (`83ee7dd5`) | Oct 10, 07:37 | 2,399 · 1,120 · — | 5 days | Multi-machine git sync (`derek` ⇄ `pupurabbux`), English UI default, automated Playwright video UAT on GitHub Issues. |
-| `derek` | **Autonomous v1 `/goal` + 6×6 Swarm** (`31759f77`) | Oct 10, 08:31 | 2,667 · 1,240 · 15 | 4 days | Complete v1 game in 38m, 5-worker 6×6 Swarm, 36 Veo 3.1 videos, family TTS voices & Lyria 3 strings. |
+| `cpu-box` | **MAIN Merger & Daily UAT Sentinel** (`83ee7dd5`) | Oct 10, 07:37 | 2,399 · 1,120 · — | 5 days | Multi-machine git sync (`cpu-box` ⇄ `pupurabbux`), English UI default, automated Playwright video UAT on GitHub Issues. |
+| `cpu-box` | **Autonomous v1 `/goal` + 6×6 Swarm** (`31759f77`) | Oct 10, 08:31 | 2,667 · 1,240 · 15 | 4 days | Complete v1 game in 38m, 5-worker 6×6 Swarm, 36 Veo 3.1 videos, family TTS voices & Lyria 3 strings. |
 | `pupurabbux` | **Issue #20: 12 GLB Reconstruction** (`18347678`) | Oct 13, 18:12 | 686 · 375 · — | **12h 12m non-stop** | High-resolution local GPU reconstruction of all 12 Classic and Swamp pieces on the RTX 5080. |
 
 ---
@@ -95,6 +113,10 @@ Looking at the raw Antigravity logs across both machines, here are the longest u
 ## 👑👦👶 3. The Family Cuteness Factor: Who Is on the Board?
 
 Instead of anonymous wooden horses and pawns, every piece in CarChess3D is an affectionate, slightly ridiculous caricature of our family:
+
+![Concept art: Puffin pawn and Bishop Ale with his dragon facing a black-team Knight Seby and Queen Kate on the swamp board](assets/concept/family_mirror_match_concept.jpg)
+
+*Early concept art, retouched with Nano Banana: the white Puffin and Bishop Ale face a black-team Seby and Kate — a Carlesso vs. Carlesso mirror match.*
 
 | Piece | Who | Why |
 | :--- | :--- | :--- |
@@ -105,13 +127,32 @@ Instead of anonymous wooden horses and pawns, every piece in CarChess3D is an af
 | **Rook 🏰** | **Pupurabbu** | Seby's imaginary purple fluffy friend, peeking out of a stone tower. 💜 |
 | **Pawn 🐧** | **Puffin** (×16) | My wife calls me *Puffin*; the insider joke was irresistible. Swiss Guard uniform included. |
 
-Here are all six reconstructed `.glb` family figurines (**Riccardo · Kate · Ale · Seby · Pupurabbu · Puffin**, each scored `9.7/10` in `docs/qa-scores.yaml`) rotating 360° side by side at their true relative metric heights (`0.80m` → `2.50m`, rendered via [`scripts/family_turntable_6up.py`](../scripts/family_turntable_6up.py) · [1600×900 MP4](assets/gallery/family_turntable_6up.mp4)):
+### 🎠 Meet the Kids in 3D
+
+<table style="width:100%;text-align:center;border-collapse:collapse;">
+  <tr>
+    <td style="width:50%;padding:6px;"><video src="assets/gallery/turntable_knight_seby.mp4" poster="assets/gallery/turntable_knight_seby.gif" autoplay loop muted playsinline style="max-width:100%;border-radius:10px;"></video></td>
+    <td style="width:50%;padding:6px;"><video src="assets/gallery/turntable_bishop_ale.mp4" poster="assets/gallery/turntable_bishop_ale.gif" autoplay loop muted playsinline style="max-width:100%;border-radius:10px;"></video></td>
+  </tr>
+  <tr>
+    <td style="padding:4px 6px 14px;"><strong>Seby — Knight 🏎️</strong><br><em>golden armor on his warhorse, 1.92 m</em></td>
+    <td style="padding:4px 6px 14px;"><strong>Ale — Bishop 🐉</strong><br><em>wizard's mitre with his little dragon, 1.55 m</em></td>
+  </tr>
+</table>
+
+*The two reconstructed `.glb` figurines on a 360° turntable (RTX 5080 render, 8 s loop). Full 6-piece lineup below.*
+
+Here they are, all six reconstructed `.glb` figurines (**Riccardo · Kate · Ale · Seby · Pupurabbu · Puffin**, each scored `9.7/10` by the critic) rotating 360° side by side at their true relative heights (`0.80m` → `2.50m`; [`scripts/family_turntable_6up.py`](https://github.com/palladius/carchess3d/blob/main/scripts/family_turntable_6up.py) · [MP4](assets/gallery/family_turntable_6up.mp4)):
 
 ![6-piece Carlesso family 360° turntable: Riccardo, Kate, Ale, Seby, Pupurabbu, and Puffin rotating side by side](assets/gallery/family_turntable_6up.gif)
 
 ### 💜 The Brotherly Easter Egg: The "Mega Fluffy Cuddle"
 Inside the combat rules engine (`src/managers/CombatAnimationManager.js`), one hard-coded law is sacred: **Sebastian and his plushie Pupurabbu can never hurt each other**.
 Whenever Knight Seby captures Rook Pupurabbu (or vice versa), there is no explosion and no knock-out: the two rush together into a **SUPER FLUFFY HUG! 💜🤗** while a shower of 3D pink hearts rains down over the board!
+
+![Seby ♥ Pupurabbu: the Super Fluffy Hug — the only "capture" in the game where nobody gets hurt](assets/gallery/seby_pupurabbu_hug.gif)
+
+*Seby and his imaginary friend cannot fight — they can only hug. (Veo 3.1 clip, [MP4](assets/gallery/seby_pupurabbu_hug.mp4).)*
 
 ### 🐸 The Ogre's Swamp Party
 Captured pieces don't vanish into a boring sidebar graveyard. They fly along a parabolic arc, splash into the **Enchanted Swamp** — a stylized 3D Zurich, with the Grossmünster towers, the Limmat and the lake as backdrop —, and **bob happily on floating lily pads** amid glowing ripples and swamp fireflies!
@@ -186,16 +227,30 @@ Once our script (`gen_mv.py`) explicitly invoked `/lambda_1` right after `/start
 
 #### Engine 2: Local GPU Pivot on `pupurabbux` (NVIDIA RTX 5080 + TurboSebux)
 When Hugging Face ZeroGPU hit quota limits (*"Exceeded ZeroGPU quota"*), the agent didn't stall waiting for a credit card. It pivoted autonomously to my home PC's local hardware:
-- **External Samsung T7 SSD**: mounted a 600 GB ext4 loop volume at `<external-ssd>` so root `/` wouldn't fill up.
+- **External Samsung T7 SSD**: mounted a 600 GB ext4 loop volume at `/media/riccardo/TurboSebux` so root `/` wouldn't fill up.
 - **Hunyuan3D-2 Shape**: generated complete meshes locally in **32 seconds** using just **5.6 GB of VRAM** on the RTX 5080.
 - **Blackwell `sm_120` CUDA PTX JIT Fix**: Because prebuilt PyTorch/rasterizer wheels didn't yet include native binaries for NVIDIA's new Blackwell `sm_120` architecture (`cudaErrorNoKernelImageForDevice`), the agent recompiled `custom_rasterizer_kernel` with `TORCH_CUDA_ARCH_LIST="9.0+PTX"`, leveraging the NVIDIA driver's PTX JIT compiler.
 
 #### Engine 3: Slimming Down 10× with Quadric Edge Collapse 📐
-A raw mesh out of Hunyuan3D-2 has **~700,000 triangles (12.5 MB)** per piece: with 32 pieces on the board that is 22 million polygons, and any tablet browser gives up. [Quadric Edge Collapse](https://en.wikipedia.org/wiki/Mesh_simplification) (Garland & Heckbert, 1997) merges the edges that matter least first, so we went from **697k to 60k faces (12.5 MB → 1.0 MB) in under 10 seconds** while keeping faces, crowns and noses intact.
+A raw mesh out of Hunyuan3D-2 has **~700,000 triangles (12.5 MB)** per piece: with 32 pieces on the board that is 22 million polygons, and any tablet browser gives up. [Quadric Edge Collapse](https://en.wikipedia.org/wiki/Level_of_detail_(computer_graphics)) (Garland & Heckbert, 1997) merges the edges that matter least first, so we went from **697k to 60k faces (12.5 MB → 1.0 MB) in under 10 seconds** while keeping faces, crowns and noses intact.
 
-#### Engine 4: Mode B Biometric Face-Grafting ($2048 \times 1024$ Dual-Chart WebP Atlas)
-My initial King mesh looked like a generic, clean-shaven doll. When I complained (*"Better, but it still doesn't look like me! Build an adversarial likeness critic using my 5 reference photos!"*), the agent built a **Biometric Likeness Critic (`riccardo-likeness-critic`)** scoring **8 facial landmarks** (hooded smiling brown eyes, vertical glabellar crease, white tuft on the left eyebrow, rounded nose tip, wide grin, 2-day salt-and-pepper stubble, silver temples, no glasses) and implemented **Mode B Planar Face-Grafting**:
-- Expanded the UV atlas to $2048 \times 1024$: the left half ($u \in [0, 0.5]$) keeps the original 3D robe/crown texture, while the right half ($u \in [0.5, 1.0]$) projects my real South Africa photo onto the 1,483 facial triangles with multi-band Laplacian skin harmonization ($\sigma = 26.0$).
+#### Engine 4 & Lesson Learnt #1: Why Raw Photo Face-Grafting Looked Like "Faccia Butterata" in Three.js
+Initially, my King mesh looked like a generic, clean-shaven doll. When I complained (*"It doesn't look like me!"*), the agent built a **Biometric Likeness Critic (`riccardo-likeness-critic`)** scoring 8 facial landmarks and implemented **Mode B Planar Face-Grafting** — projecting a real photo of my face onto 1,483 facial triangles in a $2048 \times 1024$ dual-chart atlas.
+
+**Plot twist: in static 2D previews it looked recognizable, but spinning live inside Three.js my face looked totally broken and pockmarked (*"faccia butterata"*)!**
+
+Asking the agent to put itself into forensic mode uncovered three compounding bugs ([`LESSON_LEARNT_FACE_GRAFTING.md`](https://github.com/palladius/carchess3d/blob/main/article/LESSON_LEARNT_FACE_GRAFTING.md)):
+1. **Fragmented `xatlas` UV islands ("Frankenstein seams")**: re-baking UV charts onto a frontal face subset left saw-toothed borders along the cheeks and nose bridge.
+2. **The `bmesh.ops.remove_doubles` UV seam collapse bug**: welding coincident 3D vertices accidentally collapsed distinct `(u, v)` texture coordinates across UV islands, dragging dark crown/pedestal pixels straight across my skin.
+3. **High-frequency photographic noise vs. PBR lighting**: skin pores and baked shadows from the real photograph summed destructively with dynamic Three.js directional lights.
+
+**The Fix**: We threw away raw photo-grafting completely, generated a **clean stylized 2D cartoon concept** preserving my salt-and-pepper hair/beard, and baked a **single continuous UV atlas at 60,000 faces** natively inside **Hunyuan3D-2 Paint** — boosting measured facial skin smoothness by **`+83.6%`** and cutting high-frequency blotch energy by **`-52.6%`**:
+
+![Before vs After King Riccardo: blotchy face-grafting ("faccia butterata") vs clean 60k stylized PBR](assets/riccardo_clean_vs_broken_comparison.png)
+
+| Clean Stylized 2D Ground Truth | Clean 60k PBR Turntable (360°) |
+| :---: | :---: |
+| ![Clean cartoon 2D concept for King Riccardo](assets/king_riccardo_clean_2d.png) | ![Clean 60k PBR King Riccardo 360° turntable](assets/riccardo_clean_turntable.gif) |
 
 ### 📸 Three-Stage Visual Evolution: The Classic King (Issue #20)
 
@@ -224,44 +279,57 @@ After every 3D build, a headless script shoots a 4-camera contact sheet (`3/4 Ov
 
 If a model gets stamped `FA_CAGARE 💩`, `just shittest` fails the build and forces a modular rebuild — which is how **Bishop Ale v2** (rejected at `4.0/10` because multi-view fusion produced *"two half-dragons fused into his chest"*) was rebuilt into a clean 26-bone modular rig!
 
-### 🧪🎬 L'Agente UAT Giornaliero che Gioca a Scacchi da Solo e Apre GitHub Issue col Film della Partita ([#36](https://github.com/palladius/carchess3d/issues/36))
+### ⚖️ Taking the Human Out of the Loop: The Literature-Grounded `+30%` Adversarial 3D Swarm (`v0.3.105` → `v0.3.108`)
 
-I test unitari in Node.js e Python sono fondamentali, ma in un videogioco 3D con WebGL, shader custom, Service Worker e Web Worker AI il vero nemico è la regressione silenziosa: la telecamera che ruotando a `180°` finisce dentro un muro mostrando uno schermo nero, i pezzi bianchi e neri che guardano nella stessa direzione, o il computer che smette di rispondere dopo una cattura.
+Catching ugly 3D models only when a human notices *"my face looks pockmarked!"* doesn't scale. So I gave the agents an unattended full-day **`/goal`** ([`GOAL_ADVERSARIAL_3D_SWARM.md`](https://github.com/palladius/carchess3d/blob/main/etc/prompts/GOAL_ADVERSARIAL_3D_SWARM.md)): build a benchmark grounded in 3D quality literature, pair a **`3d-builder`** with a read-only **`3d-eval-critic`**, and refuse to promote any `.glb` unless it beats the current in-game model by at least **`+30%`** (or scores **`≥ 8.5/10`** composite with zero mesh craters or UV seams).
 
-Così, alle `03:29` di domenica 11 ottobre, ho dato allo Standing MAIN Merger un prompt folle:
-> *"Fai un cron GIORNALIERO che fa unit test, dà un'occhiata al codice overall e prova a fare una partita lui (integration test) e registra un video del suo UAT (max 1 minuto) facendo cose normali e cose pazze tipo cliccare 10 volte un bottone per vedere se si rompe... e genera una GHI chiamata `Gemini UAT $YYYYMMDD` col film della partita attaccato!"*
+We built **`just eval3d`** ([`tools/model-pipeline/critic/eval3d_benchmark.py`](https://github.com/palladius/carchess3d/blob/main/tools/model-pipeline/critic/eval3d_benchmark.py)) rendering a deterministic **6-Panel Forensic Sheet** (`Front`, `3/4`, `Profile 90°`, `Back 180°`, `Macro Face`, `Macro Clay`) and combining:
+1. **Objective metrics (`45%`)**: **T³Bench** multi-view albedo coherence, **Garland & Heckbert** 60k polygon budget hygiene, upper crown/ear silhouette articulation, and our **Clay-Subtracted Laplacian "Anti-Butterato" Face Smoothness** metric (separating real sculpted 3D anatomy from UV/skin blotches).
+2. **Subjective Multimodal Critic (`55%`)**: **GPTEval3D**-style pairwise A/B judgment by Gemini VLM directly inspecting the 6-panel sheets against the 2D concept art.
 
-Il risultato è [`scripts/daily_uat_playtest.py`](../scripts/daily_uat_playtest.py) (`just daily-uat`), che ogni mattina lancia Google Chrome in modalità WebGL, registra un video di 60 secondi mentre gioca contro `CPU Easy`, misura la luminanza e la deviazione standard dei pixel su ogni inquadratura per certificare l'assenza di black screen, carica i file `.mp4` e `.gif` su una GitHub Release taggata `uat-media-$YYYYMMDD` e pubblica un report automatico come **[GitHub Issue #36 — `Gemini UAT 20261015`](https://github.com/palladius/carchess3d/issues/36)** (e la capostipite [#18 — `Gemini UAT 20261011`](https://github.com/palladius/carchess3d/issues/18)):
+Without touching the keyboard, the two-agent swarm reconstructed, audited, fixed, and promoted **13 `.glb` models across all 3 families** (`+12%` to **`+83.6%`** improvement):
 
-![Registrazione reale dell'Agente UAT Giornaliero (GitHub Issue #36) mentre ruota la camera, attiva gli scheletri 3D, tuffa i pezzi nella palude e gioca contro la CPU](assets/gallery/daily_uat_gameplay_20261015.gif)
+![Swamp Parody Family 6/6 Before vs After Remaster (+37.3% to +53.2% eval3d)](assets/swamp_family_before_after_comparison.png)
 
-Ecco i **9 gate automatici (`9 / 9 PASS`)** eseguiti e certificati nell'Issue [#36](https://github.com/palladius/carchess3d/issues/36):
+![Milestone 7 Classic & Carlesso Before vs After Remaster (up to +82.4% eval3d)](assets/classic_carlesso_m7_before_after_comparison.png)
 
-| Gate / Sottosistema | Esito | Metriche Reali Misurate dall'Agente (`2026-10-15 10:27 CEST`) |
-| :--- | :---: | :--- |
-| **`engine_boot`** | ✅ PASS | `window.__CARCHESS__` inizializzato con tutti i manager e le viste 3D |
-| **`piece_orientations`** | ✅ PASS | Bianchi orientati a Nord (`3.142 rad`), Neri orientati a Sud (`0.0 rad`) faccia a faccia |
-| **`camera_flip_180`** | ✅ PASS | Luminanza media: `93.4/255`, Contrasto `stddev: 69.0` (zero black screen) |
-| **`camera_top_down`** | ✅ PASS | Luminanza media: `84.2/255`, Contrasto `stddev: 72.2` |
-| **`skeletons_toggle`** | ✅ PASS | Armature ossee 3D visibili sui pezzi vivi e nella palude |
-| **`swamp_party`** | ✅ PASS | 6 pezzi che nuotano e beccheggiano sulle ninfee del fossato |
-| **`matrix36_modal`** | ✅ PASS | Matrice interattiva `6×6` (36 combinazioni) e link `./showcase/?view=pov` verificati |
-| **`wow_mode`** | ✅ PASS | Mode 2 WOW Turntable Inspector & Arena attiva con controlli personaggio |
-| **`match_gameplay`** | ✅ PASS | 8 mosse giocate tra Agente UAT e `CPU Easy` (latenza media CPU: **`458 ms`** vs target `< 1500 ms`) |
+| Family | Piece | Before (`eval3d`) | After (`eval3d`) | Delta (`%`) | What the Swarm Fixed |
+| :--- | :--- | :---: | :---: | :---: | :--- |
+| **Carlesso** | **King Riccardo** | `2.86` *(Face)* | **`8.65 / 10`** | **`+83.6%`** *(Face)* | Eliminated `xatlas` seams & photo skin noise (*"faccia butterata"*) |
+| **Classic** | **Knight (`cavallo`)** | `4.82` | **`8.79 / 10`** | **`+82.4%`** | Replaced featureless 2.5D Mode A potato blob & snout seam |
+| **Classic** | **Rook (`torre`)** | `5.60` | **`8.67 / 10`** | **`+54.8%`** | Replaced melted 2.5D blob with carved 3D Ghibelline merlons & lantern |
+| **Swamp** | **Knight (`asinello`)** | `5.68` | **`8.70 / 10`** | **`+53.2%`** | Upright 40-teeth grin chess-knight sculpt + tournament saddle |
+| **Swamp** | **Rook (`draghessa`)** | `5.73` | **`8.66 / 10`** | **`+51.1%`** | Neural 58k watchtower & coiled ruby dragon replacing primitives |
+| **Swamp** | **Pawn (`tappo`)** | `5.84` | **`8.77 / 10`** | **`+50.2%`** | Detailed herald on royal decree books (`8.24` objective) |
+| **Carlesso** | **Bishop (`ale-1`)** | `5.76` | **`8.54 / 10`** | **`+48.3%`** | Eliminated 3 black missing-polygon craters on forehead & cheek |
+| **Swamp** | **Bishop (`focaccina`)** | `5.83` | **`8.63 / 10`** | **`+48.0%`** | Crisp 58k PBR sculpt & cape |
+| **Swamp** | **King (`orco`)** | `5.90` | **`8.55 / 10`** | **`+44.9%`** | Full 360° olive ogre King + RGBA delighting fix |
+| **Classic** | **Pawn (`pedone`)** | `5.95` | **`8.55 / 10`** | **`+43.7%`** | Radially symmetric lathe marble sphere & clean gold collar |
+| **Swamp** | **Queen (`orchessa`)** | `6.33` | **`8.69 / 10`** | **`+37.3%`** | Eliminated 2.5D bug that stamped a second face on the back of her head |
+| **Carlesso** | **Pawn (`puffin`)** | `6.78` | **`8.59 / 10`** | **`+26.7%`** *(`≥8.5`)* | Upgraded faceted 13k mesh to smooth 59k feathers & steel morion |
+| **Carlesso** | **Rook (`pupurabbu`)** | `7.61` | **`8.52 / 10`** | **`+12.0%`** *(`≥8.5`)* | Sealed black non-manifold chest fur holes (`93.7k → 59.3k` faces) |
+
+| Classic Knight (`+82.4%`) | Bishop Ale (`+48.3%`) | Swamp Asinello (`+53.2%`) | Swamp Orchessa (`+37.3%`) |
+| :---: | :---: | :---: | :---: |
+| ![Classic Knight 360° turntable](assets/classic_cavallo_turntable.gif) | ![Bishop Ale 360° turntable](assets/carlesso_ale_turntable.gif) | ![Swamp Asinello 360° turntable](assets/swamp_asinello_turntable.gif) | ![Swamp Orchessa 360° turntable](assets/swamp_orchessa_turntable.gif) |
+
+Even better, the Adversarial Critic caught **two subtle pipeline bugs** completely autonomously ([`SHOWCASE_SWAMP_3D_REMASTER.md`](https://github.com/palladius/carchess3d/blob/main/article/SHOWCASE_SWAMP_3D_REMASTER.md)):
+- **Lesson Learnt #2 — The Opaque-JPEG `dehighlight_utils.py` Blue-Channel Collapse**: During Round 1 of the Swamp family, `3d-eval-critic` rejected `asinello`, `orco`, and `orchessa` even though their 60k clay geometry scored `9.2/10` — their textures had turned crimson/mustard (`mean B ≈ 7.8 / 255`)! Digging into Tencent's `Hunyuan3D-2` code revealed that `recenter_image()` returns early when `image.mode == 'RGB'`, leaving the dark slate studio background untouched so `Light_Shadow_Remover` (trained on white backgrounds) crushed the Blue channel in `recorrect_rgb()`. Running `BackgroundRemover()` (`rembg`) before painting immediately restored true olive-green and warm-grey colors on Round 2.
+- **Lesson Learnt #3 — 2-Up Split-Sheet Cropping**: Legacy concept images containing side-by-side Front + 3/4 views (and `"FRONT VIEW"` caption bars) confused single-view 3D DiT models. Auto-cropping to the single front figure before `Hunyuan3D-2` produced clean, radially symmetric sculptures on Round 1 (`+43.7%` to `+82.4%`).
 
 ---
 
 ## 🐝🎬👁️ 7. Inside the 8 Autonomous Antigravity Loops, Multi-Agent Swarms & Daily UAT
 
-Beyond the 3D asset factory on `pupurabbux`, **Antigravity** on **`derek`** ran **8 major autonomous loops** (full forensic dossier in [`article/DEREK_JETSKI_FORENSICS.md`](DEREK_JETSKI_FORENSICS.md)):
+Beyond the 3D asset factory on `pupurabbux`, **Antigravity** on the **`cpu-box`** ran **8 major autonomous loops** (full forensic dossier in [`article/ANTIGRAVITY_FORENSICS.md`](https://github.com/palladius/carchess3d/blob/main/article/ANTIGRAVITY_FORENSICS.md)):
 
 ```mermaid
 flowchart TD
-    U["🦖 RiccardinoCM26 on derek"] --> L1["🚀 Loop 1: /goal Full Autonomous Build v1 (31759f77)\n4 Parallel 3D Subagents + 4-Round VLM Critic (6.2 -> 9.9/10)"]
+    U["🦖 RiccardinoCM26 on cpu-box"] --> L1["🚀 Loop 1: /goal Full Autonomous Build v1 (31759f77)\n4 Parallel 3D Subagents + 4-Round VLM Critic (6.2 -> 9.9/10)"]
     U --> L2["🐝 Loop 2: 5-Worker Native Swarm 6x6 (Issues #10-#16)\n4 File-Isolated Builders + 1 Read-Only Adversarial Swarm Critic"]
     U --> L3["🎬 Loop 3: 36-Battle Nano Banana + Veo 3.1 + Video Critic\nSubagent 6b6faa1f (Gen) + Subagent 4930d699 (Audit >= 8/10)"]
     U --> L4["🗿 Loop 4: Multi-Model Swarm (Fable 5.1 + Argon) + Mode A/B 3D\nClassic & Swamp + Biometric Likeness Critic (8 facial traits)"]
-    U --> L5["⏱️ Loop 5: Standing MAIN Merger & Cron Sentinel (83ee7dd5)\n5m/60m Sync derek ⇄ pupurabbux + Daily Playwright UAT Video"]
+    U --> L5["⏱️ Loop 5: Standing MAIN Merger & Cron Sentinel (83ee7dd5)\n5m/60m Sync cpu-box ⇄ pupurabbux + Daily Playwright UAT Video"]
     U --> L6["🍿 Loop 6: Cinema XXL 16:9 + 10s Pacing (1s+8s+1s) + Audio +15%\nPlaywright Multi-Angle Camera Sim + Zero-Loop Sequencer"]
     U --> L7["📱 Loop 7: Pixel 10 & Tab S9 Ultra WebGL + SW Self-Healing\nDe-Poisoning nocache.html + Lazy GLB Cache + Portrait Scale"]
     U --> L8["👁️ Loop 8: 5-Agent Piece Clarity & Blind VLM Recognizer Swarm\nS1..S5 Visual Aids + Blind VLM Role/Color Accuracy Benchmark"]
@@ -300,6 +368,10 @@ One of my absolute favorite engineering workflows in this project is the **fully
 
 ## 💛 8. Niccolò's Game Architecture (`niccolo-game-design`)
 
+![Pizza lunch in Naples after Gemini Day: Niccolò (right, taking the selfie) with his 3D-obsessed friends and a very hungry me in yellow](assets/niccolo_gemini_day_naples_pizza.jpg)
+
+*The pizzeria table where it all started — Niccolò is the one holding the phone; I am the one holding the pizza.*
+
 To avoid the dreaded "AI Spaghetti Monster" (a monolithic 5,000-line `game.js` tangled in `if/else` chains), CarChess3D strictly enforces the rules of the [**Niccolò Game Design** skill](https://github.com/palladius/gemini-cli-palladius-public-goodies/blob/main/skills/niccolo-game-design/SKILL.md) — Managers + Event Bus, a well-known approach Niccolò pointed me to and that is beautifully laid out in Robert Nystrom's [*Game Programming Patterns*](https://gameprogrammingpatterns.com/):
 
 1. **One Manager = One Responsibility ($\le 300$ LOC per file)**:
@@ -320,7 +392,7 @@ To avoid the dreaded "AI Spaghetti Monster" (a monolithic 5,000-line `game.js` t
 Zero heavy installs, zero bundlers, zero Webpack or Vite:
 
 ```bash
-# Clone the repo and start the static server
+# Clone the repo and start the static server (game on :8000, rotating 3D models & Before/After on :8000/showcase/?view=families)
 just serve
 ```
 
@@ -329,6 +401,7 @@ Or play directly online on GitHub Pages:
 - 🐸 **Swamp Party with Captured Pieces**: [`https://palladius.github.io/carchess3d/?swamp_party=1`](https://palladius.github.io/carchess3d/?swamp_party=1)
 - 🟢 **Legal Move Dots & Capture Reticles**: [`https://palladius.github.io/carchess3d/?demo_moves=1`](https://palladius.github.io/carchess3d/?demo_moves=1)
 - 🎬 **Heroes POV Cinema & Family Soundboard**: [`https://palladius.github.io/carchess3d/showcase/?view=pov`](https://palladius.github.io/carchess3d/showcase/?view=pov)
+- 🏛️ **18-Piece Rotating 3D Showcase (`Carlesso · Classic · Swamp`)**: [`https://palladius.github.io/carchess3d/showcase/?view=families`](https://palladius.github.io/carchess3d/showcase/?view=families)
 - 📸 **Visual Progress Gallery (Round 1 → Round 4)**: [`https://palladius.github.io/carchess3d/progress.html`](https://palladius.github.io/carchess3d/progress.html)
 
 ---
@@ -337,7 +410,7 @@ Or play directly online on GitHub Pages:
 
 Two years ago, building a custom 3D video game starring your own family — complete with watertight textured meshes, skeletal rigging, event-driven architecture, a Web Worker chess AI, 36 AI battle cutscenes, baroque string music, and bilingual voice acting — would have taken an indie studio four months and tens of thousands of euros.
 
-Today, combining frontier models like [**Gemini 4**](https://blog.google/technology/google-deepmind/gemini-4/), [**Antigravity**](https://antigravity.google/)'s multi-agent orchestration, solid SRE guardrails, and ruthless adversarial critics, the entire universe came together over **a single anniversary weekend** while the human was clinking Riesling glasses in Colmar.
+Today, combining frontier models like [**Gemini 4**](https://deepmind.google/models/gemini/), [**Antigravity**](https://antigravity.google/)'s multi-agent orchestration, solid SRE guardrails, and ruthless adversarial critics, the entire universe came together over **a single anniversary weekend** while the human was clinking Riesling glasses in Colmar.
 
 ![Riccardo and Kate toasting with Alsatian Riesling in a Colmar wine bar](assets/colmar_riesling_toast.jpg)
 

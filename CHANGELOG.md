@@ -1,20 +1,107 @@
 # Changelog
 
-## [0.3.100] - 2026-11-02
+## [0.3.112] - 2026-11-18
 
-- 👑📐⚖️ **Opzione A — Reversible Head-Seated `S2` Crown Overfit & 100% Equal Piece Heights Across All 3 Manifestations & All 3 Families (`src/views/PieceClarityHelper.js`, `src/views/PieceView.js`, `src/core/Registry.js`, `tests/piece_clarity.test.mjs`, `docs/spec/SPEC.md`)**:
+- 👑📐⚖️ **Opzione A — Reversible Head-Seated `S2` Crown Overfit, Bulky Rook & Centered Oblong N/S Knight (`src/views/PieceClarityHelper.js`, `src/views/PieceView.js`, `src/utils/glbGrounding.js`, `src/core/Registry.js`, `tests/piece_clarity.test.mjs`, `docs/spec/SPEC.md`)**:
   - **Opzione A — Non-Destructive Reversible Crown Overfit (`applyOverfitCrownTuck` + `computeGroundedHeadAnchor`)**:
-    - Without altering `.glb` binaries on disk, `computeGroundedHeadAnchor` computes `seatY = headTopY - localCrownHeight * scaleY` (`1.885m` on King Riccardo `2.080m`, `1.764m` on Queen Kate `1.900m`) and `applyOverfitCrownTuck(THREE, groundedHolder, headAnchor, overfitActive)` reversibly tucks the character's original `.glb` crown/head-top vertices above `seatY` inside the opaque `S2` velvet cushion dome (`overfitCaptureRadius = 0.35m`, `innerCrownRadius`, `innerDomeHeight`) whenever `S2` / `S5` (`showUniversal3dAddon = true`) is active in 3D.
+    - Without altering `.glb` binaries on disk, `computeGroundedHeadAnchor` computes `seatY = headTopY - localCrownHeight * scaleY` and `applyOverfitCrownTuck(THREE, groundedHolder, headAnchor, overfitActive)` reversibly tucks the character's original `.glb` crown/head-top vertices above `seatY` inside the opaque `S2` velvet cushion dome whenever `S2` / `S5` (`showUniversal3dAddon = true`) is active in 3D.
     - Eliminates any "double crown" stacking on King Riccardo (`king-riccardo.glb`), Queen Kate (`queen-kate.glb`), Classic Re/Regina, and Swamp Orco/Orchessa while keeping faces, glasses, hair, and robes below `seatY` 100% untouched.
     - Switching to `OFF` or `S3` (`showUniversal3dAddon = false`) immediately restores 100% of the original `.glb` crown vertices in place (`applyOverfitCrownTuck(..., false)`).
   - **100% Identical Piece Heights Across All 3 Manifestations & All 3 Families (`carlesso`, `classic`, `swamp`)**:
-    - Every role (`k = 2.080m`, `q = 1.900m`, `r = 2.720m`, `n = 2.140m`, `b = 1.770m`, `p = 1.020m` = `PEDESTAL_HEIGHT + CANONICAL_PIECE_HEIGHTS[role]`) has the exact same total 3D height (`±0.000m`) across:
-      1. **Manifestation 1 (`GLB` with `S2 OFF` / `S3`)**: Original `.glb` crown intact at `finalMaxY`.
-      2. **Manifestation 2 (`GLB` with `S2 ON` / `S5`)**: `.glb` crown tucked inside the `S2` velvet dome + `S2` 3D crown seated at `seatY` so its top finial lands flush at `finalMaxY`.
-      3. **Manifestation 3 (`MedallionFallback` / `StoneWarrior` figures)**: Normalized via `groundAndNormalizeObject3D(..., { baseElevation: PEDESTAL_HEIGHT })` + `applyOverfitCrownTuck` to the exact same `finalMaxY`.
+    - Every role (`k = 2.080m`, `q = 1.900m`, `r = 2.720m`, `n = 2.140m`, `b = 1.770m`, `p = 1.020m` = `PEDESTAL_HEIGHT + CANONICAL_PIECE_HEIGHTS[role]`) has the exact same total 3D height (`±0.000m`) across `GLB S2 OFF`, `GLB S2 ON`, and `MedallionFallback / StoneWarrior`.
   - **100% Square-Aligned `2D` Medallions (`y = 0.04m`) & Simplified Single-Icon Default**:
     - Pressing `📐 2D` (`#hud-top-btn`) automatically toggles ON the board-level (`y = ZENITH_DISC_BOARD_Y = 0.04m`) 2D tournament medallions with zero perspective parallax offset and a single centered upright icon (`♚ ♛ ♜ ♝ ♞ ♟`), while keeping role letters + Braille (`K ⠇ .. P ⠏`) as an opt-in accessibility setting (`#hud-setup-letters-toggle`).
-  - **TDD Verification (`tests/piece_clarity.test.mjs`)**: Added `Opzione A & Equal Piece Heights: all 18 GLBs (3 families × 6 roles) + S2 ON/OFF + Fallbacks have identical canonical heights and reversible crown tuck` testing all 18 `.glb` binaries on disk across `carlesso`, `classic`, and `swamp`.
+
+## [0.3.111] - 2026-11-14
+
+- 📱⚡ **Lite 3D Performance URL Flag (`src/main.js`)**:
+  - Committed the `?lite=1` / `?lite3d=1` / `?quality=low` mode in `src/main.js` (forces `pixelRatio = 0.75`, disables real-time shadow maps, and locks `effectiveLod = 'low'` 10k GLBs).
+
+## [0.3.110] - 2026-11-14
+
+- 🔄⚖️ **Interactive Localhost Before/After 3D Turntable Showcase (`showcase/index.html`, `assets/models/archive/before_v03104/*.glb`)**:
+  - Restored all 13 legacy pre-remaster `"Before"` `.glb` meshes under `assets/models/archive/before_v03104/` (automatically excluded from `gh-pages` runtime builds by `scripts/publish_pages.py`) and updated `showcase/?view=families` (`#carlesso`, `#classic`, `#swamp`) so each remastered piece spins interactively side-by-side next to its `"Before"` baseline in localhost (while centering gracefully if `archive/` is absent on GitHub Pages).
+- 📝✨ **Article Integration & 3 Lessons Learnt (`article/ARTICLE.md`)**:
+  - Resolved `TODO(2026-11-13)` in `article/ARTICLE.md`: integrated the `"Faccia Butterata"` Mode B photo-grafting forensic postmortem (Lesson Learnt #1), the `+30%` Adversarial `3d-builder` vs `3d-eval-critic` Swarm remaster results across 13 pieces, the `dehighlight_utils.py` opaque-JPEG blue-channel collapse fix (Lesson Learnt #2), and 2-up split-sheet cropping (Lesson Learnt #3), along with Before/After comparison boards and 360° turntable GIFs.
+- 🧹 **`PieceManager.js` LOC Hygiene (`src/managers/PieceManager.js`)**: Trimmed 3 redundant blank lines (`302 -> 299` LOC) to comply with Niccolò's `<= 300` LOC manager cap.
+
+## [0.3.109] - 2026-11-13
+
+- 📏⚙️ **Skill `niccolo-game-design` v0.3.0 — "Measure, don't guess"**: `QualityManager` in the canonical manager set, §6 benchmark-driven Auto in `references/glb-lod-decimation-blender.md`, 2 review-checklist items + 1 anti-pattern (device sniffing in Views). Skill only, no game code changed.
+
+## [0.3.108] - 2026-11-13
+
+- 🏛️👑✨ **Milestone 7 — Classic & Carlesso 6-Piece Adversarial 3D Remaster (`assets/models/classic/*.glb`, `assets/models/*.glb`, `docs/models-provenance.yaml`, `article/SHOWCASE_SWAMP_3D_REMASTER.md`)**:
+  - Audited all Classic and Carlesso pieces via `3d-eval-critic` (`just eval3d`), reconstructed all 6 pieces that scored `< 8.5/10` using single-figure cropped front views + `Hunyuan3D-2.0 (Shape + Paint RGBA Delighting) + Blender 4.0 QEC (~59.3k faces)`, and promoted all 6 (+ `-10k.glb` / `-50k.glb` LOD tiers) after Critic approval:
+    - **Classic Knight (`knight-classic-cavallo.glb`)**: `4.82 -> 8.79/10` (**`+82.4%`**, replaced Mode A 2.5D SDF potato blob & snout UV seam with carved 3D marble warhorse).
+    - **Classic Rook (`rook-classic-torre.glb`)**: `5.60 -> 8.67/10` (**`+54.8%`**, `+82.5%` geometric sculpt; replaced melted marshmallow blob with 3D Ghibelline merlons, recessed windows, and cupola lantern).
+    - **Carlesso Bishop (`bishop-ale-1.glb`)**: `5.76 -> 8.54/10` (**`+48.3%`**, eliminated forehead and left-cheek black mesh craters, `-53.1%` high-frequency blotch energy).
+    - **Classic Pawn (`pawn-classic-pedone.glb`)**: `5.95 -> 8.55/10` (**`+43.7%`**, crisp radially symmetric marble sphere, double-ringed gold collar, and tiered base).
+    - **Carlesso Pawn (`pawn-puffin.glb`)**: `6.78 -> 8.59/10` (**`+26.7%`**, `10.0/10` geometric sculpt; upgraded coarse 13.2k faceted mesh to 59.3k smooth plush feathers & steel morion helmet).
+    - **Carlesso Rook (`rook-pupurabbu.glb`)**: `7.61 -> 8.52/10` (**`+12.0%`**, eliminated black non-manifold chest fur holes and reduced `93.7k -> 59.3k` faces).
+
+## [0.3.107] - 2026-11-13
+
+- 🐸🏰✨ **Swamp Family 6/6 Adversarial 3D Remaster (`assets/models/swamp/*.glb`, `docs/models-provenance.yaml`, `docs/qa-scores.swamp.yaml`, `article/SHOWCASE_SWAMP_3D_REMASTER.md`)**:
+  - Reconstructed all 6 canonical Swamp Parody pieces via local **Hunyuan3D-2.0 (`Shape + Paint`) + Blender 4.0 QEC (~58k faces)** + `-10k.glb` LOD tiers, audited and approved by the read-only `3d-eval-critic` under the `+30%` GPTEval3D / T3Bench gate:
+    - **Knight (`knight-swamp-asinello.glb`)**: `5.68 -> 8.70/10` (**`+53.2%`**, front-facing 40-teeth grin & tournament saddle).
+    - **Rook (`rook-swamp-draghessa.glb`)**: `5.73 -> 8.66/10` (**`+51.1%`**, coiled ruby dragon on crenellated swamp tower).
+    - **Pawn (`pawn-swamp-tappo.glb`)**: `5.84 -> 8.77/10` (**`+50.2%`**, short herald on royal decree books).
+    - **Bishop (`bishop-swamp-focaccina.glb`)**: `5.83 -> 8.63/10` (**`+48.0%`**, gingerbread/focaccia swashbuckler).
+    - **King (`king-swamp-orco.glb`)**: `5.90 -> 8.55/10` (**`+44.9%`**, olive-green ogre King with crown & tunic).
+    - **Queen (`queen-swamp-orchessa.glb`)**: `6.33 -> 8.69/10` (**`+37.3%`**, `+57.2%` geometric sculpt; eliminated legacy 2.5D mirrored-back face artifact).
+- 🐛🎨 **Lesson Learnt #2 — Opaque-JPEG `dehighlight_utils.py` Blue-Channel Collapse Fix (`tools/model-pipeline/local/hunyuan_paint.py`, `tools/model-pipeline/swamp/conform_swamp_contract.py`)**:
+  - Diagnosed and fixed a critical color-shift bug in Tencent's `Hunyuan3D-2` texture pipeline where passing opaque RGB JPEGs with dark studio backgrounds bypassed `recenter_image()` and caused `Light_Shadow_Remover` + `recorrect_rgb()` to crush the Blue channel (`mean B ≈ 7.8`). Running `BackgroundRemover()` (`rembg`) before `Hunyuan3DPaintPipeline` converts inputs to transparent `RGBA`, restoring true albedo colors.
+
+## [0.3.106] - 2026-11-13
+
+- 🪶📦 **Slim GitHub Pages Publish & Lighter Battle Assets (`scripts/publish_pages.py`, `scripts/check.py`, `justfile`, `assets/battles/`, closes #27 size risk)**:
+  - Added [`scripts/publish_pages.py`](scripts/publish_pages.py) (`just publish-pages`) to publish a runtime-only `gh-pages` tree (excluding `tools/model-pipeline/`, `article/`, `docs/`, tests, and `assets/*/archive/`, `assets/battles/refs/`), shrinking the published GitHub Pages site from **1028.8 MB** (over GitHub's 1 GB cap) down to **320.1 MB**.
+  - Added an automated Pages runtime size budget check (`<= 650 MB`) to `scripts/check.py` (`just test`).
+  - Optimized all 71 battle keyframe poster PNGs (`100.5 MB → 15.2 MB`) and re-encoded oversized MP4 battle videos (`107.7 MB → 81.3 MB`, 720p H.264 `+faststart` with audio preserved) for faster loading for all players.
+- 🎥👨‍👩‍👦‍👦 **Family Orbit v3.1 Re-render on RTX 5080 (`article/assets/gallery/family_orbit*`, closes #49)**:
+  - Re-rendered `scripts/family_orbit_video.py` (v3.1 asymmetric opening portrait `2406b27`) with the promoted clean 60k PBR King Riccardo (`v0.3.105`): t=0–2s frames **Seby · Ale · Riccardo · Kate** (one of each family member, zero duplicate Ale) followed by a smooth 360° zoom-out to the Zurich skyline.
+  - Updated `article/assets/gallery/family_orbit.{mp4,gif}`, `family_orbit_hero.gif` (6.3 MB ≤ 8 MB), and `family_orbit_poster.jpg`.
+
+## [0.3.105] - 2026-11-13
+
+- 👑✨ **Clean Stylized PBR King Riccardo Promotion (`assets/models/king-riccardo*.glb`, `docs/models-provenance.yaml`)**:
+  - Replaced the legacy blotchy photo-grafted King Riccardo mesh with the 60,000-face clean stylized PBR model baked via Hunyuan3D-2 Paint on the local RTX 5080 (`MD5: a48abe4c2b334640c01d9ce2dee6fc7d`, 3.9 MB), along with regenerated `-10k.glb` and `-50k.glb` LOD tiers.
+  - Eliminated the three root causes of the "faccia butterata" bug (`xatlas` frontal shell UV seam tearing, `bmesh.ops.remove_doubles` collapsing UV seam vertices, and high-frequency photographic skin noise clashing with Three.js lighting), achieving **+83.6% improvement in facial skin smoothness** (`2.86 -> 5.25/10`) and **-52.6% reduction in high-frequency blotch energy** (`0.0344 -> 0.0163`).
+- 🧪⚖️ **Literature-Grounded 3D Evaluation Benchmark & Autonomous Swarm `/goal` (`tools/model-pipeline/critic/eval3d_benchmark.py`, `etc/prompts/GOAL_ADVERSARIAL_3D_SWARM.md`, `justfile`)**:
+  - Added `just eval3d` (`eval3d_benchmark.py`), combining objective photometric/geometric metrics (T³Bench multi-view coherence, Garland & Heckbert polygon budget hygiene, and the new Clay-Subtracted Laplacian *"Anti-Butterato"* Face Smoothness metric on 6-panel forensic renders) with GPTEval3D-style Gemini Multimodal pairwise A/B judgment and an automated `+30%` improvement gate.
+  - Added `etc/prompts/GOAL_ADVERSARIAL_3D_SWARM.md` for full-day unattended Builder-vs-Critic 3D reconstruction swarms.
+- 📝📸 **Article Lesson Learnt Dossier & `TODO(2026-11-13)` (`article/ARTICLE.md`, `article/LESSON_LEARNT_FACE_GRAFTING.md`, `article/assets/riccardo_clean_*`)**:
+  - Added `article/LESSON_LEARNT_FACE_GRAFTING.md` with forensic comparison boards (`riccardo_clean_vs_broken_comparison.png`, `riccardo_face_forensics.png`, `riccardo_clean_turntable.gif`) and `TODO(2026-11-13)` in `article/ARTICLE.md`.
+
+## [0.3.104] - 2026-11-03
+
+- 🎬⚔️🎯 **Combat Fighter Calibration: Higher Visibility (Opacity 0.42) & Compact Scale (0.88x) (`src/views/VFXPoolView.js`, `tests/combat.test.mjs`)**:
+  - Decreased fighter translucency from 72% down to 58% (`opacity = 0.42`, up from `0.28`), bringing out sharp character textures, expressions, and weapon details while keeping the 16:9 movie completely visible.
+  - Reduced default hero combat scale from `1.52x` to a compact `0.88x`, creating a sleek pocket-stage in the lower foreground that avoids blocking key background action.
+  - Updated combat integration tests and added comparison triptych asset (`article/assets/before_after/combat_transparency_tuned_triptych.png`).
+
+## [0.3.103] - 2026-11-02
+
+- 🎬⚔️✨ **Holographic Combat Cinema & Viewport Maximization (`src/views/VeoCinemaView.js`, `src/views/VFXPoolView.js`, `src/views/ZurichSwampView.js`, `scripts/critic_combat_transparency.py`)**:
+  - **Screen Maximization**: Dynamic 16:9 aspect-fit geometry calibrated directly to the camera viewport (`camera.aspect` & vertical FOV); removed artificial dark radial gradient in `VeoCinemaView` and hid theater casing (`frameGroup`) and halo mesh during combat cutscenes so videos fill the viewport edge-to-edge.
+  - **Translucent 3D Holographic Clashes**: 3D fighters now render in front of the video with ethereal translucency (`opacity = 0.28`, `depthWrite = false`, rim emissive glow), allowing 100% of the cinematic battle film behind them to be clearly visible without obstruction.
+  - **Pedestal & Lower-Half De-cluttering**: Automatically hides solid piece pedestals, floating billboards, and wreaths during cutscenes; non-fighting neighboring pieces fade to gentle translucency (`opacity ~ 0.15`), and chess altar tiles support complete translucency (`opacity = 0.0` / invisible tiles).
+  - **Adversarial Judge Agent (`scripts/critic_combat_transparency.py`)**: Benchmarked 4 transparency & scale configurations via headless hardware-accelerated Chrome (RTX 5080); Candidate C (Balanced Hologram, $\alpha=0.28$, no pedestals) selected as the optimal visual balance, and generated Before/After showcase comparison assets (`article/assets/before_after/combat_transparency_before_after.png`, `transparency_matrix_4way.png`).
+
+## [0.3.102] - 2026-11-02
+
+- 🔒📝 **Public-repo privacy scrub & article timeline fix (`article/`, `CHANGELOG.md`, ricc.rocks post)**:
+  - Renamed `article/DEREK_JETSKI_FORENSICS.md` → `article/ANTIGRAVITY_FORENSICS.md`; replaced every "Jetski" with "Antigravity" and the work-machine hostname with a neutral `cpu-box` ("a second, GPU-less but beefier Linux box"); removed `article/DEREK_TODO.md`, `article/sources/derek_chats_list.md` and `article/sources/telemetry/derek_chats_index.json` (verbatim prompt dumps with personal/internal references).
+  - `/goal` sprint section rewritten as a bullet timeline with corrected totals: **38 min to a playable game (10:31 → 11:09)**, **1 h 47 min to a critic-approved 9.9/10 (→ 12:18)**; links the full `/goal` prompt (`etc/prompts/GOAL_BUILD_CARCHESS3D.md`).
+
+## [0.3.101] - 2026-11-02
+
+- 📝 **AGENTS.md: Video Demo 3D rule updated to the v3 choreography (#49)**: front eye-level close-up on the faces → single 360° orbit zooming out to the Zurich skyline (replaces the stale swoop-in + `-150° → +150°` rule from an uncommitted /learn). Notes `env SECONDS=12` (bash special var) and the ≤8 MB hero GIF budget.
+
+## [0.3.100] - 2026-11-02
+
+- 🎥👨‍👩‍👦‍👦 **Family orbit v3 re-render (#49)** (`article/assets/gallery/family_orbit.{mp4,gif}`, `family_orbit_hero.gif`, `family_orbit_poster.jpg`): re-rendered on the RTX 5080 with the v3 choreography from `scripts/family_orbit_video.py` — starts **front, close-up at eye level** on the four faces (~2s hold), then one smooth **360° orbit** zooming out and rising to a wide shot with the Zurich skyline. No aerial swoop-in, no piece hops (`activeTweens` cleared). Hero GIF re-tuned to `fps=8, 560px, 80 colors` (6.6 MB, under the 8 MB budget); poster = frame at t=1s (front portrait). Same 4 files copied to the ricc.rocks blog post.
 
 ## [0.3.99] - 2026-10-29
 
@@ -135,7 +222,7 @@
 ## [0.3.89] - 2026-10-19
 
 - 🚀⚡ **Multi-Tier GLB LODs, Hardware Benchmark & Auto-Heuristic (fixes #39, idea by Niccolò)**:
-  - **Headless `DeviceCapabilityHelper` (`src/core/DeviceCapabilityHelper.js`, `tests/device_capability.test.mjs`)**: Classifies device hardware into `low` (~10k poly, mobile phones), `medium` (~50k poly, iPads/tablets, low-RAM laptops), and `high` (~1000k poly/full resolution, desktop workstations) with zero DOM/WebGL imports.
+  - **Headless `DeviceCapabilityHelper` (`src/core/DeviceCapabilityHelper.js`, `tests/device_capability.test.mjs`)**: Classifies device hardware into `low` (~10k poly, mobile phones), `medium` (~50k poly, iPads/tablets, low-RAM laptops), and `high` (~1000k poly/full resolution, desktop machines) with zero DOM/WebGL imports.
   - **Dynamic Multi-Tier GLB Resolution in Registry & PieceManager (`src/core/Registry.js`, `src/managers/PieceManager.js`, `src/views/PieceView.js`)**: Added `resolvePieceGlbForLod` and `QUALITY_TIER_CHANGED` event bus integration, resolving tiered models seamlessly while preserving variants and factions.
   - **Gear Override (Rotella ⚙️) Quality Controls in Settings (`src/listeners/HudListener.js`, `tests/hud_settings.test.mjs`)**: Added interactive 3D Quality selector in Settings modal with bilingual Italian/English labels, `localStorage` persistence, and `?quality=low|medium|high|auto` URL query parameter support.
   - **LOD Decimation & Benchmark CLI Tooling (`tools/model-pipeline/lod/benchmark_lod.py`, `tools/model-pipeline/lod/decimate_lod.py`, `docs/LOD_BENCHMARK.md`, `tests/test_lod_benchmark.py`)**: Added benchmark measuring file sizes, gzip compression, vertex/triangle counts, and binary parsing timings.
@@ -201,7 +288,7 @@
 
 ## [0.3.80] - 2026-10-16
 
-- 🔒 **Privacy scrub `article/` (MAIN agent review del merge `write_family_3d_article`)**: redatti 43 riferimenti interni rimasti nei dossier (`article/sources/derek_chats_list.md`, `article/sources/telemetry/*_chats_index.json`, `iterations_log.md`, `ARTICLE.md`, `INVESTIGATION.md`, `list_carchess_chats.py`): short-link interni → `<internal-link>`, link a Docs/Drive privati → `<private-doc-link>`, path corp → `<corp-path>`, path assoluti del disco esterno/home → `<external-ssd>` / `<home>`. Nessun cambiamento al gioco.
+- 🔒 **Privacy scrub `article/` (MAIN agent review del merge `write_family_3d_article`)**: redatti 43 riferimenti interni rimasti nei dossier (`article/sources/chats_list.md`, `article/sources/telemetry/*_chats_index.json`, `iterations_log.md`, `ARTICLE.md`, `INVESTIGATION.md`, `list_carchess_chats.py`): short-link interni → `<internal-link>`, link a Docs/Drive privati → `<private-doc-link>`, path corp → `<corp-path>`, path assoluti del disco esterno/home → `<external-ssd>` / `<home>`. Nessun cambiamento al gioco.
 
 ## [0.3.79] - 2026-10-15
 
@@ -238,9 +325,9 @@
 
 ## [0.3.76] - 2026-10-15
 
-- 📰🧹 **Article Unification, Privacy Sanitization, Antigravity Daily UAT Section & `ricc.rocks` Sync (`article/ARTICLE.md`, `article/DEREK_TODO.md`, `article/list_carchess_chats.py`, `article/sources/chats_list.md`, `article/sources/derek_chats_list.md`)**:
-  - Fixed Python syntax error in `article/list_carchess_chats.py` and filtered out 251 unrelated personal sessions from `article/sources/chats_list.md` and `article/sources/telemetry/chats_index.json` (`-23,041` lines), keeping only the **22 true `pupurabbux` CarChess3D sessions** and exporting the **54 `derek` CarChess3D sessions** (`article/sources/derek_chats_list.md`).
-  - Unified `article/ARTICLE.md` with the 8 autonomous Antigravity loops/Swarms on `derek`, the 16:9 Hero Banner (`article_hero_banner_16x9.png`), the "Vero UAT" photo of Ale & Seby (`kids_playing_carchess3d.jpg`), the `S1..S5` Blind VLM benchmark (`clarity_comparison_0deg_30deg.png`), and a dedicated section on the **Autonomous Antigravity Daily UAT Review** via GitHub Issues ([`label:"gemini-uat"`](https://github.com/palladius/carchess3d/issues?q=state%3Aopen%20label%3A%22gemini-uat%22), Issues `#18` & `#36`).
+- 📰🧹 **Article Unification, Privacy Sanitization, Antigravity Daily UAT Section & `ricc.rocks` Sync (`article/ARTICLE.md`, `article/DEREK_TODO.md`, `article/list_carchess_chats.py`, `article/sources/chats_list.md`, `article/sources/chats_list.md`)**:
+  - Fixed Python syntax error in `article/list_carchess_chats.py` and filtered out 251 unrelated personal sessions from `article/sources/chats_list.md` and `article/sources/telemetry/chats_index.json` (`-23,041` lines), keeping only the **22 true `pupurabbux` CarChess3D sessions** and exporting the **54 `cpu-box` CarChess3D sessions** (`article/sources/chats_list.md`).
+  - Unified `article/ARTICLE.md` with the 8 autonomous Antigravity loops/Swarms on `cpu-box`, the 16:9 Hero Banner (`article_hero_banner_16x9.png`), the "Vero UAT" photo of Ale & Seby (`kids_playing_carchess3d.jpg`), the `S1..S5` Blind VLM benchmark (`clarity_comparison_0deg_30deg.png`), and a dedicated section on the **Autonomous Antigravity Daily UAT Review** via GitHub Issues ([`label:"gemini-uat"`](https://github.com/palladius/carchess3d/issues?q=state%3Aopen%20label%3A%22gemini-uat%22), Issues `#18` & `#36`).
   - Synced the article and all assets to `ricc.rocks` (`zzo.ricc.rocks`) in unlisted `under_review` mode (`build: { list: never, render: always }`) and marked `article/DEREK_TODO.md` completed.
 
 ## [0.3.75] - 2026-10-15
@@ -251,7 +338,7 @@
 ## [0.3.74] - 2026-10-15
 
 - 🚨⏱️🍷 **Post-Mortem Forense SRE `article/INVESTIGATION.md` & Diario Parallelo Colmar vs Loop Agentici (`article/INVESTIGATION.md`, `article/ARTICLE.md`, `article/DEREK_TODO.md`)**:
-  - Redatto il Post-Mortem Blameless in formato Google SRE (`article/INVESTIGATION.md`, `PoMo-20261009-CARCHESS3D`) con i timestamp al singolo secondo (`TZ=Europe/Zurich CEST`) di tutti i **10 Loop Agentici** eseguiti tra `derek` e `pupurabbux` dal `2026-10-09 15:34:37` al `2026-10-15 12:47:36`.
+  - Redatto il Post-Mortem Blameless in formato Google SRE (`article/INVESTIGATION.md`, `PoMo-20261009-CARCHESS3D`) con i timestamp al singolo secondo (`TZ=Europe/Zurich CEST`) di tutti i **10 Loop Agentici** eseguiti tra `cpu-box` e `pupurabbux` dal `2026-10-09 15:34:37` al `2026-10-15 12:47:36`.
   - Aggiunto in `article/INVESTIGATION.md` e `article/ARTICLE.md` il **Diario Parallelo Giorno per Giorno (Venerdì 9 → Giovedì 15 Ottobre)** che affianca la vita reale a Colmar con Kate (con segnaposto `<foto: ...>` e la foto reale del Vero UAT di Ale & Seby al tablet) alle finestre di autonomia totale dei loop (`16h 33m` Venerdì notte, `3h 12m` Sabato mattina con 4 loop simultanei, `0h 47m` Swarm 6×6 + `10h 53m` cena di anniversario, `1h 46m` Veo notturno + `2h 38m` Video Critic a colazione + `2h 09m` Face-Grafting biometrico durante il viaggio in auto Colmar → Zurigo, `11h 50m` RTX 5080 a LED spenti Martedì notte, `3h 22m` Swarm Chiarezza `S1..S5`).
 
 ## [0.3.73] - 2026-10-15
@@ -303,8 +390,8 @@
 
 ## [0.3.69] - 2026-10-14
 
-- 🕵️‍♂️📊 **Dossier Forense Completo di Jetski su `derek` (`article/DEREK_JETSKI_FORENSICS.md`, `article/SHOWCASE_BEFORE_AFTER.md`)**:
-  - Analizzati tutti i log `.jsonl` delle sessioni Jetski eseguite sulla workstation `derek` (`~/.gemini/jetski/brain/*/transcript.jsonl`) dal `2026-10-09` al `2026-10-14` per estrarre l'intera telemetria, i `/goal`, gli Swarm multi-agente e i loop avversari VLM/audio/biometrici di CarChess3D:
+- 🕵️‍♂️📊 **Dossier Forense Completo di Antigravity su `cpu-box` (`article/ANTIGRAVITY_FORENSICS.md`, `article/SHOWCASE_BEFORE_AFTER.md`)**:
+  - Analizzati tutti i log `.jsonl` delle sessioni Antigravity eseguite sulla machine `cpu-box` (`~/.gemini/antigravity/brain/*/transcript.jsonl`) dal `2026-10-09` al `2026-10-14` per estrarre l'intera telemetria, i `/goal`, gli Swarm multi-agente e i loop avversari VLM/audio/biometrici di CarChess3D:
     - **41 sessioni totali** (`16` orchestratori/umani + `25` subagent/Swarm worker), **12.868 step**, **232 prompt umani**, **46,77M token di input freschi**, **713,28M token letti da cache (93,8% hit rate)** e **5,34M token di output**.
     - Ricostruiti in dettaglio gli **8 Loop Complessi** (`/roastme` + `/goal` v1 con 4 subagent 3D + 4 round di Art Critic `6.2 -> 9.9/10`; Native Swarm 5-worker per Issue `#10`–`#16`; Pipeline 36 battaglie Nano Banana + Veo 3.1 con Video Critic `4930d699`; Swarm Multi-Modello `fable-5.1-high` + Mode A/B local SDF & Face-Grafting + `riccardo-likeness-critic`; Standing MAIN Merger & Daily Playwright UAT `83ee7dd5`; Cinema XXL `10s` + Audio `+15%` zero-loop; Simulazione Mobile Pixel 10 / Galaxy Tab S9 Ultra + SW fix; 5-Agent Blind VLM Piece Recognizer Swarm `S1..S5`).
     - Catalogati i prompt testuali originali più belli ed emblematici di Riccardo come materiale pronto per la stesura dell'articolo.
@@ -1219,7 +1306,7 @@
 
 ## [0.1.14] - 2026-10-10
 
-- 🔀 Merged `origin/vlm-critic` into `main` with `conductor/` SDD setup (Forged with Argon ✨), reconciling version history, adding `UV_INDEX_URL=https://pypi.org/simple` to `just critic` for Derek compatibility, and removing the superseded root `tools/model-pipeline/critic_vlm.py` draft in favor of `tools/model-pipeline/critic/critic_vlm.py`.
+- 🔀 Merged `origin/vlm-critic` into `main` with `conductor/` SDD setup (Forged with Argon ✨), reconciling version history, adding `UV_INDEX_URL=https://pypi.org/simple` to `just critic` for cpu-box compatibility, and removing the superseded root `tools/model-pipeline/critic_vlm.py` draft in favor of `tools/model-pipeline/critic/critic_vlm.py`.
 - 🎼 **Conductor SDD Setup (Forged with Argon ✨)**: initialized `conductor/` (`index.md`, `product.md`, `product-guidelines.md`, `tech-stack.md`, `workflow.md`, and `code_styleguides/`), incorporating `ABORTED_CONDUCTOR_SPECS.md` (Mode 1 Playable Chessboard + Mode 2 3D WOW Mode & Turntable Inspector, rigged Bishop Ale `bishop-ale-rigged.glb`, and `niccolo-game-design` Managers + Typed Event Bus architecture).
 - 🇨🇭🐸 **Zurich Enchanted Swamp & 16:9 Veo 3D Cinema**: defined the v1 scope (*Carlesso Family* vs *Classic Stone Wizard Chess* set, max 6×6 combinations), the special **Seby ↔ Pupurabbu** best-friends cuddle bond, the Lyria 3 bilingual (IT/EN) theme song for Ale & Seby, and the 16:9 background 3D Cinema screen projecting Veo battle clips tracked via `assets/battles/manifest.yaml` MD5 hashes.
 
