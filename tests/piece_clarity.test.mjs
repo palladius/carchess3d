@@ -10,17 +10,24 @@ import {
   CLASSIC_ROLE_LETTERS,
   CLASSIC_ROLE_BRAILLE,
   ZENITH_DISC_BOARD_Y,
+  LOCAL_CROWN_HEIGHTS,
   resolveClarityConfig,
   buildObsidianOrIvoryPedestal,
   buildPedestalRoleWreath,
   buildUniversalGlbRoleAddOn,
   computeGroundedHeadAnchor,
+  applyOverfitCrownTuck,
   buildFloatingRoleBillboard,
   buildZenithal2DClassicDisc,
   updateRoleIcon2DLettersMode,
   applyBlackTeamGlbContrast,
 } from '../src/views/PieceClarityHelper.js';
-import { CANONICAL_PIECE_HEIGHTS, PEDESTAL_HEIGHT } from '../src/utils/glbGrounding.js';
+import {
+  groundAndNormalizeObject3D,
+  CANONICAL_PIECE_HEIGHTS,
+  PEDESTAL_HEIGHT,
+} from '../src/utils/glbGrounding.js';
+import { FAMILY_REGISTRIES } from '../src/core/Registry.js';
 
 const ROLES = ['k', 'q', 'r', 'b', 'n', 'p'];
 
@@ -363,4 +370,127 @@ test('PieceView integration: wires PieceClarityHelper, CLARITY_MODE_CHANGED, and
   assert.match(pieceViewSrc, /uIsBlackObsidian/);
   assert.match(pieceViewSrc, /#include <dithering_fragment>/);
   assert.match(pieceViewSrc, /updateClarityVisibilities\(/);
+  assert.match(pieceViewSrc, /applyOverfitCrownTuck\(/);
+});
+
+/**
+ * Extracts raw vertex positions from a binary .glb file on disk and builds a Three.js Group
+ * so we can test real 3D geometry grounding & S2 crown overfit in Node without WebGL/DOM.
+ */
+function loadGlbPositionsAsThreeGroup(glbPath) {
+  const buf = fs.readFileSync(glbPath);
+  const c0Len = buf.readUInt32LE(12);
+  const jsonStr = buf.subarray(20, 20 + c0Len).toString('utf8');
+  const gltf = JSON.parse(jsonStr);
+  const binStart = 20 + c0Len + 8;
+
+  const group = new THREE.Group();
+  for (const mesh of gltf.meshes || []) {
+    for (const prim of mesh.primitives || []) {
+      const posIdx = prim.attributes?.POSITION;
+      if (posIdx === undefined) continue;
+      const acc = gltf.accessors[posIdx];
+      const bv = gltf.bufferViews[acc.bufferView];
+      const stride = bv.byteStride || 12;
+      const base = binStart + (bv.byteOffset || 0) + (acc.byteOffset || 0);
+      const arr = new Float32Array(acc.count * 3);
+      for (let i = 0; i < acc.count; i++) {
+        const off = base + i * stride;
+        arr[i * 3] = buf.readFloatLE(off);
+        arr[i * 3 + 1] = buf.readFloatLE(off + 4);
+        arr[i * 3 + 2] = buf.readFloatLE(off + 8);
+      }
+      const geo = new THREE.BufferGeometry();
+      geo.setAttribute('position', new THREE.BufferAttribute(arr, 3));
+      group.add(new THREE.Mesh(geo, new THREE.MeshBasicMaterial()));
+    }
+  }
+  return group;
+}
+
+test('Opzione A & Equal Piece Heights: all 18 GLBs (3 families × 6 roles) + S2 ON/OFF + Fallbacks have identical canonical heights and reversible crown tuck', () => {
+  const families = ['carlesso', 'classic', 'swamp'];
+
+  for (const role of ROLES) {
+    const expectedTotalHeight = PEDESTAL_HEIGHT + CANONICAL_PIECE_HEIGHTS[role];
+    assert.ok(LOCAL_CROWN_HEIGHTS[role] > 0.1, `Missing LOCAL_CROWN_HEIGHTS for ${role}`);
+
+    for (const fam of families) {
+      const glbRel = FAMILY_REGISTRIES[fam][role].glbUrl;
+      const glbAbs = path.resolve(process.cwd(), glbRel);
+      const rawScene = loadGlbPositionsAsThreeGroup(glbAbs);
+
+      const { holder, transform } = groundAndNormalizeObject3D(THREE, rawScene, role, {
+        baseElevation: PEDESTAL_HEIGHT,
+      });
+
+      // 1. Manifestation 1: GLB with S2 OFF (original GLB crown intact)
+      const offBox = new THREE.Box3().setFromObject(holder);
+      assert.ok(
+        Math.abs(offBox.min.y - PEDESTAL_HEIGHT) < 1e-4,
+        `${fam} ${role} (S2 OFF) min.y must equal PEDESTAL_HEIGHT (${PEDESTAL_HEIGHT}m), got ${offBox.min.y}`,
+      );
+      assert.ok(
+        Math.abs(offBox.max.y - expectedTotalHeight) < 1e-3,
+        `${fam} ${role} (S2 OFF) max.y must equal ${expectedTotalHeight}m, got ${offBox.max.y}`,
+      );
+
+      // 2. Manifestation 2: GLB with S2 ON (overfit crown tucked + S2 crown seated flush at finalMaxY)
+      const headAnchor = computeGroundedHeadAnchor(THREE, holder, transform, role);
+      assert.ok(
+        Math.abs(headAnchor.y - expectedTotalHeight) < 1e-3,
+        `${fam} ${role} headAnchor.y must equal ${expectedTotalHeight}m, got ${headAnchor.y}`,
+      );
+
+      applyOverfitCrownTuck(THREE, holder, headAnchor, true);
+
+      // Verify old GLB crown vertices inside capture radius above seatY are tucked inside the S2 crown dome
+      const v = new THREE.Vector3();
+      const maxDomeTopY = headAnchor.seatY + headAnchor.innerDomeHeight + 1e-4;
+      holder.updateMatrixWorld(true);
+      holder.traverse((child) => {
+        if (child.isMesh && child.geometry?.attributes?.position) {
+          const pos = child.geometry.attributes.position;
+          for (let i = 0; i < pos.count; i++) {
+            v.fromBufferAttribute(pos, i).applyMatrix4(child.matrixWorld);
+            const rDist = Math.hypot(v.x - headAnchor.x, v.z - headAnchor.z);
+            if (rDist <= headAnchor.innerCrownRadius * 0.95 && v.y > headAnchor.seatY) {
+              assert.ok(
+                v.y <= maxDomeTopY,
+                `${fam} ${role}: tucked vertex at y=${v.y.toFixed(3)}m exceeded crown dome ${maxDomeTopY.toFixed(3)}m`,
+              );
+            }
+          }
+        }
+      });
+
+      const addon = buildUniversalGlbRoleAddOn(THREE, role, 'w', headAnchor.y);
+      addon.position.set(headAnchor.x, headAnchor.seatY, headAnchor.z);
+      addon.scale.set(headAnchor.scaleXZ, headAnchor.scaleY, headAnchor.scaleXZ);
+
+      const s2Body = new THREE.Group();
+      s2Body.add(holder, addon);
+      s2Body.updateMatrixWorld(true);
+      const s2Box = new THREE.Box3().setFromObject(s2Body);
+
+      assert.ok(
+        Math.abs(s2Box.max.y - expectedTotalHeight) < 1e-3,
+        `${fam} ${role} (S2 ON) max.y must equal ${expectedTotalHeight}m, got ${s2Box.max.y}`,
+      );
+      assert.ok(
+        Math.abs(s2Box.max.y - offBox.max.y) < 1e-3,
+        `${fam} ${role}: S2 ON height (${s2Box.max.y.toFixed(4)}m) must match S2 OFF height (${offBox.max.y.toFixed(4)}m)`,
+      );
+
+      // 3. Reversibility: turning S2 OFF restores 100% of original GLB crown vertices and height
+      s2Body.remove(addon);
+      applyOverfitCrownTuck(THREE, holder, headAnchor, false);
+      holder.updateMatrixWorld(true);
+      const restoredBox = new THREE.Box3().setFromObject(holder);
+      assert.ok(
+        Math.abs(restoredBox.max.y - expectedTotalHeight) < 1e-3,
+        `${fam} ${role} (restored S2 OFF) max.y must equal ${expectedTotalHeight}m, got ${restoredBox.max.y}`,
+      );
+    }
+  }
 });

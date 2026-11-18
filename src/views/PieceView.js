@@ -43,6 +43,7 @@ import {
   buildPedestalRoleWreath,
   buildUniversalGlbRoleAddOn,
   computeGroundedHeadAnchor,
+  applyOverfitCrownTuck,
   buildFloatingRoleBillboard,
   buildZenithal2DClassicDisc,
   updateRoleIcon2DLettersMode,
@@ -449,8 +450,15 @@ export class PieceView {
       if (ud.pedestal) {
         ud.pedestal.visible = !show2d;
       }
+      const showOverfitAddon = Boolean(cfg.showUniversal3dAddon && !show2d);
       if (ud.universalRoleAddOn) {
-        ud.universalRoleAddOn.visible = Boolean(cfg.showUniversal3dAddon && !show2d);
+        ud.universalRoleAddOn.visible = showOverfitAddon;
+      }
+      if (ud.glbHolder && ud.headAnchor) {
+        applyOverfitCrownTuck(THREE, ud.glbHolder, ud.headAnchor, showOverfitAddon);
+      }
+      if (ud.fallbackFigure && ud.headAnchor) {
+        applyOverfitCrownTuck(THREE, ud.fallbackFigure, ud.headAnchor, showOverfitAddon);
       }
       if (Array.isArray(ud.bakedGlbAddons)) {
         for (const node of ud.bakedGlbAddons) {
@@ -943,12 +951,30 @@ export class PieceView {
     group.userData.bodyContainer = bodyContainer;
     bodyContainer.add(universalRoleAddOn);
 
+    const showOverfitAddon = Boolean(
+      clarityCfg.showUniversal3dAddon && !clarityCfg.showZenith2dDisc,
+    );
     if (desc.isStoneSet || (this.mobileLite3D && desc.family === 'classic')) {
       const stoneMesh = this.buildStoneWarriorFigure(
         desc.type,
         normColor,
         clarityCfg.useObsidianContrast,
       );
+      const fbAnchor = computeGroundedHeadAnchor(
+        THREE,
+        stoneMesh,
+        { finalMaxY: PEDESTAL_HEIGHT + (CANONICAL_PIECE_HEIGHTS[pieceType] ?? 1.25) },
+        pieceType,
+      );
+      applyOverfitCrownTuck(THREE, stoneMesh, fbAnchor, showOverfitAddon);
+      universalRoleAddOn.position.set(fbAnchor.x, fbAnchor.seatY, fbAnchor.z);
+      universalRoleAddOn.scale.set(
+        fbAnchor.scaleXZ ?? fbAnchor.scale,
+        fbAnchor.scaleY ?? fbAnchor.scale,
+        fbAnchor.scaleXZ ?? fbAnchor.scale,
+      );
+      group.userData.pieceHeight = fbAnchor.y;
+      group.userData.headAnchor = fbAnchor;
       bodyContainer.add(stoneMesh);
       group.userData.fallbackFigure = stoneMesh;
     } else {
@@ -957,6 +983,21 @@ export class PieceView {
         desc,
         clarityCfg.useObsidianContrast,
       );
+      const fbAnchor = computeGroundedHeadAnchor(
+        THREE,
+        fallback,
+        { finalMaxY: PEDESTAL_HEIGHT + (CANONICAL_PIECE_HEIGHTS[pieceType] ?? 1.25) },
+        pieceType,
+      );
+      applyOverfitCrownTuck(THREE, fallback, fbAnchor, showOverfitAddon);
+      universalRoleAddOn.position.set(fbAnchor.x, fbAnchor.seatY, fbAnchor.z);
+      universalRoleAddOn.scale.set(
+        fbAnchor.scaleXZ ?? fbAnchor.scale,
+        fbAnchor.scaleY ?? fbAnchor.scale,
+        fbAnchor.scaleXZ ?? fbAnchor.scale,
+      );
+      group.userData.pieceHeight = fbAnchor.y;
+      group.userData.headAnchor = fbAnchor;
       bodyContainer.add(fallback);
       group.userData.fallbackFigure = fallback;
 
@@ -1102,7 +1143,11 @@ export class PieceView {
     const crown = this.buildRoleCrown(desc.type, crownBaseY, totalHeight, frameMat, bodyMat, desc.accentColor);
     figGroup.add(crown);
 
-    return figGroup;
+    const { holder } = groundAndNormalizeObject3D(THREE, figGroup, desc.type, {
+      baseElevation: PEDESTAL_HEIGHT,
+    });
+    holder.name = `MedallionFallback_${desc.type}`;
+    return holder;
   }
 
   /**
@@ -1281,7 +1326,11 @@ export class PieceView {
       group.add(shield);
     }
 
-    return group;
+    const { holder } = groundAndNormalizeObject3D(THREE, group, type, {
+      baseElevation: PEDESTAL_HEIGHT,
+    });
+    holder.name = `StoneWarrior_${type}`;
+    return holder;
   }
 
   /**
@@ -1386,13 +1435,17 @@ export class PieceView {
         holder.rotation.y = 0;
 
         // Compute the grounded character's exact central head apex so the single S2 3D crown
-        // sits snugly juxtaposed right on the character's head with zero air gap!
+        // overfits the character's old GLB crown at seatY while keeping total height = finalMaxY!
         const headAnchor = computeGroundedHeadAnchor(
           THREE,
           holder,
           transform,
           desc.type,
         );
+        const showOverfitAddon = Boolean(
+          clarityCfg.showUniversal3dAddon && !clarityCfg.showZenith2dDisc,
+        );
+        applyOverfitCrownTuck(THREE, holder, headAnchor, showOverfitAddon);
         pieceGroup.userData.pieceHeight = headAnchor.y;
         pieceGroup.userData.headAnchor = headAnchor;
 
@@ -1401,9 +1454,14 @@ export class PieceView {
         bodyContainer.add(holder);
         if (pieceGroup.userData.universalRoleAddOn) {
           const addon = pieceGroup.userData.universalRoleAddOn;
-          const seatY = Number.isFinite(headAnchor.seatY) ? headAnchor.seatY : headAnchor.y - 0.055;
+          const seatY = Number.isFinite(headAnchor.seatY) ? headAnchor.seatY : headAnchor.y - 0.15;
           addon.position.set(headAnchor.x, seatY, headAnchor.z);
-          addon.scale.setScalar(headAnchor.scale);
+          addon.scale.set(
+            headAnchor.scaleXZ ?? headAnchor.scale,
+            headAnchor.scaleY ?? headAnchor.scale,
+            headAnchor.scaleXZ ?? headAnchor.scale,
+          );
+          addon.visible = showOverfitAddon;
           bodyContainer.add(addon);
         }
         if (pieceGroup.userData.skeletonRig) {

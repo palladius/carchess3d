@@ -344,16 +344,17 @@ is the "victim" and is removed at the end.
   - A ⚙️ gear in the HUD shows the chosen tier and lets the user force `Auto / Low / Med / High / Ultra` (supersedes the `?glb=1` / `?lite3d=1` URL overrides, which stay as debug aliases).
   - **Acceptance**: `docs/benchmarks/lod.md` reports cold-start time and steady fps per tier on ≥ 3 device classes (cheap phone, iPad, strong desktop) and justifies the auto defaults.
 
-## Visual Piece Recognition, True Obsidian vs Ivory Contrast & 5-Mode Clarity Engine (`v0.3.52` → `v0.3.74` — GHI #32)
+## Visual Piece Recognition, True Obsidian vs Ivory Contrast & 5-Mode Clarity Engine (`v0.3.52` → `v0.3.100` — GHI #32)
 
 - **Root Causes Addressed (`src/views/PieceClarityHelper.js`, `src/views/PieceView.js`)**:
   1. **Black Pedestal Top Plate (`topCyl`)**: Replaced legacy ice-white/silver (`0xdce7f7`) on the Black pedestal top face (`y = 0.18..0.22m`) with **Deep Matte Obsidian (`0x0d1017`, roughness `0.36`, metalness `0.12`)** and side trim rings in **Burnished Dark Steel (`0x4e5d6c`)** + **Cobalt-Violet (`0x7c4dff`)**, while White pedestals use **Warm Ivory Marble (`0xfffdf5`)** + **Gleaming Royal Gold (`0xffca28`)**. Pawns (`p`) use a `0.86×` pedestal radius for immediate footprint differentiation.
   2. **Black `.glb` Albedo & Shader Ivory Clamp (`applyBlackTeamGlbContrast` + `uIsBlackObsidian`)**: Darkens textured Black `.glb` models (`0x48506a`, `emissive = 0x140c2e`, `emissiveMap = null`), maps untextured `faction_primary` to `0x0d1017` and `faction_trim` to `0x7c4dff`, and clamps baked-in `.glb` bottom plinths (`vNormY < 0.15`) and high-luminance texels (`luma > 0.65`) in `injectLocomotionShader`.
-  3. **Single Head-Juxtaposed Sculpted 3D Role Crowns (`S2` Default in 3D, `computeGroundedHeadAnchor`)**:
-     - All 22 `.glb` models are kept free of duplicate baked add-on geometry (`tools/model-pipeline/bake_universal_role_addons.py --strip`), and `PieceView.attachGlbToPiece` computes the exact grounded 3D head apex (`computeGroundedHeadAnchor`) of each loaded `.glb` so the single `S2` 3D Role Crown is mounted inside `bodyContainer` directly on the character's head (`headTopY - 0.024m`) with zero mid-air gap and zero `BoxGeometry` cubes:
-       - `k` (King): Imperial arched diadem + 8 cabochon jewels + 4 pearl arches + monde orb + flared pyramidal Cross Pattee finial.
-       - `q` (Queen): Graceful 8-spire curved tiara coronet + 8 delicate proportionate pearls (`r = 0.015m`) + central sovereign jewel.
-       - `b` (Bishop): Sculpted liturgical mitre (`LatheGeometry`) + lappets + tapered pastoral cross finial.
+  3. **Opzione A — Reversible Head-Seated `S2` 3D Role Crowns (`applyOverfitCrownTuck` + `computeGroundedHeadAnchor`) & 100% Equal Canonical Piece Heights Across All 3 Manifestations & All 3 Families**:
+     - Without destructively modifying `.glb` files on disk, `computeGroundedHeadAnchor` computes `seatY = headTopY - localCrownHeight * scaleY` (`1.885m` on King Riccardo `2.080m`, `1.764m` on Queen Kate `1.900m`) and `applyOverfitCrownTuck(THREE, groundedHolder, headAnchor, overfitActive)` reversibly tucks the character's original `.glb` crown/head-top vertices above `seatY` inside the opaque `S2` velvet cushion dome whenever `S2` / `S5` (`showUniversal3dAddon = true`) is active in 3D, and restores 100% of the original `.glb` crown vertices when switching to `OFF` or `S3` (`showUniversal3dAddon = false`).
+     - Every role has the **exact same total 3D height (`PEDESTAL_HEIGHT + CANONICAL_PIECE_HEIGHTS[role]`: `k = 2.080m`, `q = 1.900m`, `r = 2.720m`, `n = 2.140m`, `b = 1.770m`, `p = 1.020m`, `±0.000m`)** across all **3 Faction Families (`carlesso`, `classic`, `swamp`)** and all **3 Visual Manifestations (`GLB S2 OFF`, `GLB S2 ON`, and `MedallionFallback / StoneWarrior`)**:
+       - `k` (King): Imperial arched diadem + 8 cabochon jewels + 2 crossed half-torus arches + monde orb + flared pyramidal Cross Pattee finial.
+       - `q` (Queen): Graceful 8-spire curved tiara coronet + 8 delicate proportionate pearls (`r = 0.019m`) + central sovereign jewel.
+       - `b` (Bishop): Sculpted liturgical mitre + orphrey ring + pastoral cross finial.
        - `n` (Knight): Corinthian warhorse crest with swept curved dorsal plume + aerodynamic bilateral side-crests.
        - `r` (Rook): Curved 6-merlon cylindrical mural crown + battlement molding.
        - `p` (Pawn): Braided circlet + Staunton finial sphere + tapered Swiss-Guard pike tip.

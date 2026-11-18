@@ -1,5 +1,21 @@
 # Changelog
 
+## [0.3.100] - 2026-11-02
+
+- 👑📐⚖️ **Opzione A — Reversible Head-Seated `S2` Crown Overfit & 100% Equal Piece Heights Across All 3 Manifestations & All 3 Families (`src/views/PieceClarityHelper.js`, `src/views/PieceView.js`, `src/core/Registry.js`, `tests/piece_clarity.test.mjs`, `docs/spec/SPEC.md`)**:
+  - **Opzione A — Non-Destructive Reversible Crown Overfit (`applyOverfitCrownTuck` + `computeGroundedHeadAnchor`)**:
+    - Without altering `.glb` binaries on disk, `computeGroundedHeadAnchor` computes `seatY = headTopY - localCrownHeight * scaleY` (`1.885m` on King Riccardo `2.080m`, `1.764m` on Queen Kate `1.900m`) and `applyOverfitCrownTuck(THREE, groundedHolder, headAnchor, overfitActive)` reversibly tucks the character's original `.glb` crown/head-top vertices above `seatY` inside the opaque `S2` velvet cushion dome (`overfitCaptureRadius = 0.35m`, `innerCrownRadius`, `innerDomeHeight`) whenever `S2` / `S5` (`showUniversal3dAddon = true`) is active in 3D.
+    - Eliminates any "double crown" stacking on King Riccardo (`king-riccardo.glb`), Queen Kate (`queen-kate.glb`), Classic Re/Regina, and Swamp Orco/Orchessa while keeping faces, glasses, hair, and robes below `seatY` 100% untouched.
+    - Switching to `OFF` or `S3` (`showUniversal3dAddon = false`) immediately restores 100% of the original `.glb` crown vertices in place (`applyOverfitCrownTuck(..., false)`).
+  - **100% Identical Piece Heights Across All 3 Manifestations & All 3 Families (`carlesso`, `classic`, `swamp`)**:
+    - Every role (`k = 2.080m`, `q = 1.900m`, `r = 2.720m`, `n = 2.140m`, `b = 1.770m`, `p = 1.020m` = `PEDESTAL_HEIGHT + CANONICAL_PIECE_HEIGHTS[role]`) has the exact same total 3D height (`±0.000m`) across:
+      1. **Manifestation 1 (`GLB` with `S2 OFF` / `S3`)**: Original `.glb` crown intact at `finalMaxY`.
+      2. **Manifestation 2 (`GLB` with `S2 ON` / `S5`)**: `.glb` crown tucked inside the `S2` velvet dome + `S2` 3D crown seated at `seatY` so its top finial lands flush at `finalMaxY`.
+      3. **Manifestation 3 (`MedallionFallback` / `StoneWarrior` figures)**: Normalized via `groundAndNormalizeObject3D(..., { baseElevation: PEDESTAL_HEIGHT })` + `applyOverfitCrownTuck` to the exact same `finalMaxY`.
+  - **100% Square-Aligned `2D` Medallions (`y = 0.04m`) & Simplified Single-Icon Default**:
+    - Pressing `📐 2D` (`#hud-top-btn`) automatically toggles ON the board-level (`y = ZENITH_DISC_BOARD_Y = 0.04m`) 2D tournament medallions with zero perspective parallax offset and a single centered upright icon (`♚ ♛ ♜ ♝ ♞ ♟`), while keeping role letters + Braille (`K ⠇ .. P ⠏`) as an opt-in accessibility setting (`#hud-setup-letters-toggle`).
+  - **TDD Verification (`tests/piece_clarity.test.mjs`)**: Added `Opzione A & Equal Piece Heights: all 18 GLBs (3 families × 6 roles) + S2 ON/OFF + Fallbacks have identical canonical heights and reversible crown tuck` testing all 18 `.glb` binaries on disk across `carlesso`, `classic`, and `swamp`.
+
 ## [0.3.99] - 2026-10-29
 
 - 🎬⚔️🛠️ **Fix Veo Battle Videos & 3D Cinema Combat Regression (`src/views/VeoCinemaView.js`, `src/views/ZurichSwampView.js`, `src/views/VFXPoolView.js`, `src/listeners/HudListener.js`, `battles.html`, `showcase/index.html`, `sw.js`, `tests/combat.test.mjs`)**:
