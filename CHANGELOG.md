@@ -2,6 +2,11 @@
 
 ## [0.3.113] - 2026-11-30
 
+- 👑♕♗ **Model Swaps & LOD Tiers: Clean Queen Kate Wedding/50k LOD & Bishop Ale hy2 Default (PR #72, #71)** (`src/core/Registry.js`):
+  - Swapped `QUEEN_GLB_VARIANTS.wedding` and `CHARACTER_REGISTRY.q.altGlbUrl` from `queen-kate-wedding2016-remastered.glb` to the clean canonical `assets/models/queen-kate-wedding2016.glb`.
+  - Pointed `CHARACTER_REGISTRY.q.lodGlbUrls.low` to `assets/models/queen-kate-50k.glb` instead of the defective `-10k.glb` mesh.
+  - Promoted `assets/models/bishop-ale-hy2.glb` as the canonical default mesh (`glbUrl`) for Bishop Ale in `CHARACTER_REGISTRY.b`.
+
 - 🍓⚡ **Raspberry Pi 400 (`Sguisatazzo`) Turbo Optimization, Watertight `-10k.glb` Rebuild, Service Worker Cache v50 & 0% Idle CPU**:
   - **Early-Boot Detection & `🍓 RPi Turbo` Toggle (`index.html`, `src/core/DeviceCapabilityHelper.js`, `src/listeners/HudListener.js`)**: Automatically enables RPi Turbo on `Linux aarch64`/`arm64`/`armv7` (Raspberry Pi), `devicePixelRatio <= 0.85` (`sguisa-game-runner`), or `?rpi=1` / `?sguisatazzo=1` / `?lowperf=1` / `?lite=1` (override off via `?rpi=0` / `?highperf=1`), disables infinite CSS pulse keyframe repaints in `html.rpi-mode`, and provides a visible `🍓 RPi Turbo` toggle button in Topbar, Setup Modal, and Bottom Dock plus Quake console `rpi` command.
   - **Single-Pass Low-LOD Startup & Fast Asset Loading (`src/main.js`, `src/managers/PieceManager.js`, `src/views/VeoCinemaView.js`, `src/views/ZurichSwampView.js`, `src/core/Registry.js`, `sw.js`)**: Pre-seeds `PieceManager.qualityTier` and `effectiveLod` (`'low'` -> `-10k.glb`) *before* `pieceView.init()` so RPi Turbo loads only the 12 `-10k.glb` models once instead of fetching 12 high-poly GLBs first (`24 -> 12` assets, saving >100 MB), skips redundant `QUALITY_TIER_CHANGED` / `ENVIRONMENT_CHANGED` rebuilds on Start, defers Veo portrait/video preloading in `rpiTurboMode`, displays a non-blocking asset loading pill (`#hud-asset-loading-pill`), and bumps `sw.js` cache to `carchess3d-offline-v50` to purge stale pre-weld `.glb` binaries.
@@ -290,7 +295,6 @@
   - Added side-by-side color visual audit of the 3 Alessandro (Bishop) 3D models (`bishop-ale-1.glb`, `bishop-ale-2.glb`, `bishop-ale-rigged.glb`) and comparison renderer script `tools/model-pipeline/local/render_ale_comparison.py`.
 - 🧪🎬 **Daily UAT `20261017` (`#38`)**:
   - Executed `just daily-uat` for `2026-10-17` and published **[GitHub Issue #38 (`Gemini UAT 20261017`)](https://github.com/palladius/carchess3d/issues/38)** with 8/8 passing checks (`180°` flip luminance `94.2/255`, `2D` top-down luminance `78.9/255`, CPU Easy avg latency `407ms`).
->>>>>>> origin/main
 
 ## [0.3.81] - 2026-10-16
 
