@@ -42,7 +42,9 @@ import {
   buildObsidianOrIvoryPedestal,
   buildPedestalRoleWreath,
   buildUniversalGlbRoleAddOn,
+  applyRoleFootprintSculpt,
   computeGroundedHeadAnchor,
+  applyOverfitCrownTuck,
   buildFloatingRoleBillboard,
   buildZenithal2DClassicDisc,
   updateRoleIcon2DLettersMode,
@@ -449,8 +451,15 @@ export class PieceView {
       if (ud.pedestal) {
         ud.pedestal.visible = !show2d;
       }
+      const showOverfitAddon = Boolean(cfg.showUniversal3dAddon && !show2d);
       if (ud.universalRoleAddOn) {
-        ud.universalRoleAddOn.visible = Boolean(cfg.showUniversal3dAddon && !show2d);
+        ud.universalRoleAddOn.visible = showOverfitAddon;
+      }
+      if (ud.glbHolder && ud.headAnchor) {
+        applyOverfitCrownTuck(THREE, ud.glbHolder, ud.headAnchor, showOverfitAddon);
+      }
+      if (ud.fallbackFigure && ud.headAnchor) {
+        applyOverfitCrownTuck(THREE, ud.fallbackFigure, ud.headAnchor, showOverfitAddon);
       }
       if (Array.isArray(ud.bakedGlbAddons)) {
         for (const node of ud.bakedGlbAddons) {
@@ -943,12 +952,31 @@ export class PieceView {
     group.userData.bodyContainer = bodyContainer;
     bodyContainer.add(universalRoleAddOn);
 
+    const showOverfitAddon = Boolean(
+      clarityCfg.showUniversal3dAddon && !clarityCfg.showZenith2dDisc,
+    );
     if (desc.isStoneSet || (this.mobileLite3D && desc.family === 'classic')) {
       const stoneMesh = this.buildStoneWarriorFigure(
         desc.type,
         normColor,
         clarityCfg.useObsidianContrast,
       );
+      applyRoleFootprintSculpt(THREE, stoneMesh, pieceType);
+      const fbAnchor = computeGroundedHeadAnchor(
+        THREE,
+        stoneMesh,
+        { finalMaxY: PEDESTAL_HEIGHT + (CANONICAL_PIECE_HEIGHTS[pieceType] ?? 1.25) },
+        pieceType,
+      );
+      applyOverfitCrownTuck(THREE, stoneMesh, fbAnchor, showOverfitAddon);
+      universalRoleAddOn.position.set(fbAnchor.x, fbAnchor.seatY, fbAnchor.z);
+      universalRoleAddOn.scale.set(
+        fbAnchor.scaleX ?? fbAnchor.scaleXZ ?? fbAnchor.scale,
+        fbAnchor.scaleY ?? fbAnchor.scale,
+        fbAnchor.scaleZ ?? fbAnchor.scaleXZ ?? fbAnchor.scale,
+      );
+      group.userData.pieceHeight = fbAnchor.y;
+      group.userData.headAnchor = fbAnchor;
       bodyContainer.add(stoneMesh);
       group.userData.fallbackFigure = stoneMesh;
     } else {
@@ -957,6 +985,22 @@ export class PieceView {
         desc,
         clarityCfg.useObsidianContrast,
       );
+      applyRoleFootprintSculpt(THREE, fallback, pieceType);
+      const fbAnchor = computeGroundedHeadAnchor(
+        THREE,
+        fallback,
+        { finalMaxY: PEDESTAL_HEIGHT + (CANONICAL_PIECE_HEIGHTS[pieceType] ?? 1.25) },
+        pieceType,
+      );
+      applyOverfitCrownTuck(THREE, fallback, fbAnchor, showOverfitAddon);
+      universalRoleAddOn.position.set(fbAnchor.x, fbAnchor.seatY, fbAnchor.z);
+      universalRoleAddOn.scale.set(
+        fbAnchor.scaleX ?? fbAnchor.scaleXZ ?? fbAnchor.scale,
+        fbAnchor.scaleY ?? fbAnchor.scale,
+        fbAnchor.scaleZ ?? fbAnchor.scaleXZ ?? fbAnchor.scale,
+      );
+      group.userData.pieceHeight = fbAnchor.y;
+      group.userData.headAnchor = fbAnchor;
       bodyContainer.add(fallback);
       group.userData.fallbackFigure = fallback;
 
@@ -1102,7 +1146,11 @@ export class PieceView {
     const crown = this.buildRoleCrown(desc.type, crownBaseY, totalHeight, frameMat, bodyMat, desc.accentColor);
     figGroup.add(crown);
 
-    return figGroup;
+    const { holder } = groundAndNormalizeObject3D(THREE, figGroup, desc.type, {
+      baseElevation: PEDESTAL_HEIGHT,
+    });
+    holder.name = `MedallionFallback_${desc.type}`;
+    return holder;
   }
 
   /**
@@ -1262,17 +1310,25 @@ export class PieceView {
       mitre.position.y = crestY;
       group.add(mitre);
     } else if (type === 'n') {
-      // Armored Warhorse Snout & Mane Crest
-      const snout = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.14, 0.26), basaltMat);
-      snout.position.set(0, headY + 0.04, 0.12);
-      const mane = new THREE.Mesh(new THREE.BoxGeometry(0.06, figH * 0.30, 0.18), armorMat);
-      mane.position.set(0, crestY, -0.04);
-      group.add(snout, mane);
+      // Oblong N/S Armored Warhorse Snout, Barrel & Tail Crest
+      const barrel = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.16, 0.56, 12), basaltMat);
+      barrel.rotation.x = Math.PI * 0.5;
+      barrel.position.set(0, PEDESTAL_HEIGHT + torsoH * 0.52, 0.0);
+      const snout = new THREE.Mesh(new THREE.BoxGeometry(0.15, 0.14, 0.34), basaltMat);
+      snout.position.set(0, headY + 0.04, 0.18);
+      const mane = new THREE.Mesh(new THREE.BoxGeometry(0.06, figH * 0.30, 0.28), armorMat);
+      mane.position.set(0, crestY, -0.06);
+      group.add(barrel, snout, mane);
     } else if (type === 'r') {
-      // Crenellated Battlement Fortress Crown
-      const battlement = new THREE.Mesh(new THREE.BoxGeometry(0.32, figH * 0.24, 0.32), basaltMat);
+      // Bulky Crenellated Battlement Fortress Keep
+      const bastionRing = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.28, 0.32, torsoH * 0.92, 12),
+        basaltMat,
+      );
+      bastionRing.position.y = PEDESTAL_HEIGHT + torsoH * 0.46;
+      const battlement = new THREE.Mesh(new THREE.BoxGeometry(0.46, figH * 0.26, 0.46), basaltMat);
       battlement.position.y = crestY;
-      group.add(battlement);
+      group.add(bastionRing, battlement);
     } else {
       // Stone Shield-Bearer Pawn
       const shield = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.12, 0.32, 6), armorMat);
@@ -1281,7 +1337,11 @@ export class PieceView {
       group.add(shield);
     }
 
-    return group;
+    const { holder } = groundAndNormalizeObject3D(THREE, group, type, {
+      baseElevation: PEDESTAL_HEIGHT,
+    });
+    holder.name = `StoneWarrior_${type}`;
+    return holder;
   }
 
   /**
@@ -1385,14 +1445,21 @@ export class PieceView {
         // Face straight along pieceGroup's forward axis (White=Math.PI North, Black=0 South)
         holder.rotation.y = 0;
 
+        // Sculpt horizontal X/Z silhouette for Bulky Rook ('r') & Oblong N/S Knight ('n') (Y untouched!)
+        applyRoleFootprintSculpt(THREE, holder, desc.type);
+
         // Compute the grounded character's exact central head apex so the single S2 3D crown
-        // sits snugly juxtaposed right on the character's head with zero air gap!
+        // overfits the character's old GLB crown at seatY while keeping total height = finalMaxY!
         const headAnchor = computeGroundedHeadAnchor(
           THREE,
           holder,
           transform,
           desc.type,
         );
+        const showOverfitAddon = Boolean(
+          clarityCfg.showUniversal3dAddon && !clarityCfg.showZenith2dDisc,
+        );
+        applyOverfitCrownTuck(THREE, holder, headAnchor, showOverfitAddon);
         pieceGroup.userData.pieceHeight = headAnchor.y;
         pieceGroup.userData.headAnchor = headAnchor;
 
@@ -1401,9 +1468,14 @@ export class PieceView {
         bodyContainer.add(holder);
         if (pieceGroup.userData.universalRoleAddOn) {
           const addon = pieceGroup.userData.universalRoleAddOn;
-          const seatY = Number.isFinite(headAnchor.seatY) ? headAnchor.seatY : headAnchor.y - 0.055;
+          const seatY = Number.isFinite(headAnchor.seatY) ? headAnchor.seatY : headAnchor.y - 0.15;
           addon.position.set(headAnchor.x, seatY, headAnchor.z);
-          addon.scale.setScalar(headAnchor.scale);
+          addon.scale.set(
+            headAnchor.scaleX ?? headAnchor.scaleXZ ?? headAnchor.scale,
+            headAnchor.scaleY ?? headAnchor.scale,
+            headAnchor.scaleZ ?? headAnchor.scaleXZ ?? headAnchor.scale,
+          );
+          addon.visible = showOverfitAddon;
           bodyContainer.add(addon);
         }
         if (pieceGroup.userData.skeletonRig) {

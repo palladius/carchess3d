@@ -69,6 +69,36 @@ export const CLASSIC_ROLE_BRAILLE = Object.freeze({
 /** Board-level Y elevation for 2D Zenithal Medallions (`0.04m` = zero perspective parallax offset!) */
 export const ZENITH_DISC_BOARD_Y = 0.04;
 
+/** Exact unscaled local crown heights (`min.y = 0 .. max.y`) for each role's `S2` 3D crown */
+export const LOCAL_CROWN_HEIGHTS = Object.freeze({
+  k: 0.30,
+  q: 0.151,
+  r: 0.122,
+  b: 0.23,
+  n: 0.187363,
+  p: 0.2055,
+});
+
+const _exactLocalCrownHeightCache = new Map();
+function getExactLocalCrownHeight(THREE, pieceType) {
+  const type = String(pieceType || 'p').toLowerCase();
+  if (_exactLocalCrownHeightCache.has(type)) {
+    return _exactLocalCrownHeightCache.get(type);
+  }
+  if (THREE?.Box3) {
+    const probe = buildUniversalGlbRoleAddOn(THREE, type, 'w', 0);
+    probe.position.set(0, 0, 0);
+    probe.scale.set(1, 1, 1);
+    probe.updateMatrixWorld?.(true);
+    const box = new THREE.Box3().setFromObject(probe);
+    if (Number.isFinite(box.max.y) && box.max.y > 0) {
+      _exactLocalCrownHeightCache.set(type, box.max.y);
+      return box.max.y;
+    }
+  }
+  return LOCAL_CROWN_HEIGHTS[type] ?? 0.20;
+}
+
 const LIGHT_ACCENT_MATERIAL_NAMES = new Set([
   'accent_porcelain',
   'linen_cream',
@@ -221,7 +251,12 @@ export function buildObsidianOrIvoryPedestal(
 ) {
   const isWhite = String(color || 'w').toLowerCase() !== 'b';
   const type = String(pieceType || 'p').toLowerCase();
-  const radiusScale = useObsidianContrast && type === 'p' ? 0.86 : 1.0;
+  const radiusScale =
+    type === 'r'
+      ? 1.24
+      : useObsidianContrast && type === 'p'
+        ? 0.86
+        : 1.0;
   const rBase = PEDESTAL_RADIUS * radiusScale;
 
   const pedGroup = new THREE.Group();
@@ -362,6 +397,24 @@ export function buildObsidianOrIvoryPedestal(
   topCyl.receiveShadow = true;
   pedGroup.add(topCyl);
 
+  // Bulky Fortress Bastion Buttresses for Rook ('r'): 8 radial stone pilasters (`Ø = 0.93m`)
+  if (type === 'r') {
+    const buttressGeo = new THREE.CylinderGeometry(0.044, 0.058, 0.16, 8);
+    for (let i = 0; i < 8; i++) {
+      const ang = (i / 8) * Math.PI * 2 + Math.PI * 0.125;
+      const buttress = new THREE.Mesh(buttressGeo, lowerTrimMat);
+      buttress.name = `RookBastionButtress_${i}`;
+      buttress.position.set(
+        Math.cos(ang) * (rBase * 0.88),
+        0.08,
+        Math.sin(ang) * (rBase * 0.88),
+      );
+      buttress.castShadow = true;
+      buttress.receiveShadow = true;
+      pedGroup.add(buttress);
+    }
+  }
+
   pedGroup.userData = {
     isPedestal: true,
     color: isWhite ? 'w' : 'b',
@@ -375,9 +428,11 @@ export function buildObsidianOrIvoryPedestal(
     topCyl,
   };
 
-  // Dynamic equestrian oval plinth for Knight ('n') (LUNGO e un po' larghetto vs standard circular base)
+  // Oblong N/S Equestrian Oval Plinth for Knight ('n'):
+  // Trim E/W (0.88x -> 0.66m) and elongated N/S (1.58x -> 1.185m, Z/X = 1.80:1),
+  // centered on the square so it visibly extends ("deraglia") vertically N/S past the 1.0m border!
   if (type === 'n') {
-    pedGroup.scale.set(1.15, 1.0, 1.35);
+    pedGroup.scale.set(0.88, 1.0, 1.58);
   }
 
   return pedGroup;
@@ -547,6 +602,12 @@ export function buildPedestalRoleWreath(THREE, pieceType = 'p', color = 'w') {
     wreath.add(rearStud);
   }
 
+  if (type === 'r') {
+    wreath.scale.set(1.24, 1.0, 1.24);
+  } else if (type === 'n') {
+    wreath.scale.set(0.88, 1.0, 1.58);
+  }
+
   wreath.userData = {
     isPedestalWreath: true,
     pieceType: type,
@@ -557,15 +618,186 @@ export function buildPedestalRoleWreath(THREE, pieceType = 'p', color = 'w') {
 }
 
 /**
- * Computes the exact grounded 3D head apex `(x, y, z, scale)` of a normalized `.glb` holder
- * so the single `S2` 3D Role Crown sits snugly juxtaposed right on the character's head
- * (`headTopY - 0.025m`) with zero air gap and zero duplicate crown!
+ * Sculpts horizontal (`X` / `Z`) proportions for special silhouette roles while keeping `Y` (`min.y` and `max.y`)
+ * 100.000% invariant (`±0.000m`):
+ * - **Rook (`'r'`) — Bulky Fortress**: Boosts torso/tower `X/Z` girth (`target ~1.06m`, clamped `[0.82, 1.36]`)
+ *   and neatly tucks any oversized flat `.glb` floor rim (`y <= PEDESTAL_HEIGHT + 0.24m`) onto the `Ø 0.93m` bastion pedestal.
+ * - **Knight (`'n'`) — Oblong N/S Warhorse**: Trims E/W width (`target ~0.66m`) and elongates N/S length (`target ~1.38m`,
+ *   `Z/X >= 1.55`), re-centered at `(0, 0)` of the square so it intentionally extends ("deraglia") vertically North & South
+ *   past the `1.0m` square borders while molding any circular `.glb` base rim into the `0.66m × 1.185m` oblong plinth.
+ *
+ * @param {typeof import('three')} THREE
+ * @param {import('three').Object3D} groundedHolder
+ * @param {string} [pieceType='p']
+ * @returns {{ multX: number, multZ: number }}
+ */
+export function applyRoleFootprintSculpt(THREE, groundedHolder, pieceType = 'p') {
+  const type = String(pieceType || 'p').toLowerCase();
+  if (
+    !groundedHolder ||
+    typeof groundedHolder.traverse !== 'function' ||
+    (type !== 'r' && type !== 'n')
+  ) {
+    return { multX: 1, multZ: 1 };
+  }
+  if (groundedHolder.userData?._roleFootprintSculpted) {
+    return groundedHolder.userData._roleFootprintInfo || { multX: 1, multZ: 1 };
+  }
+
+  groundedHolder.updateMatrixWorld?.(true);
+  const parentInv = groundedHolder.parent
+    ? new THREE.Matrix4().copy(groundedHolder.parent.matrixWorld).invert()
+    : new THREE.Matrix4().identity();
+  const meshToPiece = new THREE.Matrix4();
+  const pieceToMesh = new THREE.Matrix4();
+  const v = new THREE.Vector3();
+
+  const midMinY = PEDESTAL_HEIGHT + 0.34;
+  const midMaxY = PEDESTAL_HEIGHT + (type === 'r' ? 1.85 : 1.45);
+  let minMidX = Infinity;
+  let maxMidX = -Infinity;
+  let minMidZ = Infinity;
+  let maxMidZ = -Infinity;
+  let allMinX = Infinity;
+  let allMaxX = -Infinity;
+  let allMinZ = Infinity;
+  let allMaxZ = -Infinity;
+
+  groundedHolder.traverse((child) => {
+    if (child.isMesh && child.geometry?.attributes?.position) {
+      meshToPiece.multiplyMatrices(parentInv, child.matrixWorld);
+      const pos = child.geometry.attributes.position;
+      const step = Math.max(1, Math.floor(pos.count / 3500));
+      for (let i = 0; i < pos.count; i += step) {
+        v.fromBufferAttribute(pos, i).applyMatrix4(meshToPiece);
+        if (v.x < allMinX) allMinX = v.x;
+        if (v.x > allMaxX) allMaxX = v.x;
+        if (v.z < allMinZ) allMinZ = v.z;
+        if (v.z > allMaxZ) allMaxZ = v.z;
+        if (v.y >= midMinY && v.y <= midMaxY) {
+          if (v.x < minMidX) minMidX = v.x;
+          if (v.x > maxMidX) maxMidX = v.x;
+          if (v.z < minMidZ) minMidZ = v.z;
+          if (v.z > maxMidZ) maxMidZ = v.z;
+        }
+      }
+    }
+  });
+
+  const spanX =
+    maxMidX > minMidX ? maxMidX - minMidX : Math.max(0.32, allMaxX - allMinX);
+  const spanZ =
+    maxMidZ > minMidZ ? maxMidZ - minMidZ : Math.max(0.32, allMaxZ - allMinZ);
+
+  let multX = 1.0;
+  let multZ = 1.0;
+  if (type === 'r') {
+    const refSpan = Math.max(0.32, Math.max(spanX, spanZ));
+    const bulkMult = Math.max(0.84, Math.min(1.36, 1.06 / refSpan));
+    multX = bulkMult;
+    multZ = bulkMult;
+  } else if (type === 'n') {
+    multX = Math.max(0.72, Math.min(0.94, 0.66 / Math.max(0.28, spanX)));
+    multZ = Math.max(1.08, Math.min(1.52, 1.38 / Math.max(0.32, spanZ)));
+  }
+
+  // Apply non-uniform X/Z scale on groundedHolder while keeping Y scale 100% untouched!
+  const curScaleX = groundedHolder.scale.x || 1;
+  const curScaleY = groundedHolder.scale.y || 1;
+  const curScaleZ = groundedHolder.scale.z || 1;
+  groundedHolder.scale.set(curScaleX * multX, curScaleY, curScaleZ * multZ);
+  groundedHolder.updateMatrixWorld?.(true);
+
+  // Smoothly mold any baked flat GLB floor-flange (y <= PEDESTAL_HEIGHT + 0.24m) to fit the sculpted pedestal
+  // without altering a single Y coordinate!
+  const flangeTopY = PEDESTAL_HEIGHT + 0.24;
+  const flangeHardY = PEDESTAL_HEIGHT + 0.14;
+  groundedHolder.traverse((child) => {
+    if (!child.isMesh || !child.geometry?.attributes?.position) return;
+    if (child.name && String(child.name).startsWith('UniversalRoleAddon_')) return;
+    child.geometry = child.geometry.clone();
+    const posAttr = child.geometry.attributes.position;
+    const arr = posAttr.array;
+    meshToPiece.multiplyMatrices(parentInv, child.matrixWorld);
+    pieceToMesh.copy(meshToPiece).invert();
+    let modified = false;
+
+    for (let i = 0; i < posAttr.count; i++) {
+      const idx = i * 3;
+      v.set(arr[idx], arr[idx + 1], arr[idx + 2]).applyMatrix4(meshToPiece);
+      if (v.y <= flangeTopY) {
+        const blend =
+          v.y <= flangeHardY
+            ? 1.0
+            : Math.max(0, Math.min(1, (flangeTopY - v.y) / (flangeTopY - flangeHardY)));
+        if (type === 'r') {
+          const rDist = Math.hypot(v.x, v.z);
+          const maxR = 0.455;
+          if (rDist > maxR && rDist > 1e-6) {
+            const targetR = maxR * 0.98;
+            const newR = rDist + (targetR - rDist) * blend;
+            const ratio = newR / rDist;
+            v.set(v.x * ratio, v.y, v.z * ratio).applyMatrix4(pieceToMesh);
+            arr[idx] = v.x;
+            arr[idx + 1] = v.y;
+            arr[idx + 2] = v.z;
+            modified = true;
+          }
+        } else if (type === 'n') {
+          const semiX = 0.325;
+          const semiZ = 0.58;
+          const ellipR = Math.hypot(v.x / semiX, v.z / semiZ);
+          if (ellipR > 1.0 && ellipR > 1e-6) {
+            const targetEllip = 0.98;
+            const newEllip = ellipR + (targetEllip - ellipR) * blend;
+            const ratio = newEllip / ellipR;
+            v.set(v.x * ratio, v.y, v.z * ratio).applyMatrix4(pieceToMesh);
+            arr[idx] = v.x;
+            arr[idx + 1] = v.y;
+            arr[idx + 2] = v.z;
+            modified = true;
+          }
+        }
+      }
+    }
+    if (modified) {
+      posAttr.needsUpdate = true;
+      child.geometry.computeBoundingBox?.();
+    }
+  });
+
+  // Re-center Knight ('n') horizontally at (0, 0) of its square so its oblong N/S body extends symmetrically N & S!
+  groundedHolder.updateMatrixWorld?.(true);
+  if (type === 'n') {
+    const box = new THREE.Box3().setFromObject(groundedHolder);
+    if (Number.isFinite(box.min.x) && Number.isFinite(box.max.x)) {
+      const cx = (box.min.x + box.max.x) * 0.5;
+      const cz = (box.min.z + box.max.z) * 0.5;
+      groundedHolder.position.x -= cx;
+      groundedHolder.position.z -= cz;
+      groundedHolder.updateMatrixWorld?.(true);
+    }
+  }
+
+  const info = { multX, multZ };
+  groundedHolder.userData = {
+    ...(groundedHolder.userData || {}),
+    _roleFootprintSculpted: true,
+    _roleFootprintInfo: info,
+  };
+  return info;
+}
+
+/**
+ * Computes the exact grounded 3D head apex `(x, y, seatY, z, scale, scaleX, scaleZ, scaleXZ, scaleY)` of a normalized `.glb` holder
+ * so the single `S2` 3D Role Crown overfits the character's head/old-crown at `seatY = headTopY - localCrownHeight * scaleY`:
+ * - The top finial of the `S2` crown lands at `seatY + localCrownHeight * scaleY === headTopY` (`transform.finalMaxY`),
+ *   guaranteeing 100% identical total piece height (`PEDESTAL_HEIGHT + CANONICAL_PIECE_HEIGHTS[type]`) whether `S2` is ON or OFF!
  *
  * @param {typeof import('three')} THREE
  * @param {import('three').Object3D} groundedHolder
  * @param {{ finalMaxY?: number }} [transform]
  * @param {string} [pieceType='p']
- * @returns {{ x: number, y: number, z: number, headRadius: number, scale: number }}
  */
 export function computeGroundedHeadAnchor(
   THREE,
@@ -574,68 +806,114 @@ export function computeGroundedHeadAnchor(
   pieceType = 'p',
 ) {
   const type = String(pieceType || 'p').toLowerCase();
+  const canonicalTopY = PEDESTAL_HEIGHT + (CANONICAL_PIECE_HEIGHTS[type] ?? 1.25);
   const fallbackY =
     Number.isFinite(transform?.finalMaxY) && transform.finalMaxY > 0
       ? transform.finalMaxY
-      : (CANONICAL_PIECE_HEIGHTS[type] ?? 1.25);
+      : canonicalTopY;
 
-  const scaleByRole = {
-    k: 0.96,
-    q: 0.94,
-    b: 0.90,
-    n: 0.88,
+  const scaleYByRole = {
+    k: 0.65,
+    q: 0.90,
     r: 0.92,
-    p: 0.84,
+    b: 0.78,
+    n: 0.85,
+    p: 0.68,
   };
-  const roleScale = scaleByRole[type] ?? 0.90;
+  const scaleXZByRole = {
+    k: 1.36,
+    q: 1.18,
+    r: 1.42,
+    b: 1.02,
+    n: 1.12,
+    p: 0.96,
+  };
+  const scaleY = scaleYByRole[type] ?? 0.85;
+  const scaleXZ = scaleXZByRole[type] ?? 1.0;
+  const scaleX = type === 'n' ? 0.86 : scaleXZ;
+  const scaleZ = type === 'n' ? 1.38 : scaleXZ;
+  const localCrownHeight = getExactLocalCrownHeight(THREE, type);
+  const scaledCrownHeight = localCrownHeight * scaleY;
 
-  const seatOffsetByRole = {
-    k: -0.068,
-    q: -0.068,
-    b: -0.055,
-    n: -0.045,
-    r: -0.045,
-    p: -0.045,
+  const baseCircletRadiusByRole = {
+    k: 0.095,
+    q: 0.092,
+    r: 0.102,
+    b: 0.082,
+    n: 0.080,
+    p: 0.072,
   };
-  const seatOffset = seatOffsetByRole[type] ?? -0.05;
+  const innerCrownRadius =
+    (baseCircletRadiusByRole[type] ?? 0.085) * Math.min(scaleX, scaleZ);
+  const innerDomeHeight = Math.min(0.056 * scaleY, scaledCrownHeight * 0.42);
+  const overfitCaptureRadius = type === 'n' ? 0.28 : type === 'r' ? 0.42 : 0.35;
 
   if (!groundedHolder || typeof groundedHolder.traverse !== 'function') {
-    return { x: 0, y: fallbackY, seatY: fallbackY + seatOffset, z: 0, headRadius: 0.11, scale: roleScale };
+    const seatY = fallbackY - scaledCrownHeight;
+    return {
+      x: 0,
+      y: fallbackY,
+      seatY,
+      z: 0,
+      headRadius: innerCrownRadius,
+      scale: scaleY,
+      scaleX,
+      scaleZ,
+      scaleXZ,
+      scaleY,
+      localCrownHeight,
+      innerCrownRadius,
+      innerDomeHeight,
+      overfitCaptureRadius,
+    };
   }
 
   groundedHolder.updateMatrixWorld?.(true);
+  const parentInv = groundedHolder.parent
+    ? new THREE.Matrix4().copy(groundedHolder.parent.matrixWorld).invert()
+    : new THREE.Matrix4().identity();
+  const meshToPiece = new THREE.Matrix4();
   const v = new THREE.Vector3();
+  let overallMaxY = -Infinity;
   let centralMaxY = -Infinity;
 
-  // Pass 1: find highest vertex near the central vertical axis (r <= 0.15m)
+  // Pass 1: find true maximum Y in piece-local space
   groundedHolder.traverse((child) => {
     if (child.isMesh && child.geometry?.attributes?.position) {
+      meshToPiece.multiplyMatrices(parentInv, child.matrixWorld);
       const pos = child.geometry.attributes.position;
       const step = Math.max(1, Math.floor(pos.count / 2500));
       for (let i = 0; i < pos.count; i += step) {
-        v.fromBufferAttribute(pos, i).applyMatrix4(child.matrixWorld);
-        if (Math.hypot(v.x, v.z) <= 0.15 && v.y > centralMaxY) {
+        v.fromBufferAttribute(pos, i).applyMatrix4(meshToPiece);
+        if (v.y > overallMaxY) overallMaxY = v.y;
+        if (Math.hypot(v.x, v.z) <= 0.28 && v.y > centralMaxY) {
           centralMaxY = v.y;
         }
       }
     }
   });
 
-  const headTopY = Number.isFinite(centralMaxY) && centralMaxY > PEDESTAL_HEIGHT
-    ? centralMaxY
-    : fallbackY;
+  const headTopY =
+    Number.isFinite(transform?.finalMaxY) && transform.finalMaxY > 0
+      ? transform.finalMaxY
+      : Number.isFinite(overallMaxY) && overallMaxY > PEDESTAL_HEIGHT
+        ? overallMaxY
+        : Number.isFinite(centralMaxY) && centralMaxY > PEDESTAL_HEIGHT
+          ? centralMaxY
+          : fallbackY;
 
-  // Pass 2: find horizontal centroid of the top 0.08m of the head
+  // Pass 2: find horizontal centroid of the top 0.06m of the head/crown apex
   let sumX = 0;
   let sumZ = 0;
   let count = 0;
   groundedHolder.traverse((child) => {
     if (child.isMesh && child.geometry?.attributes?.position) {
+      meshToPiece.multiplyMatrices(parentInv, child.matrixWorld);
       const pos = child.geometry.attributes.position;
       const step = Math.max(1, Math.floor(pos.count / 2500));
       for (let i = 0; i < pos.count; i += step) {
-        v.fromBufferAttribute(pos, i).applyMatrix4(child.matrixWorld);
-        if (Math.hypot(v.x, v.z) <= 0.16 && v.y >= headTopY - 0.08) {
+        v.fromBufferAttribute(pos, i).applyMatrix4(meshToPiece);
+        if (Math.hypot(v.x, v.z) <= 0.28 && v.y >= headTopY - 0.06) {
           sumX += v.x;
           sumZ += v.z;
           count += 1;
@@ -646,17 +924,147 @@ export function computeGroundedHeadAnchor(
 
   const rawX = count > 0 ? sumX / count : 0;
   const rawZ = count > 0 ? sumZ / count : 0;
-  // Clamp horizontal offset so the crown stays balanced over the head center
-  const clampXZ = (val) => Math.max(-0.045, Math.min(0.045, val));
+  const clampX = (val) => Math.max(-0.055, Math.min(0.055, val));
+  const clampZ = (val) => Math.max(-0.065, Math.min(0.165, val));
+  const seatY = headTopY - scaledCrownHeight;
 
   return {
-    x: clampXZ(rawX),
+    x: clampX(rawX),
     y: headTopY,
-    seatY: headTopY + seatOffset,
-    z: clampXZ(rawZ),
-    headRadius: 0.115,
-    scale: roleScale,
+    seatY,
+    z: clampZ(rawZ),
+    headRadius: innerCrownRadius,
+    scale: scaleY,
+    scaleX,
+    scaleZ,
+    scaleXZ,
+    scaleY,
+    localCrownHeight,
+    innerCrownRadius,
+    innerDomeHeight,
+    overfitCaptureRadius,
   };
+}
+
+/**
+ * Reversibly tucks (`overfitActive = true`) or restores (`overfitActive = false`) the vertices
+ * of a character's original `.glb` crown/head-top above `headAnchor.seatY` inside the `S2` crown's
+ * opaque velvet dome so:
+ * 1. In `S2` / `S5` (`overfitActive = true`), the `S2` crown completely engulfs the old `.glb` crown
+ *    with ZERO double crowns stacked on top of each other and ZERO poke-through!
+ * 2. In `OFF` / `S3` (`overfitActive = false`), the original `.glb` crown is 100% restored!
+ * 3. In both states, the total piece height (`max.y`) is strictly `headAnchor.y` (`finalMaxY`).
+ *
+ * @param {typeof import('three')} THREE
+ * @param {import('three').Object3D} groundedHolder
+ * @param {ReturnType<typeof computeGroundedHeadAnchor>} headAnchor
+ * @param {boolean} [overfitActive=true]
+ */
+export function applyOverfitCrownTuck(
+  THREE,
+  groundedHolder,
+  headAnchor,
+  overfitActive = true,
+) {
+  if (!groundedHolder || !headAnchor || typeof groundedHolder.traverse !== 'function') {
+    return;
+  }
+
+  groundedHolder.updateMatrixWorld?.(true);
+  const parentInv = groundedHolder.parent
+    ? new THREE.Matrix4().copy(groundedHolder.parent.matrixWorld).invert()
+    : new THREE.Matrix4().identity();
+  const meshToPiece = new THREE.Matrix4();
+  const pieceToMesh = new THREE.Matrix4();
+  const v = new THREE.Vector3();
+
+  const seatY = Number.isFinite(headAnchor.seatY)
+    ? headAnchor.seatY
+    : headAnchor.y - 0.16;
+  const topY = Math.max(seatY + 0.04, headAnchor.y || seatY + 0.16);
+  const spanY = topY - seatY;
+  const innerR = headAnchor.innerCrownRadius || 0.095;
+  const domeH = headAnchor.innerDomeHeight || 0.042;
+  const captureR = headAnchor.overfitCaptureRadius || 0.34;
+  const ax = headAnchor.x || 0;
+  const az = headAnchor.z || 0;
+
+  groundedHolder.traverse((child) => {
+    if (!child.isMesh || !child.geometry?.attributes?.position) return;
+    if (child.name && String(child.name).startsWith('UniversalRoleAddon_')) return;
+
+    if (!child.geometry.userData?._overfitPrepared) {
+      child.geometry = child.geometry.clone();
+      const posAttr = child.geometry.attributes.position;
+      const origPositions = new Float32Array(posAttr.array);
+      const tuckedPositions = new Float32Array(posAttr.array);
+
+      meshToPiece.multiplyMatrices(parentInv, child.matrixWorld);
+      pieceToMesh.copy(meshToPiece).invert();
+
+      const count = posAttr.count;
+      const transitionBand = 0.016;
+      for (let i = 0; i < count; i++) {
+        const idx = i * 3;
+        v.set(origPositions[idx], origPositions[idx + 1], origPositions[idx + 2]);
+        v.applyMatrix4(meshToPiece);
+
+        if (v.y > seatY - transitionBand) {
+          const dx = v.x - ax;
+          const dz = v.z - az;
+          const rDist = Math.hypot(dx, dz);
+          if (rDist <= captureR) {
+            const blend = Math.max(
+              0,
+              Math.min(1, (v.y - (seatY - transitionBand)) / (transitionBand * 1.5)),
+            );
+            const t = Math.max(0, Math.min(1, (v.y - seatY) / spanY));
+
+            const targetY = seatY + domeH * (0.12 + 0.72 * t);
+            let newY = v.y + (targetY - v.y) * blend;
+            if (v.y >= seatY) {
+              newY = Math.min(newY, seatY + domeH * 0.90);
+            }
+
+            let newX = v.x;
+            let newZ = v.z;
+            const maxAllowedR = innerR * (0.94 - 0.34 * t);
+            if (rDist > maxAllowedR && rDist > 1e-6) {
+              const targetR = maxAllowedR * (0.72 + 0.20 * Math.min(1, rDist / captureR));
+              const newR = v.y >= seatY
+                ? Math.min(maxAllowedR, rDist + (targetR - rDist) * blend)
+                : rDist + (targetR - rDist) * blend;
+              const rRatio = newR / rDist;
+              newX = ax + dx * rRatio;
+              newZ = az + dz * rRatio;
+            }
+
+            v.set(newX, newY, newZ).applyMatrix4(pieceToMesh);
+            tuckedPositions[idx] = v.x;
+            tuckedPositions[idx + 1] = v.y;
+            tuckedPositions[idx + 2] = v.z;
+          }
+        }
+      }
+
+      child.geometry.userData = {
+        ...(child.geometry.userData || {}),
+        _overfitPrepared: true,
+        _overfitState: false,
+        origPositions,
+        tuckedPositions,
+      };
+    }
+
+    const gud = child.geometry.userData;
+    const wantTuck = Boolean(overfitActive);
+    if (gud && gud._overfitPrepared && gud._overfitState !== wantTuck) {
+      const posAttr = child.geometry.attributes.position;
+      posAttr.array.set(wantTuck ? gud.tuckedPositions : gud.origPositions);
+      posAttr.needsUpdate = true;
+      gud._overfitState = wantTuck;
+    }
+  });
 }
 
 /**
@@ -886,7 +1294,14 @@ export function buildUniversalGlbRoleAddOn(THREE, pieceType = 'p', color = 'w', 
     upperMolding.rotation.x = Math.PI * 0.5;
     upperMolding.position.y = 0.056;
 
-    addon.add(parapet, lowerMolding, upperMolding);
+    const innerDome = new THREE.Mesh(
+      new THREE.SphereGeometry(0.112, 20, 14, 0, Math.PI * 2, 0, Math.PI * 0.5),
+      velvetCapMat,
+    );
+    innerDome.scale.y = 0.65;
+    innerDome.position.y = 0.012;
+
+    addon.add(parapet, lowerMolding, upperMolding, innerDome);
 
     for (let i = 0; i < 6; i++) {
       const ang = (i / 6) * Math.PI * 2;
@@ -956,7 +1371,13 @@ export function buildUniversalGlbRoleAddOn(THREE, pieceType = 'p', color = 'w', 
     plumeArch.rotation.z = -Math.PI * 0.08;
     plumeArch.position.y = 0.045;
 
-    addon.add(helmCirclet, plumeArch);
+    const helmDome = new THREE.Mesh(
+      new THREE.SphereGeometry(0.096, 20, 14, 0, Math.PI * 2, 0, Math.PI * 0.5),
+      velvetCapMat,
+    );
+    helmDome.position.y = 0.008;
+
+    addon.add(helmCirclet, plumeArch, helmDome);
 
     for (const xSign of [-1, 1]) {
       const wingGrp = new THREE.Group();
@@ -1013,14 +1434,22 @@ export function buildUniversalGlbRoleAddOn(THREE, pieceType = 'p', color = 'w', 
     );
     pikeSpearhead.position.y = 0.148;
 
-    addon.add(collar, stauntonSphere, upperCollar, pikeSpearhead);
+    const pawnDome = new THREE.Mesh(
+      new THREE.SphereGeometry(0.082, 18, 12, 0, Math.PI * 2, 0, Math.PI * 0.5),
+      velvetCapMat,
+    );
+    pawnDome.position.y = 0.006;
+
+    addon.add(collar, stauntonSphere, upperCollar, pikeSpearhead, pawnDome);
   }
 
+  const localCrownHeight = LOCAL_CROWN_HEIGHTS[type] ?? 0.20;
   addon.userData = {
     isUniversalRoleAddon: true,
     pieceType: type,
     color: isWhite ? 'w' : 'b',
     baseHeight,
+    localCrownHeight,
   };
 
   return addon;

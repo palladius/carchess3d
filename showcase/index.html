@@ -1,14 +1,14 @@
 <!doctype html>
-<html lang="it">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>CarChess3D · Vetrina 2D & 3D · POV Personaggi & Famiglie 🏰🎬</title>
+  <title>CarChess3D · 2D & 3D Showcase · Character POV & Families 🏰🎬</title>
   <link rel="icon" href="../docs/logo/logo.svg" type="image/svg+xml">
   <!--
     🎭 SHOWCASE & POV CHARACTER HUB — CarChess3D
-    1. Modalità POV Personaggio: 3D Turntable, Soundboard Vocale e 11 Video Scontri (Attacco vs Difesa)
-    2. Modalità Confronto Famiglie: 18 Pezzi Multi-Family (Carlesso, Classici Vanilla, Palude)
+    1. Character POV Mode: 3D Turntable, Voice Soundboard and 11 Clash Videos (Attack vs Defense)
+    2. Family Comparison Mode: 18 Multi-Family Pieces (Carlesso, Vanilla Classics, Swamp)
   -->
   <script type="importmap">
     { "imports": { "three": "../vendor/three/three.module.js" } }
@@ -1123,26 +1123,26 @@
         <strong class="brand-title">CarChess3D</strong>
       </a>
       <!-- Mode Switcher: POV vs Multi-Family -->
-      <div class="btn-group compact" id="main-view-mode" role="tablist" aria-label="Modalità Vetrina">
-        <button type="button" data-mode="pov" aria-pressed="true" title="Vetrina Eroi">🎭 Eroi POV</button>
-        <button type="button" data-mode="families" aria-pressed="false" title="Confronto 18 Pezzi Multi-Family">🏛️ 18 Pezzi</button>
+      <div class="btn-group compact" id="main-view-mode" role="tablist" aria-label="Showcase Mode">
+        <button type="button" data-mode="pov" aria-pressed="true" title="Heroes Showcase">🎭 Heroes POV</button>
+        <button type="button" data-mode="families" aria-pressed="false" title="18-Piece Multi-Family Comparison">🏛️ 18 Pieces</button>
       </div>
       <!-- Family Tabs (Used when mode=families) -->
-      <div class="btn-group compact" id="family-tabs" role="tablist" aria-label="Famiglia di Scacchi" style="display: none;">
+      <div class="btn-group compact" id="family-tabs" role="tablist" aria-label="Chess Family" style="display: none;">
         <button type="button" data-family="carlesso" aria-pressed="true">👨‍👩‍👦‍👦 Carlesso</button>
-        <button type="button" data-family="classic" aria-pressed="false">♔ Classici</button>
-        <button type="button" data-family="swamp" aria-pressed="false">🐸 Palude</button>
+        <button type="button" data-family="classic" aria-pressed="false">♔ Classics</button>
+        <button type="button" data-family="swamp" aria-pressed="false">🐸 Swamp</button>
       </div>
     </div>
 
     <div class="header-right">
       <!-- Faction Colors -->
-      <div class="btn-group compact" id="faction-tabs" role="group" aria-label="Tinte 3D">
-        <button type="button" data-faction="original" aria-pressed="true" title="Materiali Originali">🎨 Orig</button>
-        <button type="button" data-faction="white" aria-pressed="false" title="Squadra Bianca">⚪ Bianco</button>
-        <button type="button" data-faction="black" aria-pressed="false" title="Squadra Nera">⚫ Nero</button>
+      <div class="btn-group compact" id="faction-tabs" role="group" aria-label="3D Tints">
+        <button type="button" data-faction="original" aria-pressed="true" title="Original Materials">🎨 Orig</button>
+        <button type="button" data-faction="white" aria-pressed="false" title="White Team">⚪ White</button>
+        <button type="button" data-faction="black" aria-pressed="false" title="Black Team">⚫ Black</button>
       </div>
-      <a href="../index.html" class="nav-btn gold compact" title="Gioca a CarChess3D">♟️ Gioca</a>
+      <a href="../index.html" class="nav-btn gold compact" title="Play CarChess3D">♟️ Play</a>
       <span id="mode-badge" style="display:none;"></span>
     </div>
   </header>
@@ -1152,7 +1152,7 @@
        ════════════════════════════════════════════════════════════════════════ -->
   <section id="pov-section" class="pov-container">
     <!-- 6 Hero Selector Chip Bar -->
-    <nav class="hero-selector" id="hero-selector" aria-label="Selettore Eroi Famiglia Carlesso"></nav>
+    <nav class="hero-selector" id="hero-selector" aria-label="Carlesso Family Hero Selector"></nav>
 
     <!-- Side-by-Side Dual Stage (Left: 3D Turntable & Soundboard | Right: Cinema Video Theater & Shelf) -->
     <div class="pov-stage-grid">
@@ -1165,12 +1165,12 @@
           <div class="pov-3d-top-strip">
             <div class="pov-hero-badge-group">
               <span id="pov-glyph" class="hero-glyph-pill">♘</span>
-              <strong id="pov-title-name" class="hero-title-text">Cavaliere Seby</strong>
-              <span id="pov-title-role" class="hero-role-pill">Cavaliere</span>
+              <strong id="pov-title-name" class="hero-title-text">Knight Seby</strong>
+              <span id="pov-title-role" class="hero-role-pill">Knight</span>
             </div>
             <div class="pov-3d-actions">
               <div class="model-variants-pills" id="pov-variants-pills"></div>
-              <button id="pov-fs-btn" class="fs-icon-btn" title="Schermo Intero 3D">⛶</button>
+              <button id="pov-fs-btn" class="fs-icon-btn" title="3D Full Screen">⛶</button>
             </div>
           </div>
 
@@ -1179,10 +1179,10 @@
           </div>
 
           <div class="pov-3d-bottom-strip">
-            <div class="pov-hint-text">🖱️ Trascina per ruotare</div>
+            <div class="pov-hint-text">🖱️ Drag to rotate</div>
             <div class="pov-stats-inline">
-              <span class="stat-pill" title="Arma">⚔️ <span id="pov-stat-weapon">Pista Turbo</span></span>
-              <span class="stat-pill" title="Contrattacco">🛡️ <span id="pov-stat-counter">Impennata</span></span>
+              <span class="stat-pill" title="Weapon">⚔️ <span id="pov-stat-weapon">Turbo Track</span></span>
+              <span class="stat-pill" title="Counterattack">🛡️ <span id="pov-stat-counter">Rearing</span></span>
             </div>
           </div>
         </div>
@@ -1194,12 +1194,12 @@
               <img id="pov-bio-avatar" src="" alt="Avatar" class="avatar-mini">
               <div class="quote-group">
                 <span id="pov-bio-catchphrase" class="catchphrase-quote">"Can you clean my bottooooom?!"</span>
-                <span id="pov-badge-easter" class="badge-mini-purple">💜 Abbraccio Puffoso</span>
+                <span id="pov-badge-easter" class="badge-mini-purple">💜 Fluffy Hug</span>
               </div>
             </div>
             <div id="sound-status-badge" class="sound-status-badge compact">
               <span class="audio-wave"><span></span><span></span><span></span></span>
-              <span id="sound-status-text">Pronto</span>
+              <span id="sound-status-text">Ready</span>
             </div>
           </div>
 
@@ -1217,23 +1217,23 @@
             <div class="theater-titles">
               <div class="theater-matchup-row compact-matchup">
                 <div class="theater-fighter">
-                  <img id="cinema-atk-icon" src="../assets/icons/chess/white/knight.svg" class="chess-medallion-icon-sm" alt="Attaccante">
+                  <img id="cinema-atk-icon" src="../assets/icons/chess/white/knight.svg" class="chess-medallion-icon-sm" alt="Attacker">
                   <span id="cinema-atk-name" class="fighter-name">Seby</span>
                 </div>
                 <span class="theater-vs-sm">VS</span>
                 <div class="theater-fighter">
-                  <img id="cinema-def-icon" src="../assets/icons/chess/black/rook.svg" class="chess-medallion-icon-sm" alt="Difensore">
+                  <img id="cinema-def-icon" src="../assets/icons/chess/black/rook.svg" class="chess-medallion-icon-sm" alt="Defender">
                   <span id="cinema-def-name" class="fighter-name">Pupurabbu</span>
                 </div>
-                <span id="cinema-episode-badge" class="badge-gold-mini">EPISODIO 1 DI 6 · ATTACCO</span>
-                <span id="cinema-easter-badge" class="badge-purple-mini" style="display:none;">🪞 Specchio</span>
+                <span id="cinema-episode-badge" class="badge-gold-mini">EPISODE 1 OF 6 · ATTACK</span>
+                <span id="cinema-easter-badge" class="badge-purple-mini" style="display:none;">🪞 Mirror</span>
               </div>
-              <h3 id="cinema-screen-title" class="theater-title-sm">Cavaliere Seby vs Torre Pupurabbu</h3>
+              <h3 id="cinema-screen-title" class="theater-title-sm">Knight Seby vs Rook Pupurabbu</h3>
             </div>
 
             <div class="theater-nav-controls">
-              <button id="cinema-prev-btn" class="nav-btn-icon" title="Episodio precedente">⏮️</button>
-              <button id="cinema-next-btn" class="nav-btn-icon gold" title="Prossimo episodio">⏭️</button>
+              <button id="cinema-prev-btn" class="nav-btn-icon" title="Previous episode">⏮️</button>
+              <button id="cinema-next-btn" class="nav-btn-icon gold" title="Next episode">⏭️</button>
             </div>
           </div>
 
@@ -1244,11 +1244,11 @@
             <div id="cinema-screen-target-badge" class="cinema-screen-target-badge badge-attack">
               <img id="cinema-screen-target-icon" src="../assets/icons/chess/black/queen.svg" class="screen-target-icon" alt="Target Piece">
               <div class="screen-target-meta">
-                <span id="cinema-screen-target-mode" class="screen-target-mode text-red">🎲🔴 ATTACCO</span>
-                <strong id="cinema-screen-target-title" class="screen-target-title">vs ♛ REGINA (Kate)</strong>
+                <span id="cinema-screen-target-mode" class="screen-target-mode text-red">🎲🔴 ATTACK</span>
+                <strong id="cinema-screen-target-title" class="screen-target-title">vs ♛ QUEEN (Kate)</strong>
               </div>
             </div>
-            <button type="button" id="cinema-aspect-toggle" class="cinema-aspect-btn" title="Alterna formato video tra 16:9 Cinema e 4:3 Classico">
+            <button type="button" id="cinema-aspect-toggle" class="cinema-aspect-btn" title="Toggle video format between 16:9 Cinema and 4:3 Classic">
               <span id="cinema-screen-watermark">16:9 CINEMA</span> 📐
             </button>
           </div>
@@ -1256,11 +1256,11 @@
           <!-- Screen Actions & Details -->
           <div class="cinema-screen-meta-row">
             <div class="cinema-acts-compact">
-              <span class="act-line">⚔️ <strong id="cinema-act1-text">Pista Loop Turbo</strong></span>
+              <span class="act-line">⚔️ <strong id="cinema-act1-text">Turbo Loop Track</strong></span>
               <span>·</span>
-              <span class="act-line">🛡️ <strong id="cinema-act2-text">Rimbalzo</strong></span>
+              <span class="act-line">🛡️ <strong id="cinema-act2-text">Bounce</strong></span>
             </div>
-            <a id="cinema-clash-3d-btn" href="../index.html?clash=n_r" class="btn-clash-3d-compact">🥊 Scontro 3D</a>
+            <a id="cinema-clash-3d-btn" href="../index.html?clash=n_r" class="btn-clash-3d-compact">🥊 3D Clash</a>
           </div>
 
           <!-- Hidden elements preserved for safety -->
@@ -1277,10 +1277,10 @@
               <div class="risiko-shelf-header attack-header">
                 <div class="risiko-shelf-title-group">
                   <span class="risiko-dice-icon dice-red">🎲🔴</span>
-                  <strong class="risiko-shelf-title">ATTACCO (Dadi Rossi Risiko) · Le 6 Vittorie di <span id="risiko-hero-name-atk">Seby</span></strong>
-                  <span class="risiko-shelf-hint">Clicca il pezzo target che vuoi mangiare</span>
+                  <strong class="risiko-shelf-title">ATTACK (Red Risk Dice) · The 6 Victories of <span id="risiko-hero-name-atk">Seby</span></strong>
+                  <span class="risiko-shelf-hint">Click the target piece you want to capture</span>
                 </div>
-                <span class="risiko-shelf-badge badge-red">6 Scontri in Uscita</span>
+                <span class="risiko-shelf-badge badge-red">6 Outgoing Clashes</span>
               </div>
               <div class="risiko-cards-grid attack-grid" id="attacks-cards-grid"></div>
             </div>
@@ -1290,10 +1290,10 @@
               <div class="risiko-shelf-header defense-header">
                 <div class="risiko-shelf-title-group">
                   <span class="risiko-dice-icon dice-blue">🎲🔵</span>
-                  <strong class="risiko-shelf-title">DIFESA (Dadi Blu Risiko) · I 6 Contrattacchi di <span id="risiko-hero-name-def">Seby</span></strong>
-                  <span class="risiko-shelf-hint">Clicca il pezzo da cui vuoi difenderti</span>
+                  <strong class="risiko-shelf-title">DEFENSE (Blue Risk Dice) · The 6 Counterattacks of <span id="risiko-hero-name-def">Seby</span></strong>
+                  <span class="risiko-shelf-hint">Click the piece you want to defend against</span>
                 </div>
-                <span class="risiko-shelf-badge badge-blue">6 Scontri in Entrata</span>
+                <span class="risiko-shelf-badge badge-blue">6 Incoming Clashes</span>
               </div>
               <div class="risiko-cards-grid defense-grid" id="defenses-cards-grid"></div>
             </div>
@@ -1312,13 +1312,13 @@
   <section id="families-section" style="display: none;">
     <section class="family-banner" id="family-banner">
       <div>
-        <h2 id="banner-title">👨‍👩‍👦‍👦 Famiglia Carlesso — Cast Principale (6 Pezzi)</h2>
-        <p id="banner-desc">Riccardo, Kate, Ale (con drago rosso riggato a 26 ossa), Seby, Pupurabbu e la Guardia Svizzera Puffin.</p>
+        <h2 id="banner-title">👨‍👩‍👦‍👦 Carlesso Family — Main Cast (6 Pieces)</h2>
+        <p id="banner-desc">Riccardo, Kate, Ale (with a 26-bone rigged red dragon), Seby, Pupurabbu and Swiss Guard Puffin.</p>
       </div>
       <div class="family-links">
-        <a href="audio.html">🎻 Soundtrack & Voci Player</a>
-        <a href="../tools/model-pipeline/classic/classic_contact_sheet.png" target="_blank">📸 Contact Sheet Classici Vanilla (6×4)</a>
-        <a href="../tools/model-pipeline/swamp/swamp_contact_sheet.png" target="_blank">📸 Contact Sheet Palude (6×4)</a>
+        <a href="audio.html">🎻 Soundtrack & Voices Player</a>
+        <a href="../tools/model-pipeline/classic/classic_contact_sheet.png" target="_blank">📸 Vanilla Classics Contact Sheet (6×4)</a>
+        <a href="../tools/model-pipeline/swamp/swamp_contact_sheet.png" target="_blank">📸 Swamp Contact Sheet (6×4)</a>
         <a href="../docs/qa-scores.classic.yaml" target="_blank">📋 QA Scores Classic</a>
         <a href="../docs/qa-scores.swamp.yaml" target="_blank">📋 QA Scores Swamp</a>
       </div>
@@ -1361,37 +1361,37 @@
     const CHARACTERS = [
       // ── 1. FAMIGLIA CARLESSO ──
       {
-        family: 'carlesso', familyBadge: '👨‍👩‍👦‍👦 Carlesso',
+        family: 'carlesso', familyBadge: '👨‍👩‍👦‍👦 Carlesso', criticScore: '🟢 eval3d 8.54 (+48.3%)',
         glyph: '♗', piece: 'Bishop (1.45m)', name: 'Alfiere Alessandro', winner: true, defaultConfirmed: true,
-        tagline: 'Il Vincitore Designato per la scacchiera',
+        tagline: 'Il Vincitore Designato per la scacchiera · Remastered 60k PBR vs Vecchio 20k',
         front: '../assets/characters/bishop-ale-1.jpg',
         back: '../tools/model-pipeline/ale/experiments_back/back_nb_2.1.png',
         backGrid: '../tools/model-pipeline/ale/experiments_back/ale_hat_back_comparison_grid.jpg',
         models: [
-          { label: 'v1 · Mitria (Canonico 🏆)', url: '../assets/models/bishop-ale-1.glb',
-            note: 'v1 (canonico scacchiera): Con mitria vescovile e draghetto, TRELLIS da sola vista frontale.' },
+          { label: '✨ Dopo (Hunyuan3D-2 60k 🏆)', url: '../assets/models/bishop-ale-1.glb?v=0.3.108',
+            note: 'Remaster v0.3.108 (8.54/10, +48.3%): 59k facce Hunyuan3D-2 Shape+Paint, zero crateri neri su fronte/guancia!' },
+          { label: '🦴 Prima (Vecchio 20k 🔴)', url: '../assets/models/archive/before_v03104/bishop-ale-1-before.glb',
+            note: 'Baseline v0.3.104 (5.76/10): vecchia mesh 20k con buchi/crateri neri su fronte e guancia.' },
           { label: 'v2 · Astrolabio Remaster 🟢', url: '../assets/models/bishop-ale-2-remastered.glb',
-            note: 'v2 Remaster Modulare: Ruota celeste a 8 raggi in ottone, draghetto rubino separato sulla spalla, zero mezzi draghi!' },
-          { label: 'v3 · Astrolabio Vecchio 🔴', url: '../assets/models/bishop-ale-2.glb',
-            note: 'v3 Vecchio monolitico: astrolabio informe fuso con la manica e due mezzi draghi compenetrati sul retro.' },
+            note: 'v2 Remaster Modulare: Ruota celeste a 8 raggi in ottone, draghetto rubino separato sulla spalla.' },
           { label: 'v4 · Mitria Rigged 🐉', url: '../assets/models/bishop-ale-rigged.glb',
             note: 'Assemblaggio modulare con drago 3D pulito e rig a 26 ossa (Idle + Click_Fire_Breath).' },
         ],
-        details: 'Alfiere Ale in tutte le sue incarnazioni: il canonico con mitria (v1), il nuovo remaster modulare con astrolabio e draghetto pulito (v2), la vecchia versione monolitica (v3) e la versione con armatura a 26 ossa (v4).',
+        details: 'Alfiere Ale a confronto diretto: il nuovo remaster Hunyuan3D-2 pulito (sinistra) vs la vecchia mesh 20k bucata (seconda) e le varianti modulari.',
       },
       {
-        family: 'carlesso', familyBadge: '👨‍👩‍👦‍👦 Carlesso',
+        family: 'carlesso', familyBadge: '👨‍👩‍👦‍👦 Carlesso', criticScore: '🟢 eval3d 8.65 (+83.6% face)',
         glyph: '♔', piece: 'King (1.80m)', name: 'Re Riccardo', winner: true, defaultConfirmed: true,
-        tagline: 'Re della famiglia Carlesso',
+        tagline: 'Re della famiglia Carlesso · Clean 60k PBR vs Faccia Butterata',
         front: '../assets/characters/king-riccardo-1.jpg',
         back: '../tools/model-pipeline/king/back.png',
         models: [
-          { label: 'v1 · Biometrico (Canonico 🏆)', url: '../assets/models/king-riccardo.glb',
-            note: 'v1 Canonico: TRELLIS.2 + Adversarial Biometric Likeness Loop (9.1/10) + Mode B 2048×1024 Face-Grafting.' },
-          { label: 'v2 · Mantello & Croci Remaster 🟢', url: '../assets/models/king-riccardo-remastered.glb',
-            note: 'v2 Remaster: Sottosquadro d\'ermellino sul colletto, drappeggio verticale del mantello, scettro e croce maltese affilati.' },
+          { label: '✨ Dopo (Clean PBR 60k 🏆)', url: '../assets/models/king-riccardo.glb?v=0.3.105',
+            note: 'Remaster v0.3.105 (+83.6% smoothness): 60k facce Hunyuan3D-2 Paint pulito, zero cuciture xatlas!' },
+          { label: '🦴 Prima (Face-Grafted 🔴)', url: '../assets/models/archive/before_v03104/king-riccardo-before.glb',
+            note: 'Baseline v0.3.104 (Face 2.86/10): effetto "faccia butterata" da face-grafting fotografico + seam xatlas.' },
         ],
-        details: 'Re con corona imperiale ad archi, mantello blu con bordi d\'ermellino, globo crucigero nella mano sinistra e scettro d\'oro nella destra.',
+        details: 'Confronto Prima/Dopo di Re Riccardo: il nuovo bake stylized PBR continuo (sinistra) vs la vecchia versione con photo face-grafting (destra).',
       },
       {
         family: 'carlesso', familyBadge: '👨‍👩‍👦‍👦 Carlesso',
@@ -1430,136 +1430,180 @@
         details: 'Cavaliere su destriero con armatura dorata completa, mantello blu reale, occhi azzurri vispi, pugno alzato equipaggiato con armi modulari.',
       },
       {
-        family: 'carlesso', familyBadge: '👨‍👩‍👦‍👦 Carlesso',
+        family: 'carlesso', familyBadge: '👨‍👩‍👦‍👦 Carlesso', criticScore: '🟢 eval3d 8.52 (+12.0%)',
         glyph: '♖', piece: 'Rook (1.30m)', name: 'Torre Pupurabbu', winner: true, defaultConfirmed: true,
-        tagline: 'Torre guardiana della famiglia Carlesso',
+        tagline: 'Torre guardiana · Remastered 59k Watertight vs Vecchio 93k con buchi sul petto',
         front: '../assets/characters/rook-pupurabbu.jpg',
         back: '../tools/model-pipeline/rook/back.png',
-        model: '../assets/models/rook-pupurabbu.glb',
-        details: 'Simpatica creatura pelosa viola affacciata con sorriso dentato dai merli di una torre scacchistica in pietra porpora.',
-        modelNote: 'TRELLIS.2: 100k triangoli, texture 1024x1024, torre merlata e mostriciattolo peloso.',
+        models: [
+          { label: '✨ Dopo (Hunyuan3D-2 59k 🏆)', url: '../assets/models/rook-pupurabbu.glb?v=0.3.108',
+            note: 'Remaster v0.3.108 (8.52/10): 59k facce watertight, pelliccia petto chiusa senza fori neri.' },
+          { label: '🦴 Prima (Vecchio 93k 🔴)', url: '../assets/models/archive/before_v03104/rook-pupurabbu-before.glb',
+            note: 'Baseline v0.3.104 (7.61/10): 93.7k facce con strappi non-manifold neri sul petto.' },
+        ],
+        details: 'Confronto Prima/Dopo di Torre Pupurabbu: pelliccia chiusa senza fori e muratura scolpita vs la vecchia mesh 93k.',
       },
       {
-        family: 'carlesso', familyBadge: '👨‍👩‍👦‍👦 Carlesso',
-        glyph: '♙', piece: 'Pawn (0.95m)', name: 'Puffin Swiss Guard', defaultConfirmed: true,
+        family: 'carlesso', familyBadge: '👨‍👩‍👦‍👦 Carlesso', criticScore: '🟢 eval3d 8.59 (+26.7%)',
+        glyph: '♙', piece: 'Pawn (0.95m)', name: 'Puffin Swiss Guard', winner: true, defaultConfirmed: true,
+        tagline: 'Guardia Svizzera · Remastered 59k vs Vecchio 13k Low-Poly',
         front: '../assets/characters/pawn-puffin.jpg',
         back: '../tools/model-pipeline/nbviews/gemini-nano-banana-2.1/back.png',
-        model: '../assets/models/pawn-puffin.glb',
-        details: 'Pulcinella di mare in uniforme da Guardia Svizzera, elmo morione con piuma rossa e alabarda.',
-        modelNote: 'TRELLIS v2 watertight (13,142 facce).',
+        models: [
+          { label: '✨ Dopo (Hunyuan3D-2 59k 🏆)', url: '../assets/models/pawn-puffin.glb?v=0.3.108',
+            note: 'Remaster v0.3.108 (8.59/10): 59k facce, piume morbide ed elmo morione lucido.' },
+          { label: '🦴 Prima (Low-Poly 13k 🔴)', url: '../assets/models/archive/before_v03104/pawn-puffin-before.glb',
+            note: 'Baseline v0.3.104 (6.78/10): mesh 13.2k visibly sfaccettata sulle guance.' },
+        ],
+        details: 'Confronto Prima/Dopo di Puffin Swiss Guard: da 13k facce spigolose a 59k facce levigate.',
       },
 
       // ── 2. SCACCHI CLASSICI VANILLA ──
       {
-        family: 'classic', familyBadge: '♔🏛️ Classico', criticScore: '🟢 2D 9.0 · 🟢 3D 8.9',
+        family: 'classic', familyBadge: '♔🏛️ Classico', criticScore: '🟢 eval3d 8.62',
         glyph: '♔', piece: 'King (1.80m)', name: 'Re Classico (king-classic-re)', defaultConfirmed: true,
         tagline: 'Re Staunton tradizionale con corona a 8 punte su cuscino cremisi e Croce Reale in oro',
         front: '../assets/characters/king-classic-re.jpg',
         model: '../assets/models/classic/king-classic-re.glb',
-        modelNote: '17,072 tris · watertight · min.y = 0.0 · 1.80m · attacco: royal_cross_decree',
+        modelNote: 'eval3d 8.62/10 · watertight · min.y = 0.0 · 1.80m · attacco: royal_cross_decree',
         details: 'Re Staunton vanilla scolpito in marmo d’avorio scanalato con anelli d’oro, corona reale su velluto cremisi e Croce Pattee d’oro.',
       },
       {
-        family: 'classic', familyBadge: '♔🏛️ Classico', criticScore: '🟢 2D 9.1 · 🟢 3D 8.9',
+        family: 'classic', familyBadge: '♔🏛️ Classico', criticScore: '🟢 eval3d 8.81',
         glyph: '♕', piece: 'Queen (1.65m)', name: 'Regina Classica (queen-classic-regina)', defaultConfirmed: true,
         tagline: 'Regina Staunton tradizionale con coronet d’oro a 8 punte e perle d’avorio',
         front: '../assets/characters/queen-classic-regina.jpg',
         model: '../assets/models/classic/queen-classic-regina.glb',
-        modelNote: '14,832 tris · watertight · min.y = 0.0 · 1.65m · attacco: imperial_coronet_wave',
+        modelNote: 'eval3d 8.81/10 · watertight · min.y = 0.0 · 1.65m · attacco: imperial_coronet_wave',
         details: 'Regina Staunton vanilla con colonna scanalata in marmo d’avorio, triplo collare d’oro, corona a 8 punte con perle e globo centrale.',
       },
       {
-        family: 'classic', familyBadge: '♔🏛️ Classico', criticScore: '🟢 2D 9.3 · 🟢 3D 9.0',
+        family: 'classic', familyBadge: '♔🏛️ Classico', criticScore: '🟢 2D 9.3 · 🟢 3D 8.25',
         glyph: '♗', piece: 'Bishop (1.45m)', name: 'San Gennaro (bishop-classic-vescovo)', winner: true, defaultConfirmed: true,
         tagline: 'Busto reliquiario barocco di San Gennaro con Ampolla del Sangue rubino, mitria gemmata e pastorale d’oro',
         front: '../assets/characters/bishop-classic-vescovo.jpg',
         model: '../assets/models/classic/bishop-classic-vescovo.glb',
-        modelNote: '19,744 tris · watertight · min.y = 0.0 · 1.45m · attacco: crosier_blessing_beam',
+        modelNote: '97,089 tris · watertight · min.y = 0.0 · 1.45m · attacco: crosier_blessing_beam',
         details: 'Alfiere ispirato al Busto del Tesoro di San Gennaro: piviale rosso e oro, medaglione con la Sacra Ampolla del Sangue sul petto, mitria tempestata di rubini/smeraldi/perle e pastorale.',
       },
       {
-        family: 'classic', familyBadge: '♔🏛️ Classico', criticScore: '🟢 2D 9.2 · 🟢 3D 9.5',
+        family: 'classic', familyBadge: '♔🏛️ Classico', criticScore: '🟢 eval3d 8.79 (+82.4%)',
         glyph: '♘', piece: 'Knight (1.35m)', name: 'Destriero Classico (knight-classic-cavallo)', winner: true, defaultConfirmed: true,
-        tagline: 'Nobile destriero Staunton in marmo d’avorio con criniera scolpita e briglie dorate (Ricostruzione 3D UV-Textured 1024×1024)',
+        tagline: 'Remaster Hunyuan3D-2 59k vs Vecchio Mode A 2.5D SDF (+82.4%!)',
         front: '../assets/characters/knight-classic-cavallo.jpg',
-        model: '../assets/models/classic/knight-classic-cavallo.glb?v=0.3.20',
-        modelNote: '22,080 tris · 1024×1024 UV Texture · min.y = 0.0 · 1.35m · attacco: warhorse_cavalry_charge',
-        details: 'Cavallo Staunton tradizionale scolpito in marmo d’avorio con collo arcuato, criniera fluente e briglie medievali in oro spazzolato.',
+        models: [
+          { label: '✨ Dopo (Hunyuan3D-2 59k 🏆)', url: '../assets/models/classic/knight-classic-cavallo.glb?v=0.3.108',
+            note: 'Remaster v0.3.108 (8.79/10, +82.4%): marmo scolpito a 360°, briglie 3D e zero UV seam sul muso.' },
+          { label: '🥔 Prima (Mode A SDF Blob 🔴)', url: '../assets/models/archive/before_v03104/knight-classic-cavallo-before.glb',
+            note: 'Baseline v0.3.104 (4.82/10): patata SDF liscia con cucitura a dente di sega sul muso e retro vuoto.' },
+        ],
+        details: 'Confronto Prima/Dopo del Destriero Classico: da un blob 2.5D con cucitura frontale rotta a una scultura Staunton scolpita a 360°.',
       },
       {
-        family: 'classic', familyBadge: '♔🏛️ Classico', criticScore: '🟢 2D 9.4 · 🟢 3D 9.1',
+        family: 'classic', familyBadge: '♔🏛️ Classico', criticScore: '🟢 eval3d 8.67 (+54.8%)',
         glyph: '♖', piece: 'Rook (1.30m)', name: 'Torre Matildea (rook-classic-torre)', winner: true, defaultConfirmed: true,
-        tagline: 'Torre Matildea / Rocca Estense dei Lidi Ferraresi in cotto rosso, bugnato d’avorio, beccatelli e lanterna',
+        tagline: 'Remaster Hunyuan3D-2 59k vs Vecchio Mode A 2.5D SDF (+54.8%!)',
         front: '../assets/characters/rook-classic-torre.jpg',
-        model: '../assets/models/classic/rook-classic-torre.glb',
-        modelNote: '20,784 tris · watertight · min.y = 0.0 · 1.30m · attacco: fortress_slam',
-        details: 'Torre ispirata alla Torre Matildea e al Castello Estense di Ferrara: fusto in mattoni di cotto, cantonali in marmo d’avorio, caditoie su beccatelli, merli e torretta ottagonale.',
+        models: [
+          { label: '✨ Dopo (Hunyuan3D-2 59k 🏆)', url: '../assets/models/classic/rook-classic-torre.glb?v=0.3.108',
+            note: 'Remaster v0.3.108 (8.67/10, +54.8%): merli ghibellini, archetti, finestre incassate e lanterna 3D.' },
+          { label: '🥔 Prima (Mode A SDF Blob 🔴)', url: '../assets/models/archive/before_v03104/rook-classic-torre-before.glb',
+            note: 'Baseline v0.3.104 (5.60/10): marshmallow fuso senza merli con foto 2D proiettata.' },
+        ],
+        details: 'Confronto Prima/Dopo della Torre Matildea: geometria architettonica nitida a 360° contro il vecchio blob Mode A.',
       },
       {
-        family: 'classic', familyBadge: '♔🏛️ Vanilla', criticScore: '🟢 2D 9.1 · 🟢 3D 9.0',
-        glyph: '♙', piece: 'Pawn (0.95m)', name: 'Pedone Classico (pawn-classic-pedone)', defaultConfirmed: true,
-        tagline: 'Iconico pedone Staunton tornito con collare d’oro e sfera liscia in marmo d’avorio',
+        family: 'classic', familyBadge: '♔🏛️ Vanilla', criticScore: '🟢 eval3d 8.55 (+43.7%)',
+        glyph: '♙', piece: 'Pawn (0.95m)', name: 'Pedone Classico (pawn-classic-pedone)', winner: true, defaultConfirmed: true,
+        tagline: 'Remaster Hunyuan3D-2 59k vs Vecchio Mode A 2.5D SDF (+43.7%!)',
         front: '../assets/characters/pawn-classic-pedone.jpg',
-        model: '../assets/models/classic/pawn-classic-pedone.glb',
-        modelNote: '9,648 tris · watertight · min.y = 0.0 · 0.95m · attacco: staunton_march_strike',
-        details: 'Pedone Staunton tradizionale puro: base a gradini, fusto concavo tornito, doppio collare d’oro e testa sferica liscia in marmo d’avorio.',
+        models: [
+          { label: '✨ Dopo (Hunyuan3D-2 59k 🏆)', url: '../assets/models/classic/pawn-classic-pedone.glb?v=0.3.108',
+            note: 'Remaster v0.3.108 (8.55/10, +43.7%): sfera Staunton tornita simmetrica, doppio collare oro pulito.' },
+          { label: '🥔 Prima (Mode A SDF Blob 🔴)', url: '../assets/models/archive/before_v03104/pawn-classic-pedone-before.glb',
+            note: 'Baseline v0.3.104 (5.95/10): mesh asimmetrica grumosa con buco nero sul retro.' },
+        ],
+        details: 'Confronto Prima/Dopo del Pedone Classico Staunton.',
       },
 
       // ── 3. FAMIGLIA DELLA PALUDE ──
       {
-        family: 'swamp', familyBadge: '🐸🧅 Palude', criticScore: '🟢 2D 8.9 · 🟡 3D 7.5',
-        glyph: '♔', piece: 'King (1.80m)', name: 'Orco Brontolo (king-swamp-orco)', defaultConfirmed: true,
-        tagline: 'Re orco con corona di radici di quercia, spallacci in corteccia e scettro-cipolla d’oro',
+        family: 'swamp', familyBadge: '🐸🧅 Palude', criticScore: '🟢 eval3d 8.55 (+44.9%)',
+        glyph: '♔', piece: 'King (1.80m)', name: 'Orco Brontolo (king-swamp-orco)', winner: true, defaultConfirmed: true,
+        tagline: 'Remaster Hunyuan3D-2 + RGBA Delighting vs Vecchio Procedurale (+44.9%)',
         front: '../assets/characters/king-swamp-orco.jpg',
-        model: '../assets/models/swamp/king-swamp-orco.glb?v=0.3.20',
-        modelNote: '24,180 tris · watertight · min.y = 0.0 · 1.80m · attacco: swamp_onion_burp',
-        details: 'Orco della palude con orecchie cadenti da cinghiale, farsetto reale prugna e muschio, mantello e scettro-cipolla germogliata.',
+        models: [
+          { label: '✨ Dopo (Hunyuan3D-2 58k 🏆)', url: '../assets/models/swamp/king-swamp-orco.glb?v=0.3.107',
+            note: 'Remaster v0.3.107 (8.55/10, +44.9%): scultura neurale 58k + fix RGBA delighting verde oliva naturale.' },
+          { label: '🪵 Prima (Procedurale 24k 🔴)', url: '../assets/models/archive/before_v03104/king-swamp-orco-before.glb',
+            note: 'Baseline v0.3.104 (5.90/10): vecchia scultura procedurale a primitive.' },
+        ],
+        details: 'Confronto Prima/Dopo di Orco Brontolo a 360°.',
       },
       {
-        family: 'swamp', familyBadge: '🐸🧅 Palude', criticScore: '🟢 2D 8.6 · 🟡 3D 7.3',
-        glyph: '♕', piece: 'Queen (1.65m)', name: 'Principessa Orchessa (queen-swamp-orchessa)', defaultConfirmed: true,
-        tagline: 'Regina orchessa guerriera con chignon alto ramato, abito bordeaux/oro e posa Kung-Fu',
+        family: 'swamp', familyBadge: '🐸🧅 Palude', criticScore: '🟢 eval3d 8.69 (+37.3%)',
+        glyph: '♕', piece: 'Queen (1.65m)', name: 'Principessa Orchessa (queen-swamp-orchessa)', winner: true, defaultConfirmed: true,
+        tagline: 'Remaster Hunyuan3D-2 58k vs Vecchio 2.5D Faccia Specchiata (+37.3%)',
         front: '../assets/characters/queen-swamp-orchessa.jpg',
-        model: '../assets/models/swamp/queen-swamp-orchessa.glb?v=0.3.20',
-        modelNote: '22,216 tris · watertight · min.y = 0.0 · 1.65m · attacco: kungfu_slowmo_kick',
-        details: 'Principessa guerriera della palude con tiara dorata a punte, chignon alto con anello d’oro e abito rinascimentale bordeaux e senape.',
+        models: [
+          { label: '✨ Dopo (Hunyuan3D-2 58k 🏆)', url: '../assets/models/swamp/queen-swamp-orchessa.glb?v=0.3.107',
+            note: 'Remaster v0.3.107 (8.69/10, +57.2% scultura): retro con chignon vero e abito chiuso a 360°.' },
+          { label: '🪵 Prima (2.5D Retro Specchiato 🔴)', url: '../assets/models/archive/before_v03104/queen-swamp-orchessa-before.glb',
+            note: 'Baseline v0.3.104 (6.33/10): bug storico della seconda faccia stampata dietro la nuca!' },
+        ],
+        details: 'Confronto Prima/Dopo della Principessa Orchessa: eliminato per sempre il bug della doppia faccia posteriore.',
       },
       {
-        family: 'swamp', familyBadge: '🐸🧅 Palude', criticScore: '🟢 2D 9.4 · 🟢 3D 8.8',
-        glyph: '♗', piece: 'Bishop (1.45m)', name: 'Don Gatto Spadaccino — Vescovo Mascherato (bishop-swamp-gatto)', winner: true, defaultConfirmed: true,
-        tagline: 'Un gatto spadaccino mascherato in versione Vescovo: mascherina nera, mitra vescovile nera/oro con piuma gialla, mantello ricamato e stocco d’oro',
-        front: '../assets/characters/bishop-swamp-gatto.jpg',
-        model: '../assets/models/swamp/bishop-swamp-focaccina.glb?v=0.3.20',
-        modelNote: 'TRELLIS.2 / 3D mesh · min.y = 0.0 · 1.45m · attacco: focaccina_crumb_bonk',
-        details: 'Mix comico tra un gatto moschettiere, uno spadaccino mascherato e un Vescovo solenne: mascherina da bandito sugli occhioni verdi, mitra papale nera e oro con croce rubino e piuma di struzzo gialla, mantello nero con medaglione Z, stivaloni e spada-pastorale.',
+        family: 'swamp', familyBadge: '🐸🧅 Palude', criticScore: '🟢 eval3d 8.63 (+48.0%)',
+        glyph: '♗', piece: 'Bishop (1.45m)', name: 'Don Gatto / Focaccina (bishop-swamp-focaccina)', winner: true, defaultConfirmed: true,
+        tagline: 'Remaster Hunyuan3D-2 58k vs Vecchio Procedurale (+48.0%)',
+        front: '../assets/characters/bishop-swamp-focaccina.jpg',
+        models: [
+          { label: '✨ Dopo (Hunyuan3D-2 58k 🏆)', url: '../assets/models/swamp/bishop-swamp-focaccina.glb?v=0.3.107',
+            note: 'Remaster v0.3.107 (8.63/10, +48.0%): 58k facce PBR con dettagli croccanti e mantello.' },
+          { label: '🪵 Prima (Procedurale 16k 🔴)', url: '../assets/models/archive/before_v03104/bishop-swamp-focaccina-before.glb',
+            note: 'Baseline v0.3.104 (5.83/10): vecchia mesh procedurale.' },
+        ],
+        details: 'Confronto Prima/Dopo dell\'Alfiere della Palude.',
       },
       {
-        family: 'swamp', familyBadge: '🐸🧅 Palude', criticScore: '🟢 2D 9.5 · 🟢 3D 9.4',
-        glyph: '♘', piece: 'Knight (1.35m)', name: 'Asinello Chiacchierone — Sorrisone a 40 Denti! (knight-swamp-asinello)', winner: true, defaultConfirmed: true,
-        tagline: 'Asinello comico stile Eddie Murphy con SORRISONE ASSURDO A 40 DENTI che ti conquista, sopracciglio alzato e gualdrappa da torneo (Mode A 3D UV 1024×1024)',
-        front: '../assets/characters/knight-swamp-asinello.jpg?v=0.3.20',
-        model: '../assets/models/swamp/knight-swamp-asinello.glb?v=0.3.20',
-        modelNote: '16,508 tris · 1024×1024 UV Mode A Reconstruction · min.y = 0.0 · 1.35m · attacco: asinello_back_kick',
-        details: 'Asinello parlante carismatico con un sorrisone smagliante a 40 denti bianchi in rilievo 3D, orecchie lunghe dritte, medaglione cipolla d’oro e criniera dorsale.',
+        family: 'swamp', familyBadge: '🐸🧅 Palude', criticScore: '🟢 eval3d 8.70 (+53.2%)',
+        glyph: '♘', piece: 'Knight (1.35m)', name: 'Asinello Chiacchierone — 40 Denti! (knight-swamp-asinello)', winner: true, defaultConfirmed: true,
+        tagline: 'Remaster Hunyuan3D-2 58k vs Vecchio Procedurale (+53.2%!)',
+        front: '../assets/characters/knight-swamp-asinello.jpg',
+        models: [
+          { label: '✨ Dopo (Hunyuan3D-2 58k 🏆)', url: '../assets/models/swamp/knight-swamp-asinello.glb?v=0.3.107',
+            note: 'Remaster v0.3.107 (8.70/10, +53.2%): posa eretta frontale con sorrisone 40 denti e gualdrappa.' },
+          { label: '🪵 Prima (Procedurale 16k 🔴)', url: '../assets/models/archive/before_v03104/knight-swamp-asinello-before.glb',
+            note: 'Baseline v0.3.104 (5.68/10): vecchio somarello procedurale.' },
+        ],
+        details: 'Confronto Prima/Dopo dell\'Asinello Chiacchierone: sorrisone iconico a 40 denti scolpito in 3D.',
       },
       {
-        family: 'swamp', familyBadge: '🐸🧅 Palude', criticScore: '🟢 2D 9.2 · 🟢 3D Animato',
-        glyph: '♖', piece: 'Rook (1.30m)', name: 'Draghessa della Palude — Spire Inesorabili (rook-swamp-draghessa)', winner: true, defaultConfirmed: true,
-        tagline: 'Torre muschiosa a 6 merli con la Draghessa rubino/smeraldo in PERENNE MOVIMENTO LENTO E INESORABILE attorno alla torre!',
+        family: 'swamp', familyBadge: '🐸🧅 Palude', criticScore: '🟢 eval3d 8.66 (+51.1%)',
+        glyph: '♖', piece: 'Rook (1.30m)', name: 'Draghessa della Palude (rook-swamp-draghessa)', winner: true, defaultConfirmed: true,
+        tagline: 'Remaster Hunyuan3D-2 58k vs Vecchio Procedurale (+51.1%)',
         front: '../assets/characters/rook-swamp-draghessa.jpg',
-        model: '../assets/models/swamp/rook-swamp-draghessa.glb?v=0.3.20',
-        modelNote: '20,824 tris · Spire 3D animate in movimento perpetuo · min.y = 0.0 · 1.30m · attacco: dragon_heart_smoke',
-        details: 'Torre di guardia in pietra muschiosa avvolta da una draghessa rubino che striscia e si attorciglia lentamente ma inesorabilmente attorno alla torre.',
+        models: [
+          { label: '✨ Dopo (Hunyuan3D-2 58k 🏆)', url: '../assets/models/swamp/rook-swamp-draghessa.glb?v=0.3.107',
+            note: 'Remaster v0.3.107 (8.66/10, +51.1%): draghessa rubino avvolta sulla torre con spire animate.' },
+          { label: '🪵 Prima (Procedurale 20k 🔴)', url: '../assets/models/archive/before_v03104/rook-swamp-draghessa-before.glb',
+            note: 'Baseline v0.3.104 (5.73/10): vecchia torre procedurale a primitive.' },
+        ],
+        details: 'Confronto Prima/Dopo della Torre Draghessa della Palude.',
       },
       {
-        family: 'swamp', familyBadge: '🐸🧅 Palude', criticScore: '🟢 2D 9.5 · 🟢 3D 8.6',
-        glyph: '♙', piece: 'Pawn (0.95m)', name: 'Zenzy Pan di Zenzero & Focaccina all’Italiana (pawn-swamp-zenzy)', winner: true, defaultConfirmed: true,
-        tagline: 'Pedone omino di pan di zenzero e focaccina con elmo morione al rosmarino, bottoni gommosi viola e alabarda bastoncino di zucchero/grissino!',
-        front: '../assets/characters/pawn-swamp-zenzy.jpg',
-        back: '../assets/characters/pawn-swamp-focaccina.jpg',
-        model: '../assets/models/swamp/pawn-swamp-tappo.glb?v=0.3.20',
-        modelNote: 'min.y = 0.0 · 0.95m · attacco: decree_scroll_flatten',
-        details: 'Scelto da Riccardo (Variante C): Zenzy Pan di Zenzero & Focaccina all’Italiana con glassa reale bianca, bottoni gommosi viola, elmo di crosta dorata con piuma di rosmarino e oliva taggiasca, e alabarda candy-cane!',
+        family: 'swamp', familyBadge: '🐸🧅 Palude', criticScore: '🟢 eval3d 8.77 (+50.2%)',
+        glyph: '♙', piece: 'Pawn (0.95m)', name: 'Tappo & Zenzy (pawn-swamp-tappo)', winner: true, defaultConfirmed: true,
+        tagline: 'Remaster Hunyuan3D-2 58k vs Vecchio Procedurale (+50.2%)',
+        front: '../assets/characters/pawn-swamp-tappo.jpg',
+        models: [
+          { label: '✨ Dopo (Hunyuan3D-2 58k 🏆)', url: '../assets/models/swamp/pawn-swamp-tappo.glb?v=0.3.107',
+            note: 'Remaster v0.3.107 (8.77/10, +50.2%): araldo su pila di tomi reali a 58k facce PBR.' },
+          { label: '🪵 Prima (Procedurale 16k 🔴)', url: '../assets/models/archive/before_v03104/pawn-swamp-tappo-before.glb',
+            note: 'Baseline v0.3.104 (5.84/10): vecchia scultura procedurale 16k.' },
+        ],
+        details: 'Confronto Prima/Dopo del Pedone Tappo della Palude.',
       },
     ];
 
@@ -1583,15 +1627,15 @@
               <span class="label">2D Nano Banana 2.1</span>
               <img src="${c.front}" alt="${c.name} — 2D fronte" loading="lazy" data-img="${i}">
               <div class="tabs">
-                <button aria-pressed="true" data-side="front" data-card="${i}">Fronte</button>
-                ${c.back ? `<button aria-pressed="false" data-side="back" data-card="${i}">Retro</button>` : ''}
+                <button aria-pressed="true" data-side="front" data-card="${i}">Front</button>
+                ${c.back ? `<button aria-pressed="false" data-side="back" data-card="${i}">Back</button>` : ''}
               </div>
             </div>
             <div class="pane" data-3d="${i}">
               <span class="label">3D GLB</span>
-              ${models.length ? `<button class="fs" data-fs="${i}" title="Schermo intero (o click sul 3D)">⛶</button>` : ''}
-              ${models.length ? '<div class="placeholder">⏳ carico il GLB…</div>'
-                              : '<div class="placeholder">3D Carlesso in generazione sull’altro PC ⏳</div>'}
+              ${models.length ? `<button class="fs" data-fs="${i}" title="Full screen (or click the 3D)">⛶</button>` : ''}
+              ${models.length ? '<div class="placeholder">⏳ loading the GLB…</div>'
+                              : '<div class="placeholder">3D Carlesso being generated on the other PC ⏳</div>'}
               ${models.length > 1 ? `<div class="captions">${models.map((m) =>
                 `<span><b>${m.label}</b></span>`).join('')}</div>` : ''}
             </div>
@@ -1678,7 +1722,7 @@
         return g;
       });
       const view = {
-        pane, canvas, ctx, scene, camera, slots, n: models.length, radii: [], maxR: MAX_RADIUS, angle: 0,
+        pane, canvas, ctx, scene, camera, slots, n: models.length, loaded: models.map(() => false), radii: [], maxR: MAX_RADIUS, angle: 0,
         w: 0, h: 0, visible: false, dragging: false, lastX: 0, downX: 0, idleAt: 0, factionMaterials: [],
         uDragonTime: { value: 0 }, hasDragonCoil: false,
       };
@@ -1775,6 +1819,7 @@ if (uDragonCoilMode > 0.5) {
         holder.scale.setScalar(scale);
         holder.add(obj);
         slots[k].add(holder);
+        view.loaded[k] = true;
         view.radii[k] = radius * scale;
         layout(view);
         if (!canvas.isConnected) {
@@ -1783,6 +1828,12 @@ if (uDragonCoilMode > 0.5) {
           resize(view);
         }
       }, undefined, (err) => {
+        if (String(m.url || '').includes('archive/')) {
+          const cap = pane.querySelectorAll('.captions span')[k];
+          if (cap) cap.remove();
+          layout(view);
+          return;
+        }
         const ph = pane.querySelector('.placeholder');
         if (ph) ph.textContent = `❌ ${m.label}: ${err.message}`;
       }));
@@ -1805,8 +1856,17 @@ if (uDragonCoilMode > 0.5) {
 
     function layout(v) {
       v.maxR = Math.max(...v.radii.filter(Boolean), 0.3);
+      const activeIdx = v.slots.map((_, k) => k).filter((k) => v.loaded[k]);
+      const count = activeIdx.length || v.n;
       const spacing = 2 * v.maxR * 1.05;
-      v.slots.forEach((g, k) => { g.position.x = (k - (v.n - 1) / 2) * spacing; });
+      if (activeIdx.length) {
+        activeIdx.forEach((slotIdx, pos) => {
+          v.slots[slotIdx].position.x = (pos - (activeIdx.length - 1) / 2) * spacing;
+        });
+      } else {
+        v.slots.forEach((g, k) => { g.position.x = (k - (v.n - 1) / 2) * spacing; });
+      }
+      v.activeCount = count;
       v.spacing = spacing;
       resize(v);
     }
@@ -1825,7 +1885,8 @@ if (uDragonCoilMode > 0.5) {
       v.h = h;
       v.camera.aspect = w / h;
       const t = Math.tan(THREE.MathUtils.degToRad(FOV / 2));
-      const needH = MODEL_H * MARGIN, needW = ((v.n - 1) * (v.spacing ?? 0) + 2 * v.maxR) * MARGIN;
+      const count = v.activeCount || v.n;
+      const needH = MODEL_H * MARGIN, needW = ((count - 1) * (v.spacing ?? 0) + 2 * v.maxR) * MARGIN;
       const dist = Math.max(needH / 2 / t, needW / 2 / (t * v.camera.aspect)) + v.maxR;
       v.camera.position.set(0, 0.25, dist);
       v.camera.lookAt(0, 0, 0);
@@ -2169,12 +2230,12 @@ if (uDragonCoilMode > 0.5) {
       if (label) {
         label.textContent = is4by3 ? '4:3 CLASSIC' : '16:9 CINEMA';
       }
-      cinemaAspectBtn.title = is4by3 ? 'Formato 4:3 Classico (clicca per 16:9 Cinema)' : 'Formato 16:9 Cinema (clicca per 4:3 Classico)';
+      cinemaAspectBtn.title = is4by3 ? '4:3 Classic format (click for 16:9 Cinema)' : '16:9 Cinema format (click for 4:3 Classic)';
     });
 
     function createEpisodeCardHTML(b, idx, isAttack, isActive) {
       const modeKey = isAttack ? 'attack' : 'defense';
-      const targetName = b.targetPieceName || 'PEZZO';
+      const targetName = b.targetPieceName || 'PIECE';
       const targetGlyph = b.targetPieceGlyph || '♟';
       const heroName = b.targetHero?.heroName || b.targetKey;
       return `
@@ -2183,21 +2244,21 @@ if (uDragonCoilMode > 0.5) {
              data-battle-idx="${idx}"
              tabindex="0"
              role="button"
-             aria-label="${isAttack ? 'Attacco contro' : 'Difesa da'} ${targetName} (${heroName})">
+             aria-label="${isAttack ? 'Attack against' : 'Defense from'} ${targetName} (${heroName})">
           <div class="episode-thumb-wrap">
             <img src="${b.poster}" alt="${b.title}" loading="lazy">
             <div class="film-target-overlay ${isAttack ? 'target-red' : 'target-blue'}">
-              <div class="target-medallion-circle" title="Pezzo Target: ${targetName}">
+              <div class="target-medallion-circle" title="Target Piece: ${targetName}">
                 <img src="${b.targetMedallion}" class="target-medallion-icon" alt="${targetName}">
               </div>
               <span class="target-piece-pill">${isAttack ? '' : '🛡️ '}${targetGlyph} ${targetName}</span>
             </div>
-            <span class="episode-duration-pill">${b.isMirror ? '🪞 Specchio' : isAttack ? '⚔️ Vittoria' : '🛡️ Difesa'}</span>
-            ${isActive ? '<span class="episode-playing-pill">IN ONDA</span>' : ''}
+            <span class="episode-duration-pill">${b.isMirror ? '🪞 Mirror' : isAttack ? '⚔️ Victory' : '🛡️ Defense'}</span>
+            ${isActive ? '<span class="episode-playing-pill">ON AIR</span>' : ''}
           </div>
           <div class="episode-info">
             <div class="episode-target-heading ${isAttack ? 'text-red' : 'text-blue'}">
-              ${isAttack ? '⚔️ vs' : '🛡️ da'} <strong>${targetName}</strong>
+              ${isAttack ? '⚔️ vs' : '🛡️ from'} <strong>${targetName}</strong>
               <small>(${heroName})</small>
             </div>
             <div class="episode-subaction" title="${isAttack ? b.weapon : b.counter}">
@@ -2247,13 +2308,13 @@ if (uDragonCoilMode > 0.5) {
         const isAttack = mode === 'attack';
 
         if (cinemaEpisodeBadge) {
-          const viewLabel = isAttack ? 'ATTACCO (Dadi Rossi)' : 'DIFESA (Dadi Blu)';
-          cinemaEpisodeBadge.textContent = `EPISODIO ${currentActiveIndex + 1} DI 6 · ${viewLabel}`;
+          const viewLabel = isAttack ? 'ATTACK (Red Dice)' : 'DEFENSE (Blue Dice)';
+          cinemaEpisodeBadge.textContent = `EPISODE ${currentActiveIndex + 1} OF 6 · ${viewLabel}`;
         }
         if (cinemaEasterBadge) {
           if (b.isMirror) {
             cinemaEasterBadge.style.display = 'inline-flex';
-            cinemaEasterBadge.textContent = '🪞 Scontro Specchio';
+            cinemaEasterBadge.textContent = '🪞 Mirror Clash';
           } else if (b.easterEgg) {
             cinemaEasterBadge.style.display = 'inline-flex';
             cinemaEasterBadge.textContent = b.easterEgg;
@@ -2272,7 +2333,7 @@ if (uDragonCoilMode > 0.5) {
         if (cinemaAct2Text) cinemaAct2Text.textContent = `${b.counter} (${b.counterSfx})`;
         if (cinemaClash3dBtn) {
           cinemaClash3dBtn.href = `../index.html?clash=${b.pairId}`;
-          cinemaClash3dBtn.textContent = `🥊 Gioca questo Scontro in 3D nella Scacchiera (${b.pairId.toUpperCase()})`;
+          cinemaClash3dBtn.textContent = `🥊 Play this Clash in 3D on the Board (${b.pairId.toUpperCase()})`;
         }
 
         // Update Target Screen Badge floating directly on the main cinema screen
@@ -2280,8 +2341,8 @@ if (uDragonCoilMode > 0.5) {
           cinemaTargetBadge.className = `cinema-screen-target-badge ${isAttack ? 'badge-attack' : 'badge-defense'}`;
           cinemaTargetIcon.src = b.targetMedallion;
           cinemaTargetMode.className = `screen-target-mode ${isAttack ? 'text-red' : 'text-blue'}`;
-          cinemaTargetMode.textContent = isAttack ? '🎲🔴 ATTACCO' : '🎲🔵 DIFESA';
-          cinemaTargetTitle.textContent = `${isAttack ? 'vs' : 'da'} ${b.targetPieceGlyph} ${b.targetPieceName} (${b.targetHero?.heroName || b.targetKey})`;
+          cinemaTargetMode.textContent = isAttack ? '🎲🔴 ATTACK' : '🎲🔵 DEFENSE';
+          cinemaTargetTitle.textContent = `${isAttack ? 'vs' : 'from'} ${b.targetPieceGlyph} ${b.targetPieceName} (${b.targetHero?.heroName || b.targetKey})`;
         }
 
         if (cinemaVideo) {
@@ -2397,8 +2458,8 @@ if (uDragonCoilMode > 0.5) {
       const badge = document.getElementById('mode-badge');
       if (badge) {
         badge.textContent = isPov
-          ? '⭐ Modalità Eroi: 6 Pezzi della Famiglia Carlesso (3D + Voci + Scontri)'
-          : '🧪 Modalità Confronto: 18 Pezzi su 3 Famiglie con Art Critic';
+          ? '⭐ Heroes Mode: 6 Carlesso Family Pieces (3D + Voices + Clashes)'
+          : '🧪 Comparison Mode: 18 Pieces across 3 Families with Art Critic';
       }
 
       if (!isPov) {
@@ -2463,13 +2524,13 @@ if (uDragonCoilMode > 0.5) {
   </script>
 
   <footer style="text-align:center;padding:24px 16px 40px;color:#90a4ae;font-size:12px;border-top:1px solid rgba(255,213,79,0.2);margin-top:40px;display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;">
-    <span style="font-family:ui-monospace,monospace;color:#ffe082;background:rgba(255,224,130,0.12);border:1px solid rgba(255,224,130,0.35);padding:2px 8px;border-radius:6px;font-weight:700;">v0.3.64</span>
+    <span style="font-family:ui-monospace,monospace;color:#ffe082;background:rgba(255,224,130,0.12);border:1px solid rgba(255,224,130,0.35);padding:2px 8px;border-radius:6px;font-weight:700;">v0.3.110</span>
     <span>·</span>
     <a href="https://github.com/palladius/carchess3d" target="_blank" rel="noopener noreferrer" style="color:#9be7c4;text-decoration:none;font-weight:600;">🐙 GitHub Code</a>
     <span>·</span>
     <a href="https://github.com/palladius/carchess3d/issues/22" target="_blank" rel="noopener noreferrer" style="color:#ffab91;text-decoration:none;font-weight:600;">🎭 Issue #22 Showcase POV</a>
     <span>·</span>
-    <a href="../index.html" style="color:#ffe082;text-decoration:none;font-weight:600;">🏰 Gioca a CarChess3D</a>
+    <a href="../index.html" style="color:#ffe082;text-decoration:none;font-weight:600;">🏰 Play CarChess3D</a>
   </footer>
 </body>
 </html>
