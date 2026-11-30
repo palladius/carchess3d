@@ -93,4 +93,6 @@ After live-testing all modes (`S1..S5`), we refined the design by combining the 
 | **King & Queen Close-up (`👑 S2`)** — Single sculpted 3D crown seated on the head | ![S2 Close-up King and Queen](assets/v2_s2_closeup_king_queen.png) |
 | **`📐 2D` Zenithal View** — Medallions 100% aligned to the squares with a single centered icon | ![Aligned 2D View](assets/v2_topdown_2d_aligned.png) |
 | **`👑 S2` 3D View at `30°` (Default)** — Obsidian vs Ivory contrast + 3D crowns on the head | ![S2 3D View 30°](assets/v2_s2_3d_30deg.png) |
+| **Opzione A (`v0.3.112`)** — Reversible `S2` Crown Overfit & `±0.000m` Equal Heights across all 3 families & 3 manifestations | ![Opzione A Overfit & Equal Heights](assets/v3_option_a_overfit_and_equal_heights.png) |
+| **Bulky Rook & N/S-Derailing Oblong Knight (`v0.3.112`)** — `0.93m` 8-buttress Rook bastion + `0.66×1.19m` oblong N/S Knight across all 3 families | ![Bulky Rook & Oblong Knight](assets/v4_bulky_rook_oblong_knight_30deg.png) |
 

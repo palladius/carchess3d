@@ -15,6 +15,7 @@ import {
   buildObsidianOrIvoryPedestal,
   buildPedestalRoleWreath,
   buildUniversalGlbRoleAddOn,
+  applyRoleFootprintSculpt,
   computeGroundedHeadAnchor,
   applyOverfitCrownTuck,
   buildFloatingRoleBillboard,
@@ -423,6 +424,7 @@ test('Opzione A & Equal Piece Heights: all 18 GLBs (3 families × 6 roles) + S2 
       const { holder, transform } = groundAndNormalizeObject3D(THREE, rawScene, role, {
         baseElevation: PEDESTAL_HEIGHT,
       });
+      applyRoleFootprintSculpt(THREE, holder, role);
 
       // 1. Manifestation 1: GLB with S2 OFF (original GLB crown intact)
       const offBox = new THREE.Box3().setFromObject(holder);
@@ -466,7 +468,11 @@ test('Opzione A & Equal Piece Heights: all 18 GLBs (3 families × 6 roles) + S2 
 
       const addon = buildUniversalGlbRoleAddOn(THREE, role, 'w', headAnchor.y);
       addon.position.set(headAnchor.x, headAnchor.seatY, headAnchor.z);
-      addon.scale.set(headAnchor.scaleXZ, headAnchor.scaleY, headAnchor.scaleXZ);
+      addon.scale.set(
+        headAnchor.scaleX ?? headAnchor.scaleXZ,
+        headAnchor.scaleY,
+        headAnchor.scaleZ ?? headAnchor.scaleXZ,
+      );
 
       const s2Body = new THREE.Group();
       s2Body.add(holder, addon);
@@ -492,5 +498,107 @@ test('Opzione A & Equal Piece Heights: all 18 GLBs (3 families × 6 roles) + S2 
         `${fam} ${role} (restored S2 OFF) max.y must equal ${expectedTotalHeight}m, got ${restoredBox.max.y}`,
       );
     }
+  }
+});
+
+test('Bulky Rook (r) & Oblong N/S Knight (n): fortress bastion bulk + N/S square-derailing oval silhouette across all 3 families', () => {
+  const kingPed = buildObsidianOrIvoryPedestal(THREE, 'w', 'k', 0xffca28, true);
+  const rookPed = buildObsidianOrIvoryPedestal(THREE, 'w', 'r', 0xffca28, true);
+  const knightPed = buildObsidianOrIvoryPedestal(THREE, 'w', 'n', 0xffca28, true);
+
+  kingPed.updateMatrixWorld(true);
+  rookPed.updateMatrixWorld(true);
+  knightPed.updateMatrixWorld(true);
+
+  const kingPedBox = new THREE.Box3().setFromObject(kingPed);
+  const rookPedBox = new THREE.Box3().setFromObject(rookPed);
+  const knightPedBox = new THREE.Box3().setFromObject(knightPed);
+
+  const kingPedW = kingPedBox.max.x - kingPedBox.min.x;
+  const rookPedW = rookPedBox.max.x - rookPedBox.min.x;
+  const knightPedW = knightPedBox.max.x - knightPedBox.min.x;
+  const knightPedD = knightPedBox.max.z - knightPedBox.min.z;
+
+  // 1. Rook pedestal is distinctly bulkier (1.24x ~0.93m) than King (0.75m) and has 8 bastion buttresses
+  assert.equal(rookPed.userData.radiusScale, 1.24);
+  assert.ok(
+    rookPedW >= kingPedW * 1.2 && rookPedW <= 0.96,
+    `Rook fortress pedestal must be ~0.93m bulky (got ${rookPedW.toFixed(3)}m vs King ${kingPedW.toFixed(3)}m)`,
+  );
+  let buttressCount = 0;
+  rookPed.traverse((c) => {
+    if (String(c.name || '').startsWith('RookBastionButtress_')) buttressCount += 1;
+  });
+  assert.equal(buttressCount, 8, 'Rook pedestal must have 8 sculpted stone bastion buttresses');
+
+  // 2. Knight pedestal is trim E/W (< 0.70m) and oblong N/S (> 1.12m, Z/X >= 1.70),
+  //    centered at (0, 0) and extending ("deragliando") vertically North & South past ±0.55m!
+  assert.ok(
+    knightPedW <= 0.70,
+    `Knight E/W pedestal width must stay trim (< 0.70m), got ${knightPedW.toFixed(3)}m`,
+  );
+  assert.ok(
+    knightPedD >= 1.12,
+    `Knight N/S pedestal length must derail past 1.0m square (> 1.12m), got ${knightPedD.toFixed(3)}m`,
+  );
+  assert.ok(
+    knightPedD / knightPedW >= 1.70,
+    `Knight pedestal must be distinctly oblong N/S (Z/X >= 1.70), got ${(knightPedD / knightPedW).toFixed(2)}`,
+  );
+  assert.ok(knightPedBox.min.z < -0.55 && knightPedBox.max.z > 0.55);
+
+  // 3. Verify all 3 families' Rook & Knight 3D bodies + S2 crowns
+  const families = ['carlesso', 'classic', 'swamp'];
+  for (const fam of families) {
+    // Rook ('r'): bulky mid-body girth >= 0.98m, controlled base rim, wide S2 mural crown (scaleXZ >= 1.38)
+    const rookScene = loadGlbPositionsAsThreeGroup(
+      path.resolve(process.cwd(), FAMILY_REGISTRIES[fam].r.glbUrl),
+    );
+    const { holder: rHolder, transform: rTrans } = groundAndNormalizeObject3D(
+      THREE,
+      rookScene,
+      'r',
+      { baseElevation: PEDESTAL_HEIGHT },
+    );
+    applyRoleFootprintSculpt(THREE, rHolder, 'r');
+    const rBox = new THREE.Box3().setFromObject(rHolder);
+    const rWidth = Math.max(rBox.max.x - rBox.min.x, rBox.max.z - rBox.min.z);
+    assert.ok(
+      rWidth >= 0.98 && rWidth <= 1.38,
+      `${fam} Rook body must be bulky (0.98..1.38m), got ${rWidth.toFixed(3)}m`,
+    );
+    const rAnchor = computeGroundedHeadAnchor(THREE, rHolder, rTrans, 'r');
+    assert.ok(rAnchor.scaleXZ >= 1.38, `${fam} Rook S2 crown must be wide/bulky (>= 1.38x)`);
+
+    // Knight ('n'): centered at (0, 0), oblong N/S body (depthZ >= 1.25m, Z/X >= 1.55) derailing N/S past ±0.60m!
+    const knightScene = loadGlbPositionsAsThreeGroup(
+      path.resolve(process.cwd(), FAMILY_REGISTRIES[fam].n.glbUrl),
+    );
+    const { holder: nHolder, transform: nTrans } = groundAndNormalizeObject3D(
+      THREE,
+      knightScene,
+      'n',
+      { baseElevation: PEDESTAL_HEIGHT },
+    );
+    applyRoleFootprintSculpt(THREE, nHolder, 'n');
+    const nBox = new THREE.Box3().setFromObject(nHolder);
+    const nW = nBox.max.x - nBox.min.x;
+    const nD = nBox.max.z - nBox.min.z;
+    const nCx = (nBox.min.x + nBox.max.x) * 0.5;
+    const nCz = (nBox.min.z + nBox.max.z) * 0.5;
+    assert.ok(Math.abs(nCx) < 1e-3 && Math.abs(nCz) < 1e-3, `${fam} Knight must be centered at (0,0)`);
+    assert.ok(
+      nD >= 1.25 && nBox.min.z < -0.62 && nBox.max.z > 0.62,
+      `${fam} Knight must extend N/S past square borders (depthZ >= 1.25m), got ${nD.toFixed(3)}m`,
+    );
+    assert.ok(
+      nW <= 0.85 && nD / nW >= 1.55,
+      `${fam} Knight must be oblong N/S (Z/X >= 1.55, widthX <= 0.85m), got W=${nW.toFixed(3)}m D=${nD.toFixed(3)}m (Z/X=${(nD / nW).toFixed(2)})`,
+    );
+    const nAnchor = computeGroundedHeadAnchor(THREE, nHolder, nTrans, 'n');
+    assert.ok(
+      nAnchor.scaleZ > nAnchor.scaleX * 1.45,
+      `${fam} Knight S2 warhorse plume must be oblong N/S`,
+    );
   }
 });

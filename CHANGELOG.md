@@ -2,13 +2,16 @@
 
 ## [0.3.112] - 2026-11-18
 
-- 👑📐⚖️ **Opzione A — Reversible Head-Seated `S2` Crown Overfit, Bulky Rook & Centered Oblong N/S Knight (`src/views/PieceClarityHelper.js`, `src/views/PieceView.js`, `src/utils/glbGrounding.js`, `src/core/Registry.js`, `tests/piece_clarity.test.mjs`, `docs/spec/SPEC.md`)**:
-  - **Opzione A — Non-Destructive Reversible Crown Overfit (`applyOverfitCrownTuck` + `computeGroundedHeadAnchor`)**:
-    - Without altering `.glb` binaries on disk, `computeGroundedHeadAnchor` computes `seatY = headTopY - localCrownHeight * scaleY` and `applyOverfitCrownTuck(THREE, groundedHolder, headAnchor, overfitActive)` reversibly tucks the character's original `.glb` crown/head-top vertices above `seatY` inside the opaque `S2` velvet cushion dome whenever `S2` / `S5` (`showUniversal3dAddon = true`) is active in 3D.
-    - Eliminates any "double crown" stacking on King Riccardo (`king-riccardo.glb`), Queen Kate (`queen-kate.glb`), Classic Re/Regina, and Swamp Orco/Orchessa while keeping faces, glasses, hair, and robes below `seatY` 100% untouched.
-    - Switching to `OFF` or `S3` (`showUniversal3dAddon = false`) immediately restores 100% of the original `.glb` crown vertices in place (`applyOverfitCrownTuck(..., false)`).
-  - **100% Identical Piece Heights Across All 3 Manifestations & All 3 Families (`carlesso`, `classic`, `swamp`)**:
-    - Every role (`k = 2.080m`, `q = 1.900m`, `r = 2.720m`, `n = 2.140m`, `b = 1.770m`, `p = 1.020m` = `PEDESTAL_HEIGHT + CANONICAL_PIECE_HEIGHTS[role]`) has the exact same total 3D height (`±0.000m`) across `GLB S2 OFF`, `GLB S2 ON`, and `MedallionFallback / StoneWarrior`.
+- 👑🏰🐴⚖️ **Opzione A — Reversible Head-Seated `S2` Crown Overfit, Bulky Fortress Rook (`r`) & N/S-Derailing Oblong Knight (`n`) (`src/views/PieceClarityHelper.js`, `src/views/PieceView.js`, `src/core/Registry.js`, `tests/piece_clarity.test.mjs`, `docs/spec/SPEC.md`, `article/SHOWCASE_VISUAL_CLARITY.md`)**:
+  - **Bulky Fortress Rook (`r` — `buildObsidianOrIvoryPedestal` + `applyRoleFootprintSculpt`)**:
+    - Upgraded Rook pedestals to a heavy `1.24×` (`Ø = 0.930m`) fortress bastion ringed with **8 sculpted stone buttress pilasters (`RookBastionButtress_0..7`)** and matching `1.24×` `PedestalRoleWreath`.
+    - Added `applyRoleFootprintSculpt(THREE, holder, 'r')` to boost torso/tower horizontal `X/Z` girth (`target ~1.06m`, `[0.84, 1.36]`) while tucking oversized baked `.glb` floor flanges (`y <= 0.46m`) cleanly inside the `0.93m` bastion and scaling the `S2` 6-merlon castle mural crown to `1.42×`.
+  - **Oblong N/S Warhorse Knight (`n` — `0.88 × 1.58` Oval Plinth + N/S Square Derailment)**:
+    - Reshaped Knight pedestals and wreaths to a sleek `0.88×` E/W (`0.660m`) by `1.58×` N/S (`1.185m`, **aspect ratio `1.80:1`**) equestrian oval centered at `(0, 0)` of the square, intentionally extending (`±9.3cm`) vertically North & South across the `1.00m` square borders while keeping generous E/W clearance next to adjacent files.
+    - Sculpted Knight 3D bodies (`carlesso`, `classic`, `swamp`, `StoneWarrior`, `MedallionFallback`) via `applyRoleFootprintSculpt(THREE, holder, 'n')` (`depthZ >= 1.25m`, `Z/X >= 1.55`) and elongated the `S2` Corinthian Warhorse Plume (`scaleX = 0.86, scaleZ = 1.38`) along N/S.
+  - **Opzione A — Non-Destructive Reversible Crown Overfit & 100% Equal Piece Heights**:
+    - Without altering `.glb` binaries on disk, `computeGroundedHeadAnchor` computes `seatY = headTopY - localCrownHeight * scaleY` and `applyOverfitCrownTuck(THREE, groundedHolder, headAnchor, overfitActive)` reversibly tucks the character's original `.glb` crown/head-top vertices above `seatY` inside the opaque `S2` velvet cushion dome whenever `S2` / `S5` is active in 3D, restoring 100% of original `.glb` crown vertices in `OFF` / `S3`.
+    - Every role (`k = 2.080m`, `q = 1.900m`, `r = 2.720m`, `n = 2.140m`, `b = 1.770m`, `p = 1.020m`) maintains **100% identical canonical height (`±0.000m`)** across all 3 families (`carlesso`, `classic`, `swamp`) and all 3 manifestations (`GLB S2 OFF`, `GLB S2 ON`, `MedallionFallback / StoneWarrior`).
   - **100% Square-Aligned `2D` Medallions (`y = 0.04m`) & Simplified Single-Icon Default**:
     - Pressing `📐 2D` (`#hud-top-btn`) automatically toggles ON the board-level (`y = ZENITH_DISC_BOARD_Y = 0.04m`) 2D tournament medallions with zero perspective parallax offset and a single centered upright icon (`♚ ♛ ♜ ♝ ♞ ♟`), while keeping role letters + Braille (`K ⠇ .. P ⠏`) as an opt-in accessibility setting (`#hud-setup-letters-toggle`).
 
