@@ -2,6 +2,12 @@
 
 ## [0.3.113] - 2026-11-30
 
+- 🌐📄 **Fix GitHub Pages 404 on `progress.html` (`scripts/publish_pages.py`, closes #73)**:
+  - Included `progress.html`, `nocache.html`, and `docs/visual-progress/` in `RUNTIME_ROOT_FILES` / `RUNTIME_ROOT_DIRS` so the slim `gh-pages` runtime build serves the visual progress page and its screenshots cleanly.
+
+- 🧊🔄 **Antigravity GLB 3D Turntable Viewer Sidecar (`tools/glb-viewer-sidecar/`, `article/SHOWCASE_GLB_VIEWER_AUDIT.md`)**:
+  - Added interactive 3D Turntable UI Sidecar for Antigravity (`file_extensions: [".glb", ".gltf"]`) with 60 FPS continuous 360° auto-rotation, `◀ Prev` / `▶ Next` navigation, wireframe overlay, skeletal animation playback, glTF header telemetry drawer, PNG snapshot, and full GLB roster visual audit (`#71`).
+
 - 👑♕♗ **Model Swaps & LOD Tiers: Clean Queen Kate Wedding/50k LOD & Bishop Ale hy2 Default (PR #72, #71)** (`src/core/Registry.js`):
   - Swapped `QUEEN_GLB_VARIANTS.wedding` and `CHARACTER_REGISTRY.q.altGlbUrl` from `queen-kate-wedding2016-remastered.glb` to the clean canonical `assets/models/queen-kate-wedding2016.glb`.
   - Pointed `CHARACTER_REGISTRY.q.lodGlbUrls.low` to `assets/models/queen-kate-50k.glb` instead of the defective `-10k.glb` mesh.

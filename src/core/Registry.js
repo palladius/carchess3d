@@ -545,7 +545,7 @@ export const CHARACTER_REGISTRY = Object.freeze({
     glbUrl: 'assets/models/queen-kate.glb',
     altGlbUrl: 'assets/models/queen-kate-wedding2016.glb',
     lodGlbUrls: {
-      low: 'assets/models/queen-kate-50k.glb',
+      low: 'assets/models/queen-kate-10k.glb',
       medium: 'assets/models/queen-kate-50k.glb',
       high: 'assets/models/queen-kate.glb',
     },

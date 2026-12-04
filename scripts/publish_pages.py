@@ -22,6 +22,8 @@ PAGES_BUDGET_MB = 650
 RUNTIME_ROOT_FILES = {
     "index.html",
     "battles.html",
+    "progress.html",
+    "nocache.html",
     "sw.js",
     "manifest.webmanifest",
     "VERSION",
@@ -33,6 +35,7 @@ RUNTIME_ROOT_DIRS = (
     "vendor/",
     "showcase/",
     "assets/",
+    "docs/visual-progress/",
 )
 
 EXCLUDED_ASSET_PREFIXES = (
