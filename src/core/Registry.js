@@ -13,7 +13,7 @@
 
 import { CANONICAL_PIECE_HEIGHTS } from '../utils/glbGrounding.js';
 
-export const APP_VERSION = '0.3.112';
+export const APP_VERSION = '0.3.113';
 export const GITHUB_REPO_URL = 'https://github.com/palladius/carchess3d';
 export const GITHUB_NEW_ISSUE_URL = 'https://github.com/palladius/carchess3d/issues/new';
 
@@ -488,7 +488,7 @@ export const KNIGHT_GLB_VARIANTS = Object.freeze({
 
 export const QUEEN_GLB_VARIANTS = Object.freeze({
   young: 'assets/models/queen-kate.glb',
-  wedding: 'assets/models/queen-kate-wedding2016-remastered.glb',
+  wedding: 'assets/models/queen-kate-wedding2016.glb',
 });
 
 export const BISHOP_GLB_VARIANTS = Object.freeze({
@@ -543,7 +543,7 @@ export const CHARACTER_REGISTRY = Object.freeze({
     altPortrait: 'assets/characters/queen-kate-1.jpg',
     backPortrait: 'assets/characters/queen-kate-2.jpg',
     glbUrl: 'assets/models/queen-kate.glb',
-    altGlbUrl: 'assets/models/queen-kate-wedding2016-remastered.glb',
+    altGlbUrl: 'assets/models/queen-kate-wedding2016.glb',
     lodGlbUrls: {
       low: 'assets/models/queen-kate-10k.glb',
       medium: 'assets/models/queen-kate-50k.glb',
@@ -574,7 +574,7 @@ export const CHARACTER_REGISTRY = Object.freeze({
     frontPortrait: 'assets/characters/bishop-ale-1.jpg',
     altPortrait: 'assets/characters/bishop-ale-2.jpg',
     backPortrait: 'tools/model-pipeline/ale/experiments_back/back_nb_2.1.png',
-    glbUrl: 'assets/models/bishop-ale-1.glb',
+    glbUrl: 'assets/models/bishop-ale-hy2.glb',
     altGlbUrl: 'assets/models/bishop-ale-rigged.glb',
     lodGlbUrls: {
       low: 'assets/models/bishop-ale-1-10k.glb',
@@ -1464,6 +1464,14 @@ export const I18N = Object.freeze({
     qualityHigh: '💻 Alta (~1000k poly / PC potente)',
     qualityMedium: '📱 Media (~50k poly / iPad & tablet)',
     qualityLow: '🔋 Bassa (~10k poly / smartphone o risparmio batteria)',
+    rpiTurboBtn: '🍓 RPi Turbo',
+    rpiTurboBtnOn: '🍓 RPi Turbo: ON',
+    rpiTurboBtnOff: '🍓 RPi Turbo: OFF',
+    rpiTurboTooltip: 'Ottimizzazione Raspberry Pi 400: DPR 0.75, niente ombre/bloom/blur, modelli 10k e 0% CPU in idle',
+    rpiTurboEnabledToast: '🍓 RPi Turbo ATTIVO: pixelRatio 0.75, ombre/bloom/blur off, LOD 10k e 0% CPU in idle.',
+    rpiTurboDisabledToast: '🍓 RPi Turbo DISATTIVATO: qualità grafica standard ripristinata.',
+    loadingAssetsTitle: '⏳ Caricamento asset 3D...',
+    loadingAssetsDone: '✨ Asset 3D pronti!',
   },
   en: {
 
@@ -1626,6 +1634,14 @@ export const I18N = Object.freeze({
     qualityHigh: '💻 High (~1000k poly / powerful desktop)',
     qualityMedium: '📱 Medium (~50k poly / iPad & tablet)',
     qualityLow: '🔋 Low (~10k poly / phone or battery saver)',
+    rpiTurboBtn: '🍓 RPi Turbo',
+    rpiTurboBtnOn: '🍓 RPi Turbo: ON',
+    rpiTurboBtnOff: '🍓 RPi Turbo: OFF',
+    rpiTurboTooltip: 'Raspberry Pi 400 optimization: DPR 0.75, no shadows/bloom/blur, 10k GLBs, 0% idle CPU',
+    rpiTurboEnabledToast: '🍓 RPi Turbo ENABLED: pixelRatio 0.75, shadows/bloom/blur off, 10k LOD & 0% idle CPU.',
+    rpiTurboDisabledToast: '🍓 RPi Turbo DISABLED: standard graphics quality restored.',
+    loadingAssetsTitle: '⏳ Loading 3D assets...',
+    loadingAssetsDone: '✨ 3D assets ready!',
   },
 });
 
@@ -1853,13 +1869,19 @@ export function resolvePieceGlbForLod(pieceKey, lodTier = 'high', opts = {}) {
     }
     if (bVar && BISHOP_GLB_VARIANTS[bVar]) {
       canonicalPath = BISHOP_GLB_VARIANTS[bVar];
-      if (bVar !== 'hat') return canonicalPath;
+      if (bVar !== 'hat') {
+        if (lodTier === 'low' && def.lodGlbUrls?.low) return def.lodGlbUrls.low;
+        return canonicalPath;
+      }
     }
   } else if (familyId === 'carlesso' && pieceKey === 'q') {
     const qVar = opts.queenVariant || 'young';
     if (qVar && QUEEN_GLB_VARIANTS[qVar]) {
       canonicalPath = QUEEN_GLB_VARIANTS[qVar];
-      if (qVar !== 'young') return canonicalPath;
+      if (qVar !== 'young') {
+        if (lodTier === 'low' && def.lodGlbUrls?.low) return def.lodGlbUrls.low;
+        return canonicalPath;
+      }
     }
   }
 
