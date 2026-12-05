@@ -206,7 +206,7 @@ def run_playtest(out_dir: pathlib.Path, port: int, headless: bool = True) -> dic
             # -----------------------------------------------------------------
             print("🚀 Loading CarChess3D into headless Chromium...")
             page.goto(f"http://localhost:{port}/index.html", wait_until="networkidle")
-            page.wait_for_selector("#game-canvas", timeout=10000)
+            page.wait_for_selector("#game-canvas", timeout=25000)
             time.sleep(1.8)
 
             # Immediately dismiss startup match-setup modal if already open
@@ -572,7 +572,7 @@ def run_playtest(out_dir: pathlib.Path, port: int, headless: bool = True) -> dic
                 }}""")
                 time.sleep(0.8)
                 shot12 = out_dir / "12_capture_cutscene.png"
-                page.screenshot(path=str(shot12))
+                page.screenshot(path=str(shot12), timeout=60000, animations="disabled")
                 report["screenshots"].append(shot12.name)
 
                 # Skip cutscene if banner is present
@@ -598,7 +598,7 @@ def run_playtest(out_dir: pathlib.Path, port: int, headless: bool = True) -> dic
             }
 
             shot_final = out_dir / "13_match_final.png"
-            page.screenshot(path=str(shot_final))
+            page.screenshot(path=str(shot_final), timeout=60000, animations="disabled")
             report["screenshots"].append(shot_final.name)
 
             time.sleep(1.0)

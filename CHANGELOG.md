@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.3.114] - 2026-12-05
+
+- 🧪🎬 **Daily UAT `20261205` & SwiftShader Timeout Hardening (`scripts/daily_uat_playtest.py`, `#74`)**:
+  - Raised `#game-canvas` boot selector timeout (`10s -> 25s`) and capture-cutscene / post-match `page.screenshot()` timeouts (`60s` with `animations="disabled"`) in `scripts/daily_uat_playtest.py` so CPU-only SwiftShader renders complete reliably alongside live Veo 720p video playback.
+  - Executed `just uat --publish-ghi` on `v0.3.113` (`3f243b0`) and published **[GitHub Issue #74 (`Gemini UAT 20261205`)](https://github.com/palladius/carchess3d/issues/74)** (`180°` flip luminance `90.7/255`, `2D` top-down luminance `86.4/255`, zero uncaught runtime/WebGL errors).
+
 ## [0.3.113] - 2026-11-30
 
 - 🌐📄 **Fix GitHub Pages 404 on `progress.html` (`scripts/publish_pages.py`, closes #73)**:
