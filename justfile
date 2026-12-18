@@ -98,3 +98,15 @@ audio-critic *args:
 # build and publish slim runtime-only gh-pages branch (excludes tools/, article/, docs/, archives)
 publish-pages *args:
     python3 scripts/publish_pages.py {{args}}
+
+# 🧹 Show reclaimable build junk, read-only ($GIC/bin/repo-clean-inspect)
+clean-inspect *args:
+    {{ env_var_or_default("GIC", home_directory() / "git/gic") }}/bin/repo-clean-inspect . {{args}}
+
+# 🧹 Remove regenerable junk (git-ignored only). Renders in log/ are kept: see clean-renders
+clean:
+    {{ env_var_or_default("GIC", home_directory() / "git/gic") }}/bin/repo-clean-inspect --clean -y .
+
+# 🎞️ ALSO delete renders in log/ (family_orbit, turntables... ~0.9G). Asks for confirmation
+clean-renders:
+    {{ env_var_or_default("GIC", home_directory() / "git/gic") }}/bin/repo-clean-inspect --clean --include-soft .
