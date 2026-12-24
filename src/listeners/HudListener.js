@@ -136,7 +136,7 @@ export class HudListener {
     this.activeProfile = this.isMobilePhone ? 'ospite' : 'ale';
     this.opponentMode = 'easy';
     this.whiteFamily = 'carlesso';
-    this.rivalSet = 'classic';
+    this.rivalSet = 'family';
     this.environmentMode = 'zurich';
     if (typeof window !== 'undefined' && typeof URLSearchParams !== 'undefined') {
       const sp = new URLSearchParams(window.location.search);
@@ -2068,8 +2068,8 @@ export class HudListener {
           </select>
 
           <select id="hud-rival-select" class="hud-select" aria-label="Black Set" title="Black Family (North)">
-            <option value="classic" selected>${this.t('setClassic')}</option>
-            <option value="family">${this.t('setFamily')}</option>
+            <option value="family" selected>${this.t('setFamily')}</option>
+            <option value="classic">${this.t('setClassic')}</option>
             <option value="swamp">${this.t('setSwamp')}</option>
             <option value="stone">${this.t('setStone')}</option>
           </select>
@@ -2386,9 +2386,9 @@ export class HudListener {
                 <label class="hud-setup-label">
                   <span id="hud-setup-black-faction-lbl">${this.t('factionLabel')}</span>
                   <select id="hud-setup-black-set" class="hud-select" style="width:100%;">
-                    <option value="classic" selected>${this.t('setupBlackClassic')}</option>
+                    <option value="family" selected>${this.t('setupBlackFamily')}</option>
+                    <option value="classic">${this.t('setupBlackClassic')}</option>
                     <option value="swamp">${this.t('setupBlackSwamp')}</option>
-                    <option value="family">${this.t('setupBlackFamily')}</option>
                     <option value="stone">${this.t('setupBlackStone')}</option>
                   </select>
                 </label>
@@ -3384,7 +3384,7 @@ export class HudListener {
     // Auto-sync 180° Panorama Backdrop dropdown in Setup Modal when choosing a Faction
     const syncSetupEnvFromFactions = (changedSelect) => {
       const wVal = q('#hud-setup-white-set')?.value || 'carlesso';
-      const bVal = q('#hud-setup-black-set')?.value || 'classic';
+      const bVal = q('#hud-setup-black-set')?.value || 'family';
       const varWrap = q('#hud-setup-variants-wrap');
       if (varWrap) varWrap.style.display = wVal === 'carlesso' ? 'flex' : 'none';
       const envSel = q('#hud-setup-env-select');
@@ -3429,7 +3429,7 @@ export class HudListener {
       const whiteProfile = q('#hud-setup-white-profile')?.value || 'ale';
       const whiteDiff = q('#hud-setup-white-diff')?.value || 'easy';
 
-      const rivalSet = q('#hud-setup-black-set')?.value || 'classic';
+      const rivalSet = q('#hud-setup-black-set')?.value || 'family';
       const blackPlayerType =
         root.querySelector('input[name="black-player-type"]:checked')?.value || 'ai';
       const blackDiff = q('#hud-setup-black-diff')?.value || 'easy';
@@ -4478,7 +4478,7 @@ export class HudListener {
       whitePlayerType: 'human',
       whiteProfile: 'ospite',
       whiteDiff: 'easy',
-      rivalSet: 'classic',
+      rivalSet: 'family',
       blackPlayerType: isHotseat ? 'human' : 'ai',
       blackDiff,
       resetBoard: true,
@@ -4496,7 +4496,7 @@ export class HudListener {
       const wSet = this.rootEl.querySelector('#hud-setup-white-set');
       if (wSet) wSet.value = this.whiteFamily || 'carlesso';
       const bSet = this.rootEl.querySelector('#hud-setup-black-set');
-      if (bSet) bSet.value = this.rivalSet || 'classic';
+      if (bSet) bSet.value = this.rivalSet || 'family';
       const wProf = this.rootEl.querySelector('#hud-setup-white-profile');
       if (wProf) wProf.value = this.activeProfile || (this.isMobilePhone ? 'ospite' : 'ale');
       const bDiff = this.rootEl.querySelector('#hud-setup-black-diff');
@@ -4721,7 +4721,7 @@ export class HudListener {
     this.setTopbarVisible(false);
 
     const whiteFamily = settings.whiteFamily || this.whiteFamily || 'carlesso';
-    const rivalSet = settings.rivalSet || this.rivalSet || 'classic';
+    const rivalSet = settings.rivalSet || this.rivalSet || 'family';
     const whitePlayerType = settings.whitePlayerType || this.whitePlayerType || 'human'; // 'human' | 'ai'
     const blackPlayerType = settings.blackPlayerType || this.blackPlayerType || 'ai'; // 'human' | 'ai'
     const whiteDiff = settings.whiteDiff || this.whiteDifficulty || 'easy';

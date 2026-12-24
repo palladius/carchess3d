@@ -153,10 +153,10 @@ test('Mobile Simplified UX: detects Pixel 10 & phones while leaving iPad/Desktop
   assert.equal(mobileHud.mobileAwaitingFirstAttack3D, true);
   assert.equal(mobileHud.topbarVisible, false);
 
-  // 1-tap Quick Play configures Guest (Carlesso) vs CPU (Classic)
+  // 1-tap Quick Play configures Guest (Carlesso) vs CPU (Carlesso Family)
   mobileHud.startMobileQuickMatch();
   assert.equal(mobileHud.whiteFamily, 'carlesso');
-  assert.equal(mobileHud.rivalSet, 'classic');
+  assert.equal(mobileHud.rivalSet, 'family');
   assert.equal(mobileHud.activeProfile, 'ospite');
   assert.equal(mobileHud.blackPlayerType, 'ai');
   assert.equal(mobileHud.topDownCamera, true);
