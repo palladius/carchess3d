@@ -106,7 +106,7 @@ test('PieceManager: toggles rival set mode (family vs stone), Bishop Ale variant
   assert.equal(pieces.getBishopVariant(), 'astrolabe');
   assert.equal(pieces.getPieceAt('c1').glbUrl, BISHOP_GLB_VARIANTS.astrolabe);
 
-  // Toggle Queen Kate variant to 'wedding' (queen-kate-wedding2016-remastered.glb)
+  // Toggle Queen Kate variant to 'wedding' (queen-kate-wedding2016.glb)
   assert.equal(pieces.getQueenVariant(), 'young');
   assert.equal(pieces.getPieceAt('d1').glbUrl, QUEEN_GLB_VARIANTS.young);
   pieces.setQueenVariant('wedding');

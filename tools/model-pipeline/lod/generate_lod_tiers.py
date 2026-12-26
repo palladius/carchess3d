@@ -35,7 +35,6 @@ MODELS_TO_LOD = [
     ("assets/models/queen-kate.glb", [("10k", 10000), ("50k", 50000)]),
     ("assets/models/bishop-ale-1.glb", [("10k", 10000)]),
     ("assets/models/bishop-ale-2-remastered.glb", [("10k", 10000)]),
-    ("assets/models/bishop-ale-hy2.glb", [("10k", 10000)]),
     ("assets/models/knight-seby.glb", [("10k", 10000), ("50k", 50000)]),
     ("assets/models/rook-pupurabbu.glb", [("10k", 10000), ("50k", 50000)]),
     ("assets/models/pawn-puffin.glb", [("10k", 10000)]),

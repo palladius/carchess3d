@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.116] - 2026-12-26
+
+- 🧹✨ **Full-Board Legacy GLB Purge (107 → 51 GLBs, -133 MB) & Complete Deterministic LOD Manifest (`just models-apply`)**:
+  - **Purged 47 Remaining Legacy/Duplicate GLBs (`-113 MB` in this pass)**: Removed the entire `assets/models/archive/` directory (13 v0.3.104 `*-before.glb` + old dragon-rigged archive), all 29 legacy intermediate `.glb` outputs in `tools/model-pipeline/**/out/`, plus 5 obsolete/duplicate files in `assets/models/` (`bishop-ale-hy2{,-10k}.glb`, `bishop-ale-2.glb`, `queen-kate-young.glb`, and UV-scarred `queen-kate-wedding2016-remastered.glb`).
+  - **Promoted Clean Defaults (`src/core/Registry.js`, `src/views/PieceView.js`, `src/core/CharacterPovData.js`)**: Unified Bishop Ale default on `assets/models/bishop-ale-1.glb` (matching its `-10k` LOD), fixed `PieceView.js` wedding Queen fallback to clean `queen-kate-wedding2016.glb`, and updated `showcase/index.html` cards to display live HIGH / 50k / 10k tiers.
+  - **Full Deterministic LOD Sync (`assets/models/lod-manifest.json`, `sw.js` v52)**: Rebuilt all 24 remaining `-10k.glb` / `-50k.glb` LODs across Carlesso, Classic, and Swamp at `1024px` WebP via `just models-apply`; all 19 canonical/variant HD models are now protected by the `just test` stale-LOD gate.
+
 ## [0.3.115] - 2026-12-26
 
 - 👑🧹 **King Riccardo GLB Cleanup Pilot & Deterministic LOD Compiler (`just models-apply` / `just assets-precompile`)**:

@@ -661,6 +661,10 @@ mesh were left out; the `*_frames.png` strips and `.mp4` previews remain.
 - **Pipeline Upgrade (`tools/model-pipeline/lod/generate_lod_tiers.py`)**:
   - Added MD5 lineage manifest (`assets/models/lod-manifest.json`), CLI slug filtering, `--force`, `--check` (wired into `scripts/check.py` / `just test`), and automatic `docs/models-provenance.yaml` MD5/size sync.
   - Raised `10k` embedded WebP texture cap from `512px` (q80, visibly soft eyes/stubble on close-up) to `1024px` (q85): `king-riccardo-10k.glb` now renders razor-sharp at **415.5 KB (`-81.9%` vs 2295 KB HD)** and `king-riccardo-50k.glb` at **1372.9 KB (`-40.2%`)**.
+- **Full-Board Rollout (`v0.3.116`)**:
+  - Deleted 47 additional legacy/duplicate GLBs (`assets/models/archive/`, all `tools/model-pipeline/**/out/*.glb`, `bishop-ale-hy2*`, `bishop-ale-2.glb`, `queen-kate-young.glb`, `queen-kate-wedding2016-remastered.glb`) — total repo GLBs reduced from **107 → 51** (**-133 MB** reclaimed).
+  - Ran `just models-apply` across all 19 canonical/variant HD models (`24 rebuilt, 2 up-to-date, 0 failed`), onboarding every Carlesso, Classic, and Swamp piece into `assets/models/lod-manifest.json`.
+
 
 
 

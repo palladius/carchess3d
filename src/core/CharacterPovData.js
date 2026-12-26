@@ -118,7 +118,7 @@ export const HERO_PROFILES = Object.freeze({
     avatar: 'assets/characters/bishop-ale-1.jpg',
     models: [
       { label: 'Ale col Cappello 3D', url: 'assets/models/bishop-ale-1.glb', note: 'Mitria blu/oro, occhioni vispi e drago rosso sulla spalla' },
-      { label: 'Ale con Astrolabio 🔮', url: 'assets/models/bishop-ale-2.glb', note: 'Alfiere Ale con astrolabio stellare del Cristallo Ametista' },
+      { label: 'Ale con Astrolabio 🔮', url: 'assets/models/bishop-ale-2-remastered.glb', note: 'Alfiere Ale con astrolabio stellare del Cristallo Ametista' },
       { label: 'Variante Riggata 🐉', url: 'assets/models/bishop-ale-rigged.glb', note: 'Drago riggato a 26 ossa con animazione fiammata' },
     ],
     catchphrase: 'Sei proprio un cafoNAZZO!',

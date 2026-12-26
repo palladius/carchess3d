@@ -2253,7 +2253,7 @@ if (uIsBlackObsidian > 0.5) {
     }
     if (type === 'q' && opts.queenVariant) {
       desc.glbUrl = opts.queenVariant === 'wedding'
-        ? 'assets/models/queen-kate-wedding2016-remastered.glb'
+        ? 'assets/models/queen-kate-wedding2016.glb'
         : 'assets/models/queen-kate.glb';
     }
     if (type === 'n' && opts.knightVariant) {

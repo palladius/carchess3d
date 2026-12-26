@@ -38,8 +38,8 @@ describe('Registry LOD Support', () => {
     const bishopAstrolabeLow = resolvePieceGlbForLod('b', 'low', { family: 'carlesso', bishopVariant: 'astrolabe' });
     assert.equal(bishopAstrolabeLow, 'assets/models/bishop-ale-2-remastered-10k.glb');
 
-    const bishopHy2Low = resolvePieceGlbForLod('b', 'low', { family: 'carlesso', bishopVariant: 'hy2' });
-    assert.equal(bishopHy2Low, 'assets/models/bishop-ale-hy2-10k.glb');
+    const bishopHatLow = resolvePieceGlbForLod('b', 'low', { family: 'carlesso', bishopVariant: 'hat' });
+    assert.equal(bishopHatLow, 'assets/models/bishop-ale-1-10k.glb');
   });
 
   it('falls back to canonical glbUrl if specific lod is missing', () => {

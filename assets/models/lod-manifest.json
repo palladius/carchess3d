@@ -2,6 +2,120 @@
   "schema_version": 1,
   "generator": "tools/model-pipeline/lod/generate_lod_tiers.py",
   "models": {
+    "assets/models/bishop-ale-1.glb": {
+      "source_md5": "21b46bb3498e5bb26c86815028ca426e",
+      "source_bytes": 6537260,
+      "tiers": {
+        "10k": {
+          "path": "assets/models/bishop-ale-1-10k.glb",
+          "target_faces": 10000,
+          "md5": "fba823ecb601bf408a9f2d64474bccad",
+          "bytes": 417080
+        }
+      }
+    },
+    "assets/models/bishop-ale-2-remastered.glb": {
+      "source_md5": "1f0bf80cc0f848c7870690d8cfc2a1ee",
+      "source_bytes": 5342008,
+      "tiers": {
+        "10k": {
+          "path": "assets/models/bishop-ale-2-remastered-10k.glb",
+          "target_faces": 10000,
+          "md5": "d81af8822f37390ab622866ff2492fc2",
+          "bytes": 409020
+        }
+      }
+    },
+    "assets/models/classic/bishop-classic-vescovo.glb": {
+      "source_md5": "eabb893d41ab58c37416b8cc244d306a",
+      "source_bytes": 4494576,
+      "tiers": {
+        "10k": {
+          "path": "assets/models/classic/bishop-classic-vescovo-10k.glb",
+          "target_faces": 10000,
+          "md5": "99f7ece744f93cd007752e3477d5e15d",
+          "bytes": 1270688
+        },
+        "50k": {
+          "path": "assets/models/classic/bishop-classic-vescovo-50k.glb",
+          "target_faces": 50000,
+          "md5": "ca9989d00a70f83e2b9381fb1e25e766",
+          "bytes": 2579288
+        }
+      }
+    },
+    "assets/models/classic/king-classic-re.glb": {
+      "source_md5": "17d736df4ea14bcb41355238f4023a3c",
+      "source_bytes": 4054804,
+      "tiers": {
+        "10k": {
+          "path": "assets/models/classic/king-classic-re-10k.glb",
+          "target_faces": 10000,
+          "md5": "d300b8581961e4220f2434ce6896cab4",
+          "bytes": 892236
+        },
+        "50k": {
+          "path": "assets/models/classic/king-classic-re-50k.glb",
+          "target_faces": 50000,
+          "md5": "dacd772e2b8ff94099250b6f47854186",
+          "bytes": 2168988
+        }
+      }
+    },
+    "assets/models/classic/knight-classic-cavallo.glb": {
+      "source_md5": "ef217abb5227c039e5e7a1fd646a532a",
+      "source_bytes": 6552052,
+      "tiers": {
+        "10k": {
+          "path": "assets/models/classic/knight-classic-cavallo-10k.glb",
+          "target_faces": 10000,
+          "md5": "dd22c3f0282437afb27729fbf1e39397",
+          "bytes": 395456
+        }
+      }
+    },
+    "assets/models/classic/pawn-classic-pedone.glb": {
+      "source_md5": "512dd5256439938a12b8f866dc615862",
+      "source_bytes": 6493744,
+      "tiers": {
+        "10k": {
+          "path": "assets/models/classic/pawn-classic-pedone-10k.glb",
+          "target_faces": 10000,
+          "md5": "2c1fdb291607a80be1abfb733e9cbc0b",
+          "bytes": 350864
+        }
+      }
+    },
+    "assets/models/classic/queen-classic-regina.glb": {
+      "source_md5": "d6e8f490de3e89a275b226f2413cec2d",
+      "source_bytes": 3591984,
+      "tiers": {
+        "10k": {
+          "path": "assets/models/classic/queen-classic-regina-10k.glb",
+          "target_faces": 10000,
+          "md5": "5173d1401a8989b8e5b6dd97696482c4",
+          "bytes": 644328
+        },
+        "50k": {
+          "path": "assets/models/classic/queen-classic-regina-50k.glb",
+          "target_faces": 50000,
+          "md5": "583db9a1b2cdd1ce457f314754ad6594",
+          "bytes": 1763948
+        }
+      }
+    },
+    "assets/models/classic/rook-classic-torre.glb": {
+      "source_md5": "90d0385a621e96c368c954be5f2c4994",
+      "source_bytes": 6623872,
+      "tiers": {
+        "10k": {
+          "path": "assets/models/classic/rook-classic-torre-10k.glb",
+          "target_faces": 10000,
+          "md5": "3f6064cb5206c15605151bed15a19c44",
+          "bytes": 449852
+        }
+      }
+    },
     "assets/models/king-riccardo.glb": {
       "source_md5": "d48de05cc82ee8b2c783ffb64471c95d",
       "source_bytes": 2350060,
@@ -17,6 +131,144 @@
           "target_faces": 50000,
           "md5": "8be99d38251ee5b96acf165f339ab13c",
           "bytes": 1405876
+        }
+      }
+    },
+    "assets/models/knight-seby.glb": {
+      "source_md5": "fd40035f602c5b3ee2aa1289335634a8",
+      "source_bytes": 3740580,
+      "tiers": {
+        "10k": {
+          "path": "assets/models/knight-seby-10k.glb",
+          "target_faces": 10000,
+          "md5": "0602c6e2119551e2458a18f61f0f592e",
+          "bytes": 836556
+        },
+        "50k": {
+          "path": "assets/models/knight-seby-50k.glb",
+          "target_faces": 50000,
+          "md5": "31e577edb186fede066bc589c330f1e8",
+          "bytes": 2065108
+        }
+      }
+    },
+    "assets/models/pawn-puffin.glb": {
+      "source_md5": "eb2b7699f921f6254679afad4cd15e06",
+      "source_bytes": 6613812,
+      "tiers": {
+        "10k": {
+          "path": "assets/models/pawn-puffin-10k.glb",
+          "target_faces": 10000,
+          "md5": "30d5564b204b4f0a441e038d2ae01abf",
+          "bytes": 421200
+        }
+      }
+    },
+    "assets/models/queen-kate.glb": {
+      "source_md5": "a9c36585f7163eee3e818db2d635fcbc",
+      "source_bytes": 3714108,
+      "tiers": {
+        "10k": {
+          "path": "assets/models/queen-kate-10k.glb",
+          "target_faces": 10000,
+          "md5": "277507fb57e0ec9626dd8a76c8728b61",
+          "bytes": 768628
+        },
+        "50k": {
+          "path": "assets/models/queen-kate-50k.glb",
+          "target_faces": 50000,
+          "md5": "5e9d32488814ab21ab225a879586b37c",
+          "bytes": 1893336
+        }
+      }
+    },
+    "assets/models/rook-pupurabbu.glb": {
+      "source_md5": "eadae0d0d20aad2cd2885a6e7a8e3885",
+      "source_bytes": 6566612,
+      "tiers": {
+        "10k": {
+          "path": "assets/models/rook-pupurabbu-10k.glb",
+          "target_faces": 10000,
+          "md5": "7938bc0a76a765cf3bc9c8d46550acd7",
+          "bytes": 397408
+        },
+        "50k": {
+          "path": "assets/models/rook-pupurabbu-50k.glb",
+          "target_faces": 50000,
+          "md5": "1d02f724a72c360cfc230593f2b18dda",
+          "bytes": 1406344
+        }
+      }
+    },
+    "assets/models/swamp/bishop-swamp-focaccina.glb": {
+      "source_md5": "06b11654917ed3c8f5f73a9cd0c090cd",
+      "source_bytes": 6601060,
+      "tiers": {
+        "10k": {
+          "path": "assets/models/swamp/bishop-swamp-focaccina-10k.glb",
+          "target_faces": 10000,
+          "md5": "68257c19d43d6a1da4fd49eab52e6ee1",
+          "bytes": 423964
+        }
+      }
+    },
+    "assets/models/swamp/king-swamp-orco.glb": {
+      "source_md5": "91d00bd3804782eb1f714b651178c267",
+      "source_bytes": 6647536,
+      "tiers": {
+        "10k": {
+          "path": "assets/models/swamp/king-swamp-orco-10k.glb",
+          "target_faces": 10000,
+          "md5": "68d7749e1ade8b0ef4baa0d3889b2f48",
+          "bytes": 441228
+        }
+      }
+    },
+    "assets/models/swamp/knight-swamp-asinello.glb": {
+      "source_md5": "66d61e469eac97394aded6768c17f35a",
+      "source_bytes": 6577120,
+      "tiers": {
+        "10k": {
+          "path": "assets/models/swamp/knight-swamp-asinello-10k.glb",
+          "target_faces": 10000,
+          "md5": "cb087ef3d10f4bcb4b6368bd2796c853",
+          "bytes": 420460
+        }
+      }
+    },
+    "assets/models/swamp/pawn-swamp-tappo.glb": {
+      "source_md5": "628ae3b19861addef579f2532c5f8ce5",
+      "source_bytes": 6640868,
+      "tiers": {
+        "10k": {
+          "path": "assets/models/swamp/pawn-swamp-tappo-10k.glb",
+          "target_faces": 10000,
+          "md5": "724033c27b0af6abbfbc5c4885362697",
+          "bytes": 449288
+        }
+      }
+    },
+    "assets/models/swamp/queen-swamp-orchessa.glb": {
+      "source_md5": "dfc1dbf7909507f416744eaa2d59296f",
+      "source_bytes": 6609904,
+      "tiers": {
+        "10k": {
+          "path": "assets/models/swamp/queen-swamp-orchessa-10k.glb",
+          "target_faces": 10000,
+          "md5": "e251d8986a2f737a2f846e2e78747fe2",
+          "bytes": 420740
+        }
+      }
+    },
+    "assets/models/swamp/rook-swamp-draghessa.glb": {
+      "source_md5": "74d28de0d09244f1295221b0f6aa5a79",
+      "source_bytes": 6660460,
+      "tiers": {
+        "10k": {
+          "path": "assets/models/swamp/rook-swamp-draghessa-10k.glb",
+          "target_faces": 10000,
+          "md5": "869831b4b4613c0614c4c7d760c7bfed",
+          "bytes": 532568
         }
       }
     }
