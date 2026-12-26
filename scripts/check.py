@@ -122,6 +122,35 @@ if prov_file.exists():
             current_target = None
             expected_md5 = None
 
+# Check assets/models/lod-manifest.json freshness (ensures -10k/-50k LODs match latest HD source MD5)
+lod_manifest_path = ROOT / "assets/models/lod-manifest.json"
+lod_tracked_count = 0
+if lod_manifest_path.exists():
+    lod_manifest = json.loads(lod_manifest_path.read_text(encoding="utf-8"))
+    for rel_src, entry in sorted(lod_manifest.get("models", {}).items()):
+        lod_tracked_count += 1
+        src_p = ROOT / rel_src
+        if not src_p.exists():
+            failures.append(f"LOD manifest source missing: {rel_src}")
+            continue
+        actual_src_md5 = hashlib.md5(src_p.read_bytes()).hexdigest()
+        if actual_src_md5 != entry.get("source_md5"):
+            failures.append(
+                f"stale LODs for {rel_src} (source MD5 {entry.get('source_md5')} != {actual_src_md5}) → run `just models-apply {src_p.stem}`"
+            )
+            continue
+        for tier_meta in entry.get("tiers", {}).values():
+            rel_tier = tier_meta.get("path", "")
+            tier_p = ROOT / rel_tier
+            if not tier_p.exists():
+                failures.append(f"missing LOD tier {rel_tier} → run `just models-apply {src_p.stem}`")
+            else:
+                actual_tier_md5 = hashlib.md5(tier_p.read_bytes()).hexdigest()
+                if actual_tier_md5 != tier_meta.get("md5"):
+                    failures.append(
+                        f"LOD tier MD5 mismatch for {rel_tier} → run `just models-apply {src_p.stem}`"
+                    )
+
 # Check Niccolò headless core & <= 300 LOC manager rule
 for folder in ("src/core", "src/managers", "src/ai"):
     dir_path = ROOT / folder

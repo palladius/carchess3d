@@ -649,5 +649,19 @@ mesh were left out; the `*_frames.png` strips and `.mp4` previews remain.
   - `rook-pupurabbu-10k.glb`: `6412.7 KB -> 343.2 KB` (`-94.6%`).
   - `king-riccardo-10k.glb`: `3840.3 KB -> 532.4 KB` (`-86.1%`).
 
+---
+
+## 31. 2026-12-26 — King Riccardo Legacy Purge & Deterministic `just models-apply` LOD Manifest (`v0.3.115`)
+
+- **Goal**: Separate creative AI generation (upstream in Puffin Forge) from deterministic polygon/LOD compilation in CarChess3D (`just models-apply` / `just assets-precompile`), eliminating legacy/duplicate King Riccardo GLBs and preventing stale low-poly LODs from lagging behind newer HD sculpts.
+- **Deleted (9 legacy/duplicate King GLBs, ~20 MB)**:
+  - `assets/models/king-riccardo-remastered{,-50k,-10k}.glb`, `assets/models/king-riccardo-hy2{,-10k}.glb` (5 byte-identical clones)
+  - `assets/models/archive/before_v03104/king-riccardo-before.glb` (v0.3.104 face-grafted)
+  - `tools/model-pipeline/king/out/king_riccardo.glb`, `tools/model-pipeline/local/out/king_hy2{,_textured}.glb`
+- **Pipeline Upgrade (`tools/model-pipeline/lod/generate_lod_tiers.py`)**:
+  - Added MD5 lineage manifest (`assets/models/lod-manifest.json`), CLI slug filtering, `--force`, `--check` (wired into `scripts/check.py` / `just test`), and automatic `docs/models-provenance.yaml` MD5/size sync.
+  - Raised `10k` embedded WebP texture cap from `512px` (q80, visibly soft eyes/stubble on close-up) to `1024px` (q85): `king-riccardo-10k.glb` now renders razor-sharp at **415.5 KB (`-81.9%` vs 2295 KB HD)** and `king-riccardo-50k.glb` at **1372.9 KB (`-40.2%`)**.
+
+
 
 

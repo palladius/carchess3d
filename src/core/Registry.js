@@ -13,7 +13,7 @@
 
 import { CANONICAL_PIECE_HEIGHTS } from '../utils/glbGrounding.js';
 
-export const APP_VERSION = '0.3.114';
+export const APP_VERSION = '0.3.115';
 export const GITHUB_REPO_URL = 'https://github.com/palladius/carchess3d';
 export const GITHUB_NEW_ISSUE_URL = 'https://github.com/palladius/carchess3d/issues/new';
 
@@ -511,7 +511,6 @@ export const CHARACTER_REGISTRY = Object.freeze({
     altPortrait: 'assets/characters/king-riccardo-2.jpg',
     backPortrait: 'tools/model-pipeline/king/back.png',
     glbUrl: 'assets/models/king-riccardo.glb',
-    altGlbUrl: 'assets/models/king-riccardo-remastered.glb',
     lodGlbUrls: {
       low: 'assets/models/king-riccardo-10k.glb',
       medium: 'assets/models/king-riccardo-50k.glb',
@@ -519,12 +518,8 @@ export const CHARACTER_REGISTRY = Object.freeze({
     },
     optionalGlbCandidates: [
       'assets/models/king-riccardo.glb',
-      'assets/models/king-riccardo-remastered.glb',
-      'assets/models/king-riccardo-hy2.glb',
       'assets/models/king-riccardo-10k.glb',
       'assets/models/king-riccardo-50k.glb',
-      'assets/models/king-riccardo-remastered-10k.glb',
-      'assets/models/king-riccardo-remastered-50k.glb',
     ],
     accentColor: 0xffca28,
     signatureId: 'sceptre_lightning',

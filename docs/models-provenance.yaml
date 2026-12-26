@@ -111,21 +111,19 @@ models:
     size_bytes: 295184
     md5: 88610244971d8949a2e7d9890a03574c
 - id: king-riccardo
-  name: King Riccardo (Clean Stylized PBR 60k — Hunyuan3D-2 Paint on Local RTX 5080)
+  name: King Riccardo (v3 R3 Real-Photo AAA — Puffin Forge)
   piece: king
   character: Riccardo
   status: CANONICAL
   target_path: assets/models/king-riccardo.glb
-  size_bytes: 3932508
-  md5: a48abe4c2b334640c01d9ce2dee6fc7d
+  size_bytes: 2350060
+  md5: d48de05cc82ee8b2c783ffb64471c95d
   pipeline:
-    tool: TRELLIS.2 Geometry + Hunyuan3D-2 Paint Clean Stylized PBR Baking (60k QEC)
-    space: microsoft/TRELLIS.2
-    script: tools/model-pipeline/local/hunyuan_paint.py
-    seed: 42
-    resolution: 1024
-    decimation_target: 60000
+    tool: Puffin Forge v3 R3 Real-Photo AAA + Deterministic Blender LOD Sync
+    script: tools/model-pipeline/lod/generate_lod_tiers.py
+    decimation_target: 58481
     texture_size: 2048
+    eval3d_vlm: 9.5
   concept_sources:
   - role: concept_reference
     path: assets/characters/king-riccardo-1.jpg
@@ -143,26 +141,6 @@ models:
     path: tools/model-pipeline/king/back.png
     size_bytes: 955543
     md5: afb263618bc824edc7169dfffe4aaf70
-- id: king-riccardo-remastered
-  name: King Riccardo (Clean Stylized PBR 60k / Remastered)
-  piece: king
-  character: Riccardo
-  status: REMASTERED
-  target_path: assets/models/king-riccardo-remastered.glb
-  size_bytes: 3932508
-  md5: a48abe4c2b334640c01d9ce2dee6fc7d
-  pipeline:
-    tool: Hunyuan3D-2 Paint Clean Stylized PBR Baking (60k QEC)
-    script: tools/model-pipeline/local/hunyuan_paint.py
-    features:
-    - Continuous UV atlas without Frankenstein photo-graft seams
-    - Smooth stylized cartoon skin and open perforated imperial crown arches
-    - 60,000-face Quadric Edge Collapse mesh grounded at Z=0.0
-  concept_sources:
-  - role: concept_turnaround_sheet
-    path: assets/characters/king-riccardo-1.jpg
-    size_bytes: 281037
-    md5: 7fddf31be685fbd654a8bcdb0ef87893
 - id: queen-kate
   name: Queen Kate (Young 4c Stylized / Canonico - Scelta da Kate 🏆)
   piece: queen

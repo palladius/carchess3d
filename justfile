@@ -82,6 +82,18 @@ shittest:
 provenance:
     python3 scripts/test_provenance.py
 
+# deterministically rebuild stale/missing 10k & 50k LOD GLBs from canonical HD models and sync provenance (zero LLM)
+models-apply *args:
+    python3 tools/model-pipeline/lod/generate_lod_tiers.py {{args}}
+
+# verify all tracked LOD GLBs match their canonical HD source MD5 (pure Python, no Blender)
+models-check:
+    python3 tools/model-pipeline/lod/generate_lod_tiers.py --check
+
+# deterministic asset precompile bridge (downstream of Puffin Forge -> CarChess3D LODs + provenance)
+assets-precompile *args:
+    python3 tools/model-pipeline/lod/generate_lod_tiers.py {{args}}
+
 # run headless Playwright UAT playtest with video recording & visual checks
 uat *args:
     UV_INDEX_URL=https://pypi.org/simple uv run --with playwright --with pillow python3 scripts/daily_uat_playtest.py {{args}}

@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.115] - 2026-12-26
+
+- 👑🧹 **King Riccardo GLB Cleanup Pilot & Deterministic LOD Compiler (`just models-apply` / `just assets-precompile`)**:
+  - **King Riccardo Legacy Purge (`-20 MB`, 12 → 3 GLBs)**: Deleted 9 legacy/duplicate King Riccardo `.glb` binaries (`assets/models/king-riccardo-{remastered,hy2}*.glb`, `assets/models/archive/before_v03104/king-riccardo-before.glb`, `tools/model-pipeline/king/out/king_riccardo.glb`, and git-ignored `tools/model-pipeline/local/out/king_hy2*.glb`), keeping only the canonical v3 R3 trio (`king-riccardo.glb`, `king-riccardo-50k.glb`, `king-riccardo-10k.glb`).
+  - **100% Deterministic LOD Pipeline (`tools/model-pipeline/lod/generate_lod_tiers.py`, `assets/models/lod-manifest.json`, `justfile`)**: Added `just models-apply [slug] [--force]`, `just models-check`, and `just assets-precompile` (zero LLM, zero network — pure Python MD5 lineage + Blender headless QEC decimation at `1024px` WebP for razor-sharp faces on mobile/RPi + automatic `docs/models-provenance.yaml` sync).
+  - **Stale-LOD Gate & Tests (`scripts/check.py`, `tests/test_lod_manifest.py`, `src/core/Registry.js`, `showcase/index.html`, `docs/models-provenance.yaml`)**: Wired `assets/models/lod-manifest.json` staleness validation into `just test`, synced King Riccardo v3 R3 provenance MD5, and updated the Re Riccardo showcase card to display the live HIGH / 50k / 10k tiers.
+
 ## [0.3.114] - 2026-12-05
 
 - 🧪🎬 **Daily UAT `20261205` & SwiftShader Timeout Hardening (`scripts/daily_uat_playtest.py`, `#74`)**:

@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "generator": "tools/model-pipeline/lod/generate_lod_tiers.py",
+  "models": {
+    "assets/models/king-riccardo.glb": {
+      "source_md5": "d48de05cc82ee8b2c783ffb64471c95d",
+      "source_bytes": 2350060,
+      "tiers": {
+        "10k": {
+          "path": "assets/models/king-riccardo-10k.glb",
+          "target_faces": 10000,
+          "md5": "61ae95f83ef12056eae227cad5a402f9",
+          "bytes": 425516
+        },
+        "50k": {
+          "path": "assets/models/king-riccardo-50k.glb",
+          "target_faces": 50000,
+          "md5": "8be99d38251ee5b96acf165f339ab13c",
+          "bytes": 1405876
+        }
+      }
+    }
+  }
+}
