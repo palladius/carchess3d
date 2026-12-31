@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.3.118] - 2026-12-31
+
+- 🎨👑 **Natural Full-Color Black Team Characters with Jet-Black Obsidian Pedestal & Crown (`src/views/PieceClarityHelper.js`, `src/views/PieceView.js`, `tests/piece_clarity.test.mjs`, `sw.js` v54)**:
+  - Removed the dark monochrome purple wash (`0x48506a` albedo crush + `0x140c2e` emissive + `* 0.68` fragment darken) on textured Black `.glb` models so faces, Kate's blonde hair, outfits, and Pupurabbu stay 100% vivid and recognizable across both sides of the board.
+  - Preserved unmistakable White (Ivory/Gold) vs Black (Jet-Black Obsidian) team contrast via the Obsidian pedestal, baked lower plinth clamp (`vNormY < 0.18`), and Obsidian S2 role crowns.
+
 ## [0.3.117] - 2026-12-31
 
 - 🎮✨ **Zero-Friction Startup & Minimal 6-Button HUD + Consolidated `⚙️ Preferences` Modal (`src/listeners/HudListener.js`, `tests/hud_settings.test.mjs`, `sw.js` v53)**:

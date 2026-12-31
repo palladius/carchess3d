@@ -336,10 +336,10 @@ test('PieceClarityHelper: applyBlackTeamGlbContrast darkens textured and untextu
     emissiveIntensity: 0.32,
   });
   applyBlackTeamGlbContrast(texBlackMat, false, true);
-  assert.equal(texBlackMat.color.getHex(), 0x48506a);
-  assert.equal(texBlackMat.emissive.getHex(), 0x140c2e);
-  assert.equal(texBlackMat.emissiveMap, null);
-  assert.equal(texBlackMat.emissiveIntensity, 0.14);
+  assert.equal(texBlackMat.color.getHex(), 0xf2f2f6);
+  assert.equal(texBlackMat.emissive.getHex(), 0xffffff);
+  assert.equal(texBlackMat.emissiveMap, dummyTex);
+  assert.equal(texBlackMat.emissiveIntensity, 0.28);
 
   // 2. Untextured faction_primary and faction_trim for Black
   const primaryMat = new THREE.MeshStandardMaterial({ name: 'faction_primary', color: 0xffffff });
