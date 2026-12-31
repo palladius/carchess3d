@@ -139,7 +139,7 @@ test('Mobile Simplified UX: detects Pixel 10 & phones while leaving iPad/Desktop
   assert.equal(desktopHud.isMobilePhone, false);
   assert.equal(desktopHud.activeProfile, 'ale');
   assert.equal(desktopHud.topDownCamera, false);
-  assert.equal(desktopHud.topbarVisible, true);
+  assert.equal(desktopHud.topbarVisible, false);
 
   // 3. Mobile HudListener: starts with Guest ('ospite'), Top-Down ('Alto-Basso'), and unlocks 3D on first capture
   const bus = new GameEventBus();

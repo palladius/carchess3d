@@ -163,7 +163,10 @@ export class HudListener {
     }
     this.whiteDifficulty = 'easy';
     this.blackDifficulty = 'easy';
-    this.topbarVisible = !this.isMobilePhone;
+    this.topbarVisible =
+      typeof window !== 'undefined' &&
+      typeof URLSearchParams !== 'undefined' &&
+      new URLSearchParams(window.location.search).get('topbar') === '1';
     this.setupModalOpen = false;
     this.helpModalOpen = false;
     this.confirmNewModalOpen = false;
@@ -332,7 +335,8 @@ export class HudListener {
     if (typeof window !== 'undefined' && typeof URLSearchParams !== 'undefined') {
       const params = new URLSearchParams(window.location.search);
       const aiParam = (params.get('ai') || params.get('cpu') || '').toLowerCase();
-      const skipSetup =
+      const forceSetup = params.get('setup') === '1' || params.get('setup') === 'true';
+      const skipIntro =
         params.has('nosetup') ||
         params.has('skipsetup') ||
         params.has('clash') ||
@@ -343,13 +347,25 @@ export class HudListener {
         aiParam === 'none' ||
         aiParam === 'false' ||
         params.get('mode') === 'wow';
-      if (!skipSetup && !this._hasAutoOpenedSetup) {
+      if (forceSetup && !this._hasAutoOpenedSetup) {
         this._hasAutoOpenedSetup = true;
         setTimeout(() => {
           if (!this.activeBanner && !(this.combatBlend > 0.01) && this.flowState !== 'CaptureCutscene') {
             this.openSetupModal();
           }
         }, 350);
+      } else if (!skipIntro && !this._hasAutoOpenedSetup) {
+        this._hasAutoOpenedSetup = true;
+        setTimeout(() => {
+          if (!this.setupModalOpen && !this.activeBanner && this.flowState === 'Mode1_Chess') {
+            this.showToast(
+              this.lang === 'it'
+                ? '♔ Tocca un pezzo bianco per giocare · ⚙️ Preferenze'
+                : '♔ Tap any white piece to play · ⚙️ Preferences',
+              4000
+            );
+          }
+        }, 650);
       }
     }
   }
@@ -1955,14 +1971,11 @@ export class HudListener {
         padding: 0 7px;
       }
       #carchess-hud-root.mobile-simplified #hud-dock-videos,
-      #carchess-hud-root.mobile-simplified #hud-console-btn,
       #carchess-hud-root.mobile-simplified #hud-skeletons-btn,
       #carchess-hud-root.mobile-simplified #hud-swamp-btn,
-      #carchess-hud-root.mobile-simplified #hud-flip-btn,
       #carchess-hud-root.mobile-simplified #hud-zoom-in-btn,
       #carchess-hud-root.mobile-simplified #hud-zoom-out-btn,
       #carchess-hud-root.mobile-simplified #hud-trackpad-btn,
-      #carchess-hud-root.mobile-simplified #hud-fen-btn,
       #carchess-hud-root.mobile-simplified .hud-dock-sep {
         display: none !important;
       }
@@ -2285,17 +2298,16 @@ export class HudListener {
             <button type="button" id="hud-mobile-quick-play-btn" style="display:none;" aria-hidden="true"></button>
 
             <!-- SECONDARY QUICK BAR -->
-            <div style="display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;margin-top:2px;">
+            <div style="display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap;margin-top:2px;">
               <button type="button" id="hud-toggle-advanced-btn" class="hud-btn hud-advanced-toggle-btn">
                 <span id="hud-advanced-toggle-text">${this.t('advancedSetupToggle')}</span>
               </button>
               <button type="button" id="hud-mobile-advanced-toggle" style="display:none;" aria-hidden="true"></button>
-              <a id="hud-setup-desktop-pov-link" href="./showcase/?view=pov" class="hud-btn gold" style="font-size:11px;padding:4px 10px;text-decoration:none;" title="Heroes POV Cinema">
+              <button type="button" id="hud-music-btn" class="hud-btn" style="font-size:11.5px;padding:5px 10px;" title="${this.t('musicBtn')}" aria-label="${this.t('musicBtn')}">🎵 ${this.lang === 'it' ? 'Musica' : 'Music'}</button>
+              <a id="hud-dock-gallery" href="./showcase/?view=pov" class="hud-btn gold" style="font-size:11.5px;padding:5px 10px;text-decoration:none;" title="${this.t('galleryBtn')}">
                 ${this.t('galleryBtn')}
               </a>
-              <button type="button" id="hud-setup-rpi-btn" class="hud-btn hud-rpi-btn ${this.rpiTurboMode ? 'active' : ''}" style="font-size:11px;padding:4px 10px;" title="${this.t('rpiTurboTooltip')}" aria-pressed="${this.rpiTurboMode ? 'true' : 'false'}">${this.rpiTurboMode ? this.t('rpiTurboBtnOn') : this.t('rpiTurboBtn')}</button>
-              <a href="./nocache.html" class="hud-btn" style="font-size:11px;padding:4px 10px;text-decoration:none;color:#ffd54f;">🧹 No-Cache</a>
-              <span class="hud-version-pill" style="font-size:10.5px;">⚡ ${this.appVersion}</span>
+              <button type="button" id="hud-setup-rpi-btn" class="hud-btn hud-rpi-btn ${this.rpiTurboMode ? 'active' : ''}" style="font-size:11px;padding:5px 10px;" title="${this.t('rpiTurboTooltip')}" aria-pressed="${this.rpiTurboMode ? 'true' : 'false'}">${this.rpiTurboMode ? this.t('rpiTurboBtnOn') : this.t('rpiTurboBtn')}</button>
             </div>
           </div>
 
@@ -2458,6 +2470,37 @@ export class HudListener {
               </label>
             </div>
 
+            <!-- POWER-USER TOOLS & DEBUG (Consolidated from main dock) -->
+            <div style="background:rgba(12,17,28,0.72);border:1px solid rgba(144,202,249,0.22);border-radius:10px;padding:9px 11px;display:flex;flex-direction:column;gap:8px;">
+              <div style="font-size:11px;font-weight:800;color:#90caf9;letter-spacing:0.4px;text-transform:uppercase;">
+                🛠️ ${this.lang === 'it' ? 'Strumenti & Debug' : 'Tools & Debug'}
+              </div>
+              <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
+                <button type="button" id="hud-clarity-btn" class="hud-btn ${this.clarityMode !== 'off' ? 'active' : ''}" style="font-size:11.5px;padding:5px 9px;" title="${this.t('clarityBtn')}" aria-label="${this.t('clarityBtn')}">👑 Clarity <span id="hud-clarity-badge" style="font-weight:800;color:#ffe082;margin-left:3px;">${(this.clarityMode || 's2').toUpperCase()}</span></button>
+                <button type="button" id="hud-reset-cam-btn" class="hud-btn" style="font-size:11.5px;padding:5px 9px;" title="${this.t('resetCamBtn')}" aria-label="${this.t('resetCamBtn')}">🎯 Reset Cam</button>
+                <button type="button" id="hud-fen-btn" class="hud-btn" style="font-size:11.5px;padding:5px 9px;" title="${this.t('fenBtn')}" aria-label="${this.t('fenBtn')}">📜 FEN</button>
+                <button type="button" id="hud-console-btn" class="hud-btn" style="font-size:11.5px;padding:5px 9px;" title="Quake Console (~ or \\)" aria-label="Quake Console">⌨️ Console</button>
+                <button type="button" id="hud-help-btn" class="hud-btn" style="font-size:11.5px;padding:5px 9px;" title="${this.t('helpBtn')}" aria-label="${this.t('helpBtn')}">❓ ${this.lang === 'it' ? 'Comandi' : 'Shortcuts'}</button>
+                <button type="button" id="hud-refresh-btn" class="hud-btn" style="font-size:11.5px;padding:5px 9px;" title="Check Update / Refresh App (${this.appVersion})" aria-label="Check Update / Refresh App">🔄 Refresh</button>
+                <button type="button" id="hud-toggle-topbar-btn" class="hud-btn" style="font-size:11.5px;padding:5px 9px;" title="${this.t('toggleTopbarBtn')}" aria-label="${this.t('toggleTopbarBtn')}">☰ Topbar</button>
+                <button type="button" id="hud-rpi-btn" class="hud-btn hud-rpi-btn ${this.rpiTurboMode ? 'active' : ''}" style="font-size:11.5px;padding:5px 9px;" title="${this.t('rpiTurboTooltip')}" aria-pressed="${this.rpiTurboMode ? 'true' : 'false'}">${this.rpiTurboMode ? this.t('rpiTurboBtnOn') : this.t('rpiTurboBtn')}</button>
+                <a href="./nocache.html" class="hud-btn" style="font-size:11.5px;padding:5px 9px;text-decoration:none;color:#ffd54f;">🧹 No-Cache</a>
+              </div>
+              <div class="hud-footer-meta" style="margin-top:2px;justify-content:space-between;flex-wrap:wrap;">
+                <div style="display:flex;align-items:center;gap:6px;">
+                  <span id="hud-version-tag" class="hud-version-pill" title="CarChess3D Running Version">${this.appVersion}</span>
+                  <span class="hud-footer-sep">·</span>
+                  <a href="${GITHUB_REPO_URL}" target="_blank" rel="noopener noreferrer" class="hud-footer-link" title="View source code on GitHub"><span>GitHub</span></a>
+                  <span class="hud-footer-sep">·</span>
+                  <a href="${GITHUB_NEW_ISSUE_URL}" target="_blank" rel="noopener noreferrer" class="hud-footer-link hud-bug-link" title="Report a bug or open a new GitHub issue"><span>Issue</span></a>
+                </div>
+                <div class="hud-lang-seg" role="group" aria-label="Language">
+                  <button type="button" id="hud-flag-en" class="hud-lang-pill ${this.lang === 'en' ? 'active' : ''}" data-set-lang="en" title="English">EN</button>
+                  <button type="button" id="hud-flag-it" class="hud-lang-pill ${this.lang === 'it' ? 'active' : ''}" data-set-lang="it" title="Italiano">IT</button>
+                </div>
+              </div>
+            </div>
+
             <!-- ADVANCED ACTIONS ROW -->
             <div style="display:flex;justify-content:flex-end;align-items:center;gap:10px;margin-top:4px;">
               <button id="hud-setup-apply-btn" class="hud-btn" style="padding:9px 16px;font-size:12.5px;" title="Update factions, players and AI in the current match without resetting board pieces">
@@ -2517,88 +2560,30 @@ export class HudListener {
             </div>
           </div>
           <div id="hud-stickers-row" class="hud-stickers-row" title="Unlocked Collectible Stickers"></div>
-          <div class="hud-footer-meta">
-            <span id="hud-version-tag" class="hud-version-pill" title="CarChess3D Running Version">${this.appVersion}</span>
-            <span class="hud-footer-sep">·</span>
-            <a href="${GITHUB_REPO_URL}" target="_blank" rel="noopener noreferrer" class="hud-footer-link" title="View source code on GitHub">
-              <span>GitHub</span>
-            </a>
-            <span class="hud-footer-sep">·</span>
-            <a href="${GITHUB_NEW_ISSUE_URL}" target="_blank" rel="noopener noreferrer" class="hud-footer-link hud-bug-link" title="Report a bug or open a new GitHub issue">
-              <span>Issue</span>
-            </a>
-          </div>
         </div>
 
         <div class="hud-actions-dock hud-glass hud-interactive" role="toolbar" aria-label="Game Controls">
-          <!-- Primary Match Actions: New Match, Edit Match, Check/Force Update -->
+          <!-- Essential Gameplay Controls (6 clean buttons; everything else lives in ⚙️ Preferences) -->
           <button type="button" id="hud-new-btn" class="hud-btn hud-icon-btn" title="${this.t('newGameBtn')}" aria-label="${this.t('newGameBtn')}">
             <svg class="hud-svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5V2L8 6l4 4V7c3.31 0 6 2.69 6 6 0 2.97-2.17 5.43-5 5.91v2.02c3.95-.49 7-3.85 7-7.93 0-4.42-3.58-8-8-8zm-6 8c0-1.65.67-3.15 1.76-4.24L6.34 7.34A8.014 8.014 0 0 0 4 13c0 4.08 3.05 7.44 7 7.93v-2.02c-2.83-.48-5-2.94-5-5.91z"/></svg>
-          </button>
-          <button type="button" id="hud-setup-btn" class="hud-btn hud-icon-btn" title="${this.t('setupBtn')}" aria-label="${this.t('setupBtn')}">
-            <svg class="hud-svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17v2h6v-2H3zM3 5v2h10V5H3zm10 16v-2h8v-2h-8v-2h-2v6h2zM7 9v2H3v2h4v2h2V9H7zm14 4v-2H11v2h10zm-6-4h2V7h4V5h-4V3h-2v6z"/></svg>
-          </button>
-          <button type="button" id="hud-refresh-btn" class="hud-btn hud-icon-btn" title="Check Update / Refresh App (${this.appVersion})" aria-label="Check Update / Refresh App">
-            <svg class="hud-svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4V1L8 5l4 4V6c3.31 0 6 2.69 6 6 0 1.01-.25 1.97-.7 2.8l1.46 1.46A7.93 7.93 0 0 0 20 12c0-4.42-3.58-8-8-8zm0 14c-3.31 0-6-2.69-6-6 0-1.01.25-1.97.7-2.8L5.24 7.74A7.93 7.93 0 0 0 4 12c0 4.42 3.58 8 8 8v3l4-4-4-4v3z"/></svg>
-          </button>
-
-          <span class="hud-dock-sep"></span>
-
-          <!-- Camera & Gameplay Assistance: 2D/3D Camera, Piece Clarity, Flip Board, Hint, 6x6 Battle Matrix -->
-          <button type="button" id="hud-top-btn" class="hud-btn hud-icon-btn with-badge ${!this.topDownCamera ? 'active' : ''}" title="${this.t('topCamBtn')}" aria-label="${this.t('topCamBtn')}">
-            <svg class="hud-svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.25 7.6 12.75 4.4a1.5 1.5 0 0 0-1.5 0L5.75 7.6A1.5 1.5 0 0 0 5 8.9v6.2c0 .54.29 1.03.75 1.3l5.5 3.2c.46.27 1.04.27 1.5 0l5.5-3.2c.46-.27.75-.76.75-1.3V8.9c0-.54-.29-1.03-.75-1.3zM12 6.15l4.62 2.69L12 11.53 7.38 8.84 12 6.15zm-5 4.42 4.25 2.47v4.88L7 15.45v-4.88zm6.25 7.35v-4.88L17.5 10.57v4.88l-4.25 2.47z"/></svg>
-            <span id="hud-top-badge" class="hud-icon-badge">${this.topDownCamera ? '2D' : '3D'}</span>
-          </button>
-          <button type="button" id="hud-clarity-btn" class="hud-btn hud-icon-btn with-badge ${this.clarityMode !== 'off' ? 'active' : ''}" title="${this.t('clarityBtn')}" aria-label="${this.t('clarityBtn')}">
-            <svg class="hud-svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 16L3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5zm14 3c0 .6-.4 1-1 1H6c-.6 0-1-.4-1-1v-1h14v1z"/></svg>
-            <span id="hud-clarity-badge" class="hud-icon-badge">${(this.clarityMode || 's2').toUpperCase()}</span>
-          </button>
-          <button type="button" id="hud-flip-btn" class="hud-btn hud-icon-btn" title="${this.t('flipCamBtn')}" aria-label="${this.t('flipCamBtn')}">
-            <svg class="hud-svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 17.01V10h-2v7.01h-3L15 21l4-3.99h-3zM9 3 5 6.99h3V14h2V6.99h3L9 3z"/></svg>
-          </button>
-          <button type="button" id="hud-reset-cam-btn" class="hud-btn hud-icon-btn" title="${this.t('resetCamBtn')}" aria-label="${this.t('resetCamBtn')}">
-            <svg class="hud-svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8c-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4-1.79-4-4-4zm8.94 3A8.994 8.994 0 0 0 13 3.06V1h-2v2.06A8.994 8.994 0 0 0 3.06 11H1v2h2.06A8.994 8.994 0 0 0 11 20.94V23h2v-2.06A8.994 8.994 0 0 0 20.94 13H23v-2h-2.06zM12 19c-3.87 0-7-3.13-7-7s3.13-7 7-7 7 3.13 7 7-3.13 7-7 7z"/></svg>
           </button>
           <button type="button" id="hud-hint-btn" class="hud-btn hud-icon-btn" title="${this.t('hintBtn')}" aria-label="${this.t('hintBtn')}">
             <svg class="hud-svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21c0 .55.45 1 1 1h4c.55 0 1-.45 1-1v-1H9v1zm3-19C8.14 2 5 5.14 5 9c0 2.38 1.19 4.47 3 5.74V17c0 .55.45 1 1 1h6c.55 0 1-.45 1-1v-2.26c1.81-1.27 3-3.36 3-5.74 0-3.86-3.14-7-7-7zm2.85 11.1-.85.6V16h-4v-2.3l-.85-.6A4.997 4.997 0 0 1 7 9c0-2.76 2.24-5 5-5s5 2.24 5 5c0 1.63-.8 3.16-2.15 4.1z"/></svg>
           </button>
-
-          <span class="hud-dock-sep"></span>
-
-          <!-- Audio Controls: SFX & Music -->
+          <button type="button" id="hud-top-btn" class="hud-btn hud-icon-btn with-badge ${!this.topDownCamera ? 'active' : ''}" title="${this.t('topCamBtn')}" aria-label="${this.t('topCamBtn')}">
+            <svg class="hud-svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.25 7.6 12.75 4.4a1.5 1.5 0 0 0-1.5 0L5.75 7.6A1.5 1.5 0 0 0 5 8.9v6.2c0 .54.29 1.03.75 1.3l5.5 3.2c.46.27 1.04.27 1.5 0l5.5-3.2c.46-.27.75-.76.75-1.3V8.9c0-.54-.29-1.03-.75-1.3zM12 6.15l4.62 2.69L12 11.53 7.38 8.84 12 6.15zm-5 4.42 4.25 2.47v4.88L7 15.45v-4.88zm6.25 7.35v-4.88L17.5 10.57v4.88l-4.25 2.47z"/></svg>
+            <span id="hud-top-badge" class="hud-icon-badge">${this.topDownCamera ? '2D' : '3D'}</span>
+          </button>
+          <button type="button" id="hud-flip-btn" class="hud-btn hud-icon-btn" title="${this.t('flipCamBtn')}" aria-label="${this.t('flipCamBtn')}">
+            <svg class="hud-svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 17.01V10h-2v7.01h-3L15 21l4-3.99h-3zM9 3 5 6.99h3V14h2V6.99h3L9 3z"/></svg>
+          </button>
           <button type="button" id="hud-sfx-btn" class="hud-btn hud-icon-btn active" title="${this.t('sfxBtn')}" aria-label="${this.t('sfxBtn')}">
             <svg class="hud-svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
           </button>
-          <button type="button" id="hud-music-btn" class="hud-btn hud-icon-btn" title="${this.t('musicBtn')}" aria-label="${this.t('musicBtn')}">
-            <svg class="hud-svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg>
-          </button>
-
           <span class="hud-dock-sep"></span>
-
-          <!-- Unified Heroes POV Cinema Link (1-click to ./showcase/?view=pov) + Utility Icons -->
-          <a id="hud-dock-gallery" href="./showcase/?view=pov" class="hud-btn hud-icon-btn with-badge gold" style="text-decoration:none;" title="${this.t('galleryBtn')}" aria-label="${this.t('galleryBtn')}">
-            <svg class="hud-svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 4l2 4h-3l-2-4h-2l2 4h-3l-2-4H8l2 4H7L5 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V4h-4z"/></svg>
-            <span class="hud-icon-badge">POV</span>
-          </a>
-          <button type="button" id="hud-fen-btn" class="hud-btn hud-icon-btn" title="${this.t('fenBtn')}" aria-label="${this.t('fenBtn')}">
-            <svg class="hud-svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.4 16.6 4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0 4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z"/></svg>
+          <button type="button" id="hud-setup-btn" class="hud-btn hud-icon-btn gold" title="${this.t('setupBtn')}" aria-label="${this.t('setupBtn')}">
+            <svg class="hud-svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.14 12.94c.04-.31.06-.63.06-.94 0-.31-.02-.63-.06-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.49.49 0 0 0-.59-.22l-2.39.96a7.02 7.02 0 0 0-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96a.49.49 0 0 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.04.31-.06.63-.06.94s.02.63.06.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6A3.6 3.6 0 1 1 12 8.4a3.6 3.6 0 0 1 0 7.2z"/></svg>
           </button>
-          <button type="button" id="hud-console-btn" class="hud-btn hud-icon-btn" title="Quake Console (~ or \\)" aria-label="Quake Console">
-            <svg class="hud-svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 14H4V8h16v10zm-2-1h-6v-2h6v2zM7.5 17l-1.41-1.41L8.67 13l-2.59-2.59L7.5 9l4 4-4 4z"/></svg>
-          </button>
-          <button type="button" id="hud-rpi-btn" class="hud-btn hud-rpi-btn ${this.rpiTurboMode ? 'active' : ''}" title="${this.t('rpiTurboTooltip')}" aria-pressed="${this.rpiTurboMode ? 'true' : 'false'}" style="font-size:11.5px;padding:5px 9px;">${this.rpiTurboMode ? this.t('rpiTurboBtnOn') : this.t('rpiTurboBtn')}</button>
-          <button type="button" id="hud-help-btn" class="hud-btn hud-icon-btn" title="${this.t('helpBtn')}" aria-label="${this.t('helpBtn')}">
-            <svg class="hud-svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 18h2v-2h-2v2zm1-16C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm0-14c-2.21 0-4 1.79-4 4h2c0-1.1.9-2 2-2s2 .9 2 2c0 2-3 1.75-3 5h2c0-2.25 3-2.5 3-5 0-2.21-1.79-4-4-4z"/></svg>
-          </button>
-          <button type="button" id="hud-toggle-topbar-btn" class="hud-btn hud-icon-btn" title="${this.t('toggleTopbarBtn')}" aria-label="${this.t('toggleTopbarBtn')}">
-            <svg class="hud-svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/></svg>
-          </button>
-
-          <!-- Clean Language Segmented Toggle (EN | IT) -->
-          <div class="hud-lang-seg" role="group" aria-label="Language">
-            <button type="button" id="hud-flag-en" class="hud-lang-pill ${this.lang === 'en' ? 'active' : ''}" data-set-lang="en" title="English">EN</button>
-            <button type="button" id="hud-flag-it" class="hud-lang-pill ${this.lang === 'it' ? 'active' : ''}" data-set-lang="it" title="Italiano">IT</button>
-          </div>
 
           <!-- Hidden legacy/debug action hooks (preserved for keyboard/Quake console & URL flags) -->
           <a id="hud-dock-videos" href="./showcase/?view=pov" class="hud-btn" style="display:none;" title="${this.t('videosBtn')}"></a>
@@ -2989,6 +2974,7 @@ export class HudListener {
     });
 
     q('#hud-fen-btn')?.addEventListener('click', () => {
+      this.closeSetupModal();
       const modal = q('#hud-fen-modal');
       if (!modal) return;
       q('#hud-fen-input').value = this.ctx?.board?.fen?.() || '';
@@ -3371,7 +3357,10 @@ export class HudListener {
     });
 
     // Help & Shortcuts Modal ('h' / '?')
-    q('#hud-help-btn')?.addEventListener('click', () => this.toggleHelpModal());
+    q('#hud-help-btn')?.addEventListener('click', () => {
+      this.closeSetupModal();
+      this.toggleHelpModal();
+    });
     q('#hud-help-close')?.addEventListener('click', () => this.closeHelpModal());
     q('#hud-help-modal')?.addEventListener('click', (e) => {
       if (e.target?.id === 'hud-help-modal') this.closeHelpModal();
@@ -3536,7 +3525,10 @@ export class HudListener {
     });
 
     // Quake Console bindings
-    q('#hud-console-btn')?.addEventListener('click', () => this.toggleQuakeConsole());
+    q('#hud-console-btn')?.addEventListener('click', () => {
+      this.closeSetupModal();
+      this.toggleQuakeConsole();
+    });
     q('#quake-close-btn')?.addEventListener('click', () => this.closeQuakeConsole());
     q('#quake-clear-btn')?.addEventListener('click', () => this.clearQuakeLogs());
     q('#quake-form')?.addEventListener('submit', (e) => {

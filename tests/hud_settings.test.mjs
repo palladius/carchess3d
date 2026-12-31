@@ -47,4 +47,14 @@ describe('HudListener Quality Controls', () => {
     assert.equal(hud.rpiTurboMode, false);
     assert.deepEqual(applied, [true, false]);
   });
+
+  it('starts zero-friction with topbar hidden and setup modal closed by default', () => {
+    const bus = new GameEventBus();
+    const hud = new HudListener();
+    hud.init({ bus });
+    assert.equal(hud.topbarVisible, false, 'Topbar must be hidden by default to avoid HUD clutter');
+    assert.equal(hud.setupModalOpen, false, 'Preferences modal must NOT block startup by default');
+    assert.equal(hud.whiteFamily, 'carlesso', 'Default white family must be Famiglia Carlesso');
+    assert.equal(hud.rivalSet, 'family', 'Default black family must be Famiglia Carlesso');
+  });
 });

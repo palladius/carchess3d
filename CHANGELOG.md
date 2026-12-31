@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.3.117] - 2026-12-31
+
+- 🎮✨ **Zero-Friction Startup & Minimal 6-Button HUD + Consolidated `⚙️ Preferences` Modal (`src/listeners/HudListener.js`, `tests/hud_settings.test.mjs`, `sw.js` v53)**:
+  - **Instant Play on Boot**: Removed the blocking startup setup modal (still available via `?setup=1` or the `⚙️` gear button) and hid the redundant topbar by default (`?topbar=1` or inside Preferences → Tools), so players immediately land on the full-screen 3D board with Famiglia Carlesso front & back ready for move 1.
+  - **Minimal 6-Button Bottom Dock**: Trimmed the gameplay dock from 17 controls down to 6 essential actions (`New Game`, `Hint`, `3D/2D`, `Flip Board`, `Audio`, and `⚙️ Preferences`).
+  - **All Power-User Controls Consolidated in `⚙️ Preferences`**: Moved Music, Heroes POV Cinema, RPi Turbo, Clarity Mode, Reset Camera, FEN, Quake Console, Shortcuts, Cache Refresh, Topbar toggle, Language switcher, and version/GitHub links cleanly inside `#hud-setup-modal` (auto-closing Preferences when opening FEN/Help/Console).
+  - **Verified**: Added startup regression test in `tests/hud_settings.test.mjs` and verified zero console errors & visual layout in headless Chromium Playwright.
+
 ## [0.3.116] - 2026-12-26
 
 - 🧹✨ **Full-Board Legacy GLB Purge (107 → 51 GLBs, -133 MB) & Complete Deterministic LOD Manifest (`just models-apply`)**:
