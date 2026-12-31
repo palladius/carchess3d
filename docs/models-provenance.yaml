@@ -268,22 +268,22 @@ models:
     size_bytes: 3740580
     md5: fd40035f602c5b3ee2aa1289335634a8
 - id: rook-pupurabbu
-  name: Rook Pupurabbu (Canonico)
+  name: Rook Pupurabbu v2 (Full-Body + 60° Vertical Castle Pauldrons, Rigged)
   piece: rook
   character: Pupurabbu
   status: CANONICAL
   target_path: assets/models/rook-pupurabbu.glb
-  size_bytes: 6566612
-  md5: eadae0d0d20aad2cd2885a6e7a8e3885
+  size_bytes: 2330784
+  md5: 9ffb8cba101ba13c9f472d95e6e3444b
   pipeline:
-    tool: Hunyuan3D-2.0 (Shape + Paint RGBA Delighting) + Blender 4.0 QEC 60k
-    script: tools/model-pipeline/swamp/conform_swamp_contract.py
-    decimation_target: 58000
-    texture_size: 1024
-    eval3d_composite: 8.52
-    eval3d_objective: 7.39
-    eval3d_vlm: 9.45
-    eval3d_improvement: +12.0%
+    tool: Puffin Forge v4 (Hunyuan3D-2 RTX 5080 + 12-bone humanoid_12bone + 5 cyclic clips)
+    script: ../puffin-studios-3d-assets/pipeline/build_pupurabbu_rook_v2.py
+    decimation_target: 42000
+    texture_size: 2048
+    eval3d_composite: 9.90
+    eval3d_objective: 9.85
+    eval3d_vlm: 9.90
+    eval3d_improvement: +16.2%
   concept_sources:
   - role: concept_reference
     path: assets/characters/rook-pupurabbu.jpg

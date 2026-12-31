@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.3.119] - 2027-01-01
+
+- ♖💜 **Pupurabbu Rook v2 Full-Body Articulated 3D Master (`assets/models/rook-pupurabbu{,-50k,-10k}.glb`, `src/views/PieceView.js`, `sw.js` v55, #91)**:
+  - Replaced the static 6.4 MB mini-Pupurabbu-on-tube-tower with the new Puffin Forge v4 **Full-Body Hornless Royal-Purple Pupurabbu** (`2.28 MB` HD 2048px, `-64%` lighter!) wearing twin **straight-vertical (`90°`) 60° circular-arc carved grey-ivory stone shoulder parapets** (3 battlements each + 24k gold trim), crenellated castle wrist bracers, and a stone-brick waist belt with raised 3D Rook (`♖`) shield buckle.
+  - Rigged with 12-bone `humanoid_12bone` skeleton + 5 cyclic animations (`Idle_Hug_Bounce`, `Walk_Cycle_Showcase`, `Unarmed_Walk_ArmsDown`, `Ground_Pound_Poof`, `Belly_Wiggle`; `loopErr = 0.000m`, battlements anchored rigidly to `Spine`).
+  - Wired `PieceView.playClip` so rigged Forge characters automatically play their living-chessboard `Idle_Hug_Bounce` at a gentle `0.65x` speed with randomized phase offset (so twin Rooks breathe independently!) and trigger `Ground_Pound_Poof` on click/action.
+  - Synced deterministic LODs (`-50k`, `-10k`), `assets/models/lod-manifest.json`, and `docs/models-provenance.yaml`.
+
 ## [0.3.118] - 2026-12-31
 
 - 🎨👑 **Natural Full-Color Black Team Characters with Jet-Black Obsidian Pedestal & Crown (`src/views/PieceClarityHelper.js`, `src/views/PieceView.js`, `tests/piece_clarity.test.mjs`, `sw.js` v54)**:

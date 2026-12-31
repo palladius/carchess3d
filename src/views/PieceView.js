@@ -1913,24 +1913,47 @@ if (uIsBlackObsidian > 0.5) {
     const entry = pieceGroup.userData?.mixerEntry;
 
     if (entry && entry.clips.size > 0) {
+      const clipsArr = Array.from(entry.clips.values());
+      const isIdleReq =
+        mappedName === 'Idle_Track' || String(clipKey).toLowerCase().includes('idle');
+      const isActionReq =
+        mappedName === 'FireBreath_Track' || clipKey === 'Click_Fire_Breath';
       const clip =
         entry.clips.get(mappedName) ||
         entry.clips.get(clipKey) ||
-        Array.from(entry.clips.values()).find((c) =>
+        (isIdleReq
+          ? entry.clips.get('Idle_Hug_Bounce') ||
+            clipsArr.find((c) => c.name.toLowerCase().includes('idle'))
+          : null) ||
+        (isActionReq
+          ? entry.clips.get('Ground_Pound_Poof') ||
+            entry.clips.get('Belly_Wiggle')
+          : null) ||
+        clipsArr.find((c) =>
           c.name.toLowerCase().includes(String(clipKey).toLowerCase()),
         ) ||
-        Array.from(entry.clips.values())[0];
+        clipsArr[0];
 
       if (clip) {
         const nextAction = entry.mixer.clipAction(clip);
         if (entry.activeAction && entry.activeAction !== nextAction) {
           entry.activeAction.fadeOut(0.18);
         }
-        nextAction.reset().fadeIn(0.18).play();
-        if (mappedName === 'FireBreath_Track' || clipKey === 'Click_Fire_Breath') {
+        nextAction.reset();
+        if (isIdleReq) {
+          // Gentle living-chessboard idle speed with randomized phase offset so twin pieces breathe naturally
+          nextAction.setEffectiveTimeScale(0.65);
+          if (!entry.activeAction && clip.duration > 0) {
+            nextAction.time = Math.random() * clip.duration;
+          }
+        } else {
+          nextAction.setEffectiveTimeScale(1.0);
+        }
+        nextAction.fadeIn(0.18).play();
+        if (isActionReq) {
           nextAction.setLoop(THREE.LoopOnce, 1);
           nextAction.clampWhenFinished = true;
-          // Return smoothly to Idle_Track after fire-breath clip completes
+          // Return smoothly to Idle_Track after action clip completes
           const durationMs = Math.max(800, (clip.duration || 1.5) * 1000);
           setTimeout(() => {
             if (pieceGroup.parent) this.playClip(pieceGroup, 'Idle_Track');

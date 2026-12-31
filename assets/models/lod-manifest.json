@@ -183,20 +183,20 @@
       }
     },
     "assets/models/rook-pupurabbu.glb": {
-      "source_md5": "eadae0d0d20aad2cd2885a6e7a8e3885",
-      "source_bytes": 6566612,
+      "source_md5": "9ffb8cba101ba13c9f472d95e6e3444b",
+      "source_bytes": 2330784,
       "tiers": {
         "10k": {
           "path": "assets/models/rook-pupurabbu-10k.glb",
           "target_faces": 10000,
-          "md5": "7938bc0a76a765cf3bc9c8d46550acd7",
-          "bytes": 397408
+          "md5": "ed3c4ceddbd82ed00b954002d385f95d",
+          "bytes": 345292
         },
         "50k": {
           "path": "assets/models/rook-pupurabbu-50k.glb",
           "target_faces": 50000,
-          "md5": "1d02f724a72c360cfc230593f2b18dda",
-          "bytes": 1406344
+          "md5": "c176b0517ebd0e86f52603ef4a32d701",
+          "bytes": 1512336
         }
       }
     },
