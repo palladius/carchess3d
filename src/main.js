@@ -270,7 +270,7 @@ function bootstrapCarChess3D() {
   const blackParam =
     urlParams.get('black') ||
     urlParams.get('rival') ||
-    (familyParam && familyParam !== 'carlesso' ? familyParam : 'classic');
+    (familyParam && familyParam !== 'carlesso' ? familyParam : 'family');
   pieces.whiteFamily = ['carlesso', 'swamp', 'classic'].includes(whiteParam)
     ? whiteParam
     : 'carlesso';
@@ -279,7 +279,7 @@ function bootstrapCarChess3D() {
       ? 'family'
       : ['family', 'swamp', 'classic', 'stone'].includes(blackParam)
         ? blackParam
-        : 'classic';
+        : 'family';
   if (isLiteMode) {
     pieces.qualityTier = 'low';
     pieces.effectiveLod = 'low';

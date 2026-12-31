@@ -1832,11 +1832,13 @@ export function applyBlackTeamGlbContrast(mat, isWhite, useObsidianContrast = tr
         mat.emissiveIntensity = 0.34;
       }
     } else if (useObsidianContrast) {
-      if (mat.color) mat.color.setHex(0x48506a);
+      // Keep natural, vivid character faces, hair & outfits (no dark monochrome wash);
+      // Black team identity is carried by the jet-black Obsidian pedestal, baked plinth clamp, and Obsidian S2 crown.
+      if (mat.color) mat.color.setHex(0xf2f2f6);
       if (mat.emissive) {
-        mat.emissiveMap = null;
-        mat.emissive.setHex(0x140c2e);
-        mat.emissiveIntensity = 0.14;
+        mat.emissiveMap = mat.map;
+        mat.emissive.setHex(0xffffff);
+        mat.emissiveIntensity = 0.28;
       }
     } else {
       // Legacy baseline ('off')

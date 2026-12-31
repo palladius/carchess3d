@@ -1673,15 +1673,10 @@ varying float vNormY;
           '#include <dithering_fragment>',
           `#include <dithering_fragment>
 if (uIsBlackObsidian > 0.5) {
-  float basePedMask = smoothstep(0.18, 0.12, vNormY);
-  gl_FragColor.rgb = mix(gl_FragColor.rgb, vec3(0.04, 0.05, 0.08), basePedMask * 0.92);
-  float luma = dot(gl_FragColor.rgb, vec3(0.299, 0.587, 0.114));
-  if (luma > 0.65) {
-    float hiMask = smoothstep(0.65, 0.98, luma);
-    vec3 obsidianRim = mix(gl_FragColor.rgb * 0.38, vec3(0.15, 0.11, 0.28), 0.42);
-    gl_FragColor.rgb = mix(gl_FragColor.rgb, obsidianRim, hiMask * 0.90);
-  }
-  gl_FragColor.rgb = gl_FragColor.rgb * 0.68 + vec3(0.03, 0.02, 0.06);
+  // Clamp ONLY the lower baked GLB pedestal base (vNormY < 0.18) to jet-black Obsidian,
+  // preserving 100% natural faces, hair, and outfits above the plinth.
+  float basePedMask = smoothstep(0.18, 0.11, vNormY);
+  gl_FragColor.rgb = mix(gl_FragColor.rgb, vec3(0.03, 0.035, 0.055), basePedMask * 0.96);
 }
 `,
         );
@@ -2253,7 +2248,7 @@ if (uIsBlackObsidian > 0.5) {
     }
     if (type === 'q' && opts.queenVariant) {
       desc.glbUrl = opts.queenVariant === 'wedding'
-        ? 'assets/models/queen-kate-wedding2016-remastered.glb'
+        ? 'assets/models/queen-kate-wedding2016.glb'
         : 'assets/models/queen-kate.glb';
     }
     if (type === 'n' && opts.knightVariant) {

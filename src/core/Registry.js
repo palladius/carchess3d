@@ -13,7 +13,7 @@
 
 import { CANONICAL_PIECE_HEIGHTS } from '../utils/glbGrounding.js';
 
-export const APP_VERSION = '0.3.113';
+export const APP_VERSION = '0.3.118';
 export const GITHUB_REPO_URL = 'https://github.com/palladius/carchess3d';
 export const GITHUB_NEW_ISSUE_URL = 'https://github.com/palladius/carchess3d/issues/new';
 
@@ -495,7 +495,6 @@ export const BISHOP_GLB_VARIANTS = Object.freeze({
   hat: 'assets/models/bishop-ale-1.glb',
   astrolabe: 'assets/models/bishop-ale-2-remastered.glb',
   rigged: 'assets/models/bishop-ale-rigged.glb',
-  hy2: 'assets/models/bishop-ale-hy2.glb',
 });
 
 export const CHARACTER_REGISTRY = Object.freeze({
@@ -511,7 +510,6 @@ export const CHARACTER_REGISTRY = Object.freeze({
     altPortrait: 'assets/characters/king-riccardo-2.jpg',
     backPortrait: 'tools/model-pipeline/king/back.png',
     glbUrl: 'assets/models/king-riccardo.glb',
-    altGlbUrl: 'assets/models/king-riccardo-remastered.glb',
     lodGlbUrls: {
       low: 'assets/models/king-riccardo-10k.glb',
       medium: 'assets/models/king-riccardo-50k.glb',
@@ -519,12 +517,8 @@ export const CHARACTER_REGISTRY = Object.freeze({
     },
     optionalGlbCandidates: [
       'assets/models/king-riccardo.glb',
-      'assets/models/king-riccardo-remastered.glb',
-      'assets/models/king-riccardo-hy2.glb',
       'assets/models/king-riccardo-10k.glb',
       'assets/models/king-riccardo-50k.glb',
-      'assets/models/king-riccardo-remastered-10k.glb',
-      'assets/models/king-riccardo-remastered-50k.glb',
     ],
     accentColor: 0xffca28,
     signatureId: 'sceptre_lightning',
@@ -551,8 +545,6 @@ export const CHARACTER_REGISTRY = Object.freeze({
     },
     optionalGlbCandidates: [
       'assets/models/queen-kate.glb',
-      'assets/models/queen-kate-wedding2016-remastered.glb',
-      'assets/models/queen-kate-young.glb',
       'assets/models/queen-kate-wedding2016.glb',
       'assets/models/queen-kate-10k.glb',
       'assets/models/queen-kate-50k.glb',
@@ -574,7 +566,7 @@ export const CHARACTER_REGISTRY = Object.freeze({
     frontPortrait: 'assets/characters/bishop-ale-1.jpg',
     altPortrait: 'assets/characters/bishop-ale-2.jpg',
     backPortrait: 'tools/model-pipeline/ale/experiments_back/back_nb_2.1.png',
-    glbUrl: 'assets/models/bishop-ale-hy2.glb',
+    glbUrl: 'assets/models/bishop-ale-1.glb',
     altGlbUrl: 'assets/models/bishop-ale-rigged.glb',
     lodGlbUrls: {
       low: 'assets/models/bishop-ale-1-10k.glb',
@@ -585,8 +577,6 @@ export const CHARACTER_REGISTRY = Object.freeze({
       'assets/models/bishop-ale-1.glb',
       'assets/models/bishop-ale-2-remastered.glb',
       'assets/models/bishop-ale-rigged.glb',
-      'assets/models/bishop-ale-2.glb',
-      'assets/models/bishop-ale-hy2.glb',
       'assets/models/bishop-ale-1-10k.glb',
       'assets/models/bishop-ale-2-remastered-10k.glb',
     ],
@@ -1862,10 +1852,6 @@ export function resolvePieceGlbForLod(pieceKey, lodTier = 'high', opts = {}) {
     if (bVar === 'astrolabe') {
       if (lodTier === 'low') return 'assets/models/bishop-ale-2-remastered-10k.glb';
       return 'assets/models/bishop-ale-2-remastered.glb';
-    }
-    if (bVar === 'hy2') {
-      if (lodTier === 'low') return 'assets/models/bishop-ale-hy2-10k.glb';
-      return 'assets/models/bishop-ale-hy2.glb';
     }
     if (bVar && BISHOP_GLB_VARIANTS[bVar]) {
       canonicalPath = BISHOP_GLB_VARIANTS[bVar];
